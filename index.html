@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>大田原雅人の作品集｜開いて触れる</title>
+<meta name="description" content="営業やお客様対応の自動化、アプリ、ホームページ、アニメの作品集です。ブラウザで開いて、そのまま触れます。">
+<meta property="og:type" content="website"><meta property="og:title" content="大田原雅人の作品集｜開いて触れる"><meta property="og:description" content="営業やお客様対応の自動化、アプリ、ホームページ、アニメ。ブラウザで開いて、そのまま触れます。"><meta property="og:url" content="https://atusi888.github.io/portfolio/"><meta property="og:image" content="https://atusi888.github.io/portfolio/img/v-works.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1211);--ink:light-dark(#0b0b10,#f1f4f2);--sub:light-dark(#4d5551,#b3bdb8);--line:light-dark(#d9dfdc,#2f3734);--soft:light-dark(#f2f6f4,#181d1b);--go:light-dark(#007a49,#3ddc97);--on:light-dark(#fff,#06150e);--band:#00a862}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-feature-settings:"palt"}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--go)}
+.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{background:var(--band);color:#06150e;padding:64px 0;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+h1{font-size:clamp(30px,3.7vw,46px);line-height:1.35;font-weight:900;margin:0 0 20px;text-wrap:balance}
+h1 span{display:inline-block}
+.hero p{margin:0 0 28px;font-size:17px}
+.hero-v{position:relative}.hero-v video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0e1613}
+.hero-v .btn{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 18px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.hero .btn.line{background:none;color:#06150e;box-shadow:inset 0 0 0 2px #06150e}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:6px;background:var(--go);color:var(--on);font:700 16px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.hero .btn{background:#06150e;color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section{padding:72px 0 0}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.4;font-weight:900;margin:0 0 8px}
+.lead{margin:0 0 32px;color:var(--sub);max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 32px}
+.item{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.item .pic{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--soft);cursor:pointer}
+.item .pic img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+h3{font-size:20px;line-height:1.5;margin:18px 0 4px;font-weight:700}
+.item p{margin:0 0 8px}
+.item .try{color:var(--sub);margin-bottom:16px}
+.item .btn{margin-top:auto}
+.anime{margin-top:80px;background:#120f1c;color:#f6f1ec;padding:0 0 72px}
+.anime .pic{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
+.anime .pic img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.anime .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center;padding-top:48px}
+.anime p{margin:0 0 20px;color:#cfc7d4}.anime .btn{background:#ff7a45;color:#1b0d05}
+.anime .tate{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center}
+.anime .tate .pic{border-radius:8px;overflow:hidden}.anime .tate .pic img{aspect-ratio:9/16}
+.anime h3{margin:0 0 4px}.anime .tate .btn{background:none;color:#f6f1ec;box-shadow:inset 0 0 0 2px #8d8399}
+.play::after{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#ff7a45 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 5.5v13l11-6.500z' fill='%231b0d05'/%3E%3C/svg%3E") center/46px no-repeat;transition:transform .2s}
+.play:hover::after{transform:scale(1.08)}.tate .play::after{width:52px;height:52px;margin:-26px;background-size:28px}
+.num{display:flex;flex-wrap:wrap;gap:16px 56px;margin:0 0 40px}.num div{font-weight:700}.num b{display:block;font-size:clamp(44px,6vw,72px);line-height:1.15;font-weight:900;color:var(--go);font-variant-numeric:tabular-nums}
+.flow{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.flow li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.flow b{font-size:20px;line-height:1.5}.flow span{color:var(--sub)}
+.note{margin-top:80px;background:var(--soft);padding:40px 0 56px}
+.note ul{margin:8px 0 0;padding-left:1.2em}
+.note h2{font-size:22px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.bar div{flex:1;min-width:0}
+.bar b{display:block;line-height:1.4}
+.bar span{display:block;font-size:14px;line-height:1.5;color:var(--sub)}
+.bar button{flex:none;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px/1 inherit;font-family:inherit;cursor:pointer}
+.bar #x{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--soft)}
+.stage video{width:100%;height:100%;object-fit:contain;background:#000}
+.stage iframe{display:block;border:0;width:100%;height:100%;transform-origin:0 0}
+@media(max-width:760px){
+ .w{padding:0 16px}.hero{padding:32px 0}.hero .w{grid-template-columns:minmax(0,1fr);gap:28px}.anime{margin-top:64px;padding-bottom:56px}.anime .pic img{aspect-ratio:16/9}.anime .w{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:28px}.anime .tate{grid-template-columns:112px minmax(0,1fr);gap:18px}.flow li{grid-template-columns:minmax(0,1fr)}
+ section{padding-top:56px}.grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .bar{flex-wrap:wrap;gap:8px;padding:8px 12px}.bar div{flex:1 0 100%}.bar button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+ <div class="hero-t">
+  <h1><span>初めまして！</span><span>大田原雅人と</span><span>申します。</span></h1>
+  <p>フリーランスとして、お客様のサポート対応、企画の運営、営業の自動化をしています。作った物を置いておくので、気になる物から触ってみてください！</p>
+  <div class="acts"><a class="btn" href="#works">作品を触ってみる</a><a class="btn line" href="#movies">アニメを見る</a></div>
+ </div>
+ <div class="hero-v"><video id="hv" muted loop playsinline preload="metadata" poster="img/v-works.jpg" src="video/works-s.mp4" aria-label="作品を操作している紹介動画"></video><button class="btn" data-open="movie">音を出して見る</button></div>
+</div></header>
+<main>
+<section id="works"><div class="w"><h2>仕事を軽くする仕組み</h2><p class="lead">開いて、押して、直せます。入力した内容はお使いのブラウザの中だけで動き、どこにも送られません。</p><div class="grid" id="g1"></div></div></section>
+<section><div class="w"><h2>アプリとホームページ</h2><p class="lead">スマホでもパソコンでも見られます。</p><div class="grid" id="g2"></div></div></section>
+<section id="movies" class="anime"><button class="pic play" data-open="anime" aria-label="アニメ「夕暮れの決闘」を再生する"><img src="img/v-anime.jpg" width="1920" height="1080" loading="lazy" alt="夕焼けの広場で、赤い髪の剣士の剣と、緑のマントの相手の銃がぶつかるアニメの場面"></button>
+ <div class="w"><div><h2>アニメ「夕暮れの決闘」</h2><p>オリジナルの人物で作った、25秒の予告編です。AIで描いた絵に、カメラの動き・光・火花・効果音と音楽を付けました。</p><button class="btn" data-open="anime">再生する</button></div>
+ <div class="tate"><button class="pic play" data-open="tate" aria-label="縦型の解説動画を再生する"><img src="img/v-kosodate.jpg" width="540" height="960" loading="lazy" alt="お母さんが赤ちゃんを抱く、水彩のような絵"></button><div><h3>縦型の解説動画</h3><p>スマホ向けの子育ての動画です。声と字幕入りで57秒。</p><button class="btn" data-open="tate">再生する</button></div></div></div></section>
+<section id="systems"><div class="w"><h2>自分の仕事で毎日動かしている自動化</h2><p class="lead">予約が入ってから打ち合わせの後まで、AIがこの順番で動いています。</p>
+ <div class="num"><div><b>20個以上</b>毎日動いている自動化</div><div><b>2,000件以上</b>AIが終わらせたタスク</div></div>
+ <ol class="flow">
+  <li><b>予約が入る</b><span>お客様ごとの準備資料を作ります。</span></li>
+  <li><b>電話をかける</b><span>かける順番を決めて、結果を記録します。</span></li>
+  <li><b>連絡が届く</b><span>LINEやチャットの連絡を見つけて、返信を用意します。</span></li>
+  <li><b>打ち合わせをする</b><span>参加して議事録を取り、次にやる事まで出します。</span></li>
+  <li><b>打ち合わせが終わる</b><span>お礼の文と、お客様に合わせた資料を作ります。</span></li>
+  <li><b>次の日の朝</b><span>反応率などの数字を、毎朝集計します。</span></li>
+ </ol></div></section>
+</main>
+<footer class="note"><div class="w"><h2>このページについて</h2><ul>
+ <li>作品に出てくる会社名・お店・お名前・電話番号・金額は架空です。</li>
+ <li>「ブラウザで調べる」の店舗数と売上高は、2026年10月にウィキペディアから集めた公開の数字です。出典は画面の中にあります。</li>
+ <li>アニメ・農園・縦型動画の絵はAIで作りました。縦型動画の声はAI音声（AivisSpeech）、アニメと紹介動画の音は自作です。</li>
+ <li>ご相談は、このページをご覧になったサイトのメッセージからお願いします。</li>
+</ul></div></footer>
+<dialog id="v" aria-labelledby="vt"><div class="bar"><div><b id="vt"></b><span id="vh"></span></div><button id="r">最初に戻す</button><button id="x">閉じる</button></div><div class="stage" id="st"></div></dialog>
+<script>
+{
+const W=[
+ {id:"docs",i:"docs2",g:1,t:"写真で書類",p:"注文メモを撮ると、見積書・顧客台帳・返信の文まで。",h:"一番上の「山口 千鶴 様」を押し、数量を直して「書類を作り直す」。",u:"docs/index.html",a:"注文メモの写真、受付の一覧、見積書が並んだ画面"},
+ {id:"check",g:1,t:"提出確認",p:"報告書18件を名簿と照らし、まだの人を一覧に。お知らせの文も用意します。",h:"「報告書の取り込み」から4件を足すと、未提出の人数が減ります。",u:"check/index.html",a:"事業所ごとに提出の状況が並んだ掲示板"},
+ {id:"nippo",g:1,t:"話すだけで日報",p:"57秒話した内容が、日報・ToDo・予定にまとまります。",h:"「直す」で文を直して保存し、「上長へ提出」。右の画面に届きます。",u:"nippo/index.html",a:"話す、直す、提出する、上長が見るの4つの画面"},
+ {id:"research",g:1,t:"ブラウザで調べる",p:"一言で同業5社を調べ、出典つきの比較表に。",h:"右の「確認待ち」で「保存する」を押すと、表とグラフが変わります。",u:"research/app/index.html",a:"コンビニ5社の店舗数と売上高を比べたレポート"},
+ {id:"phone",g:1,t:"電話の小さな窓",p:"次にかける相手・結果の記録・お礼の文を1つの窓に。",h:"「つながった」や「留守電」を押すと、記録が残って次の方に進みます。",u:"phone/index.html",a:"次にかける相手と結果のボタンが入った小さな窓"},
+ {id:"talk",g:1,t:"商談のメモ",p:"メモから、お客様の整理・お礼の文・次回の流れまで。",h:"「商談のあとの仕事を作る」を押し、上のタブを切り替えます。",u:"talk/index.html",a:"商談のメモと、整理されたお客様の情報"},
+ {id:"booking",g:2,t:"予約アプリ",p:"整体院の予約と管理の画面。一言の依頼から約4分で試作し、見た目を整えました。",h:"予約を1件入れてから、上の「管理画面」に切り替えます。",u:"booking/app/index.html",a:"整体院の予約メニューを選ぶ画面"},
+ {id:"studio",g:2,t:"予約アプリができるまで",p:"依頼から自動の確認まで、AIが進めた記録と完成した画面。",h:"「スマホ」や「お客様と受付」で、完成した画面を見比べられます。",u:"booking/studio/index.html",n:1,a:"左に作業の記録、右に完成した予約アプリ"},
+ {id:"lp",g:2,t:"見積AIの紹介ページ",p:"工務店向けサービスの紹介と、段階式の問い合わせフォーム。",h:"「資料をもらう」からフォームへ。どこにも送信されません。",u:"lp/index.html",n:1,a:"工務店向けの見積サービスの紹介ページ"},
+ {id:"farm",g:2,t:"農園のホームページ",p:"旬のカレンダーと、収穫体験の申し込みがある1ページ。",h:"月を選ぶと、とれる野菜が変わります。",u:"farm/index.html",a:"畑の絵が広がる農園のホームページ"},
+ {id:"movie",m:"video/works.mp4",t:"作品の紹介動画",h:"作品を順番に操作しています。43秒"},
+ {id:"anime",m:"video/anime.mp4",t:"アニメ「夕暮れの決闘」",h:"オリジナルの人物の予告編。25秒"},
+ {id:"tate",m:"video/kosodate.mp4",t:"縦型の解説動画",h:"声と字幕入り。57秒"},
+ {id:"game",g:2,t:"まるばつゲーム",p:"AIと対戦でも、2人でも遊べます。",h:"強さは3段。マスを押すと始まります。",u:"game/index.html",a:"手書き風のまるばつゲームの盤"}
+];
+const $=s=>document.querySelector(s);
+for(const w of W)if(w.g)$("#g"+w.g).insertAdjacentHTML("beforeend",`<article class="item"><button class="pic" data-open="${w.id}" tabindex="-1" aria-hidden="true"><img src="img/${w.i||w.id}.jpg" width="1200" height="750" loading="lazy" alt="${w.a}"></button><h3>${w.t}</h3><p>${w.p}</p><p class="try">${w.h}</p><button class="btn" data-open="${w.id}" aria-label="${w.t}を開いて触る">開いて触る</button></article>`);
+const v=$("#v"),st=$("#st");let cur=null,from=null;
+function load(){let f;$("#r").hidden=!!cur.m;if(cur.m){f=document.createElement("video");f.src=cur.m;f.controls=f.playsInline=true;f.setAttribute("aria-label",cur.t);f.play().catch(()=>{});}else{f=document.createElement("iframe");f.title=cur.t;f.src=cur.u;}st.replaceChildren(f);}
+const hv=$("#hv"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+new IntersectionObserver(e=>{e[0].isIntersecting&&!v.open&&!still?hv.play().catch(()=>{}):hv.pause();}).observe(hv);
+function open(id){const w=W.find(x=>x.id===id);if(!w)return false;cur=w;$("#vt").textContent=w.t;$("#vh").textContent=w.h;hv.pause();if(!v.open)v.showModal();document.documentElement.style.overflow="hidden";load();$("#x").focus();return true;}
+function close(){if(v.open)v.close();}
+v.addEventListener("close",()=>{st.replaceChildren();cur=null;document.documentElement.style.overflow="";if(W.some(w=>"#"+w.id===location.hash)){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}if(from)from.focus({preventScroll:true});from=null;if(!still&&hv.getBoundingClientRect().bottom>0)hv.play().catch(()=>{});});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;from=b;const id=b.dataset.open;if(location.hash==="#"+id)open(id);else location.hash=id;});
+$("#x").onclick=close;
+$("#r").onclick=()=>{const f=st.firstElementChild;if(!f)return;if(cur.n)load();else f.contentWindow.postMessage("sample-reset","*");};
+const go=()=>{if(!open(location.hash.slice(1)))close();};
+addEventListener("hashchange",go);
+if(location.hash)go();
+}
+</script>
+</body>
+</html>

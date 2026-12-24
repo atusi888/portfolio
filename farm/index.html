@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>はるかぜ農園</title>
+<meta name="claude:search" content="架空の野菜農家「はるかぜ農園」のホームページの見本。朝の畑と赤い納屋の大きな絵の下に、農園の紹介、今月とれる野菜、1年の旬のカレンダー、直売所と野菜セットの値段、収穫体験の料金計算と申し込み欄、アクセスが並ぶ。農業・農家・直売所のサイトの見本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 行事寄りの、明るくのびやかな農家のサイト
+   IDEA 畑の入口に立つ手書きの看板と、直売所に貼る旬の表
+   PICTURE 朝の畑・うねの列・赤い納屋・丘を重ねた大きな絵
+   COLOUR 地は麦わらの淡い色、主は葉の緑、支えは土の茶、差し色はトマトの赤
+   TYPE 見出し Zen Maru Gothic、本文 Zen Kaku Gothic New
+   LAYOUT 広い画面は絵の空に題、下に今月の野菜。スマホは題→絵→ボタンの順 */
+:root{color-scheme:light;--bg:#f3efe1;--card:#fbf8ef;--ink:#1d2b1a;--sub:#4a5544;--leaf:#2f6b2a;--leaf2:#5c9a3f;--soil:#6b4226;--tomato:#d4422b;--line:#d9d2bd;--sky1:#bfe0ee;--sky2:#f6edd2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;letter-spacing:-.01em;line-height:1.15;margin:0}
+h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--leaf)}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{color:var(--sub);max-width:40em;margin-top:12px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900;color:var(--leaf);text-decoration:none}
+.menu{display:flex;gap:4px 18px;margin-left:auto;overflow-x:auto;white-space:nowrap}
+.menu a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;padding:10px 0}
+.menu a:hover{color:var(--tomato)}
+.hero{position:relative;background:var(--sky1);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0 40% 40% 0;background:radial-gradient(ellipse at 20% 25%,rgba(246,240,222,.75),rgba(246,240,222,0) 70%);pointer-events:none}
+.hero .say{z-index:2}
+.heroimg{display:block;width:100%;height:clamp(480px,78vh,720px);object-fit:cover;object-position:50% 35%;animation:slow 40s ease-out both}
+@keyframes slow{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero .say{position:absolute;top:clamp(28px,5vw,64px);left:max(5vw,16px);max-width:min(560px,58%)}
+.hero h1{font-size:clamp(44px,7vw,80px);font-weight:900;color:var(--leaf)}
+.hero .say p{margin-top:14px;font-size:17px;max-width:26em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--leaf);color:var(--leaf);background:var(--card)}
+.btn.main{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tomato);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.heroimg{animation:none}html{scroll-behavior:auto}}
+.now{background:var(--soil);color:#fbf4e6}
+.now .wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:16px 32px;align-items:center}
+.now h2{font-size:26px;color:#fbf4e6;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{display:flex;align-items:center;gap:8px;background:#fbf4e6;color:var(--ink);border-radius:999px;padding:6px 16px 6px 8px;font-weight:700}
+.dot{width:18px;height:18px;border-radius:50%;flex:none}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .txt p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.facts b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,3.4vw,36px);color:var(--leaf);line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:var(--sub)}
+.hands{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.hands img,.pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pic{border-radius:20px;overflow:hidden;margin-top:24px}
+.cal{background:var(--leaf);color:#f4f7ec}
+.cal h2,.cal .lead{color:#f4f7ec}
+.grid{margin-top:28px;background:#f8f6ec;color:var(--ink);border-radius:18px;padding:clamp(12px,2vw,24px)}
+.row{display:grid;grid-template-columns:7.5em repeat(12,minmax(0,1fr));align-items:center;gap:3px}
+.row+.row{margin-top:6px}
+.row .n{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .m{height:26px;border-radius:6px;background:#e7e2d1}
+.row .m.on{background:var(--c)}
+.row .m.cur{box-shadow:inset 0 0 0 2px var(--ink)}
+.head .m{background:none;height:auto;text-align:center;font-size:13px;color:var(--sub)}
+.head .m.cur{box-shadow:none;color:var(--tomato);font-weight:700}
+.note{font-size:13px;color:var(--sub);margin-top:12px}
+.cal .note{color:#dbe6cf}
+.shop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px)}
+.hours{margin-top:24px;display:grid;gap:12px}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.hours b{white-space:nowrap}
+.sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.set{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.set.pick{border:2px solid var(--tomato)}
+.set .size{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;color:var(--soil)}
+.set .yen{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(26px,3vw,32px);white-space:nowrap}
+.set .yen small{display:block;font-size:13px;font-weight:500;white-space:normal;color:var(--sub)}
+.set p{font-size:14px;color:var(--sub)}
+.exp{background:#e9e2cc}
+.exp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.seasons{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.seasons li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;background:var(--card);border-radius:14px;padding:14px 16px}
+.seasons b{font-family:"Zen Maru Gothic",sans-serif;font-size:18px;color:var(--leaf);white-space:nowrap}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border:1.5px solid #b9b09a;border-radius:10px;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink);width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.sum b{font-family:"Zen Maru Gothic",sans-serif;font-size:32px;white-space:nowrap}
+.sum span{color:var(--sub);font-size:14px}
+button{font:inherit;font-weight:700;min-height:50px;border:0;border-radius:999px;background:var(--tomato);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.done{display:none;background:#e3efd8;border-radius:12px;padding:12px 14px;font-size:15px}
+.done.show{display:block}
+.access .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.route{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.route li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start}
+.route i{font-style:normal;width:2.2em;height:2.2em;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700}
+.map{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.map img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.cap{font-size:14px;color:var(--sub);padding:10px 16px}
+footer{background:var(--ink);color:#e6eadf;padding:36px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer .logo{color:#cfe6b8}
+footer p{font-size:14px}
+@media (max-width:900px){
+  .sets{grid-template-columns:minmax(0,1fr)}
+  .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center}
+}
+@media (max-width:720px){
+  .about .wrap,.shop .wrap,.exp .wrap,.access .wrap{grid-template-columns:minmax(0,1fr)}
+  .now .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .menu{margin-left:0;width:100%;gap:18px}
+  .hero{display:flex;flex-direction:column}
+  .hero .say{position:static;max-width:none;padding:28px 16px 8px}
+  .heroimg{height:240px;object-position:65% 80%}
+  .hero::after{display:none}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  .facts div{padding:12px}
+  .row{grid-template-columns:6.2em repeat(12,minmax(0,1fr));gap:2px}
+  .row .n{font-size:13px}
+  .row .m{height:22px;border-radius:4px}
+  .head .m{font-size:11px}
+}
+</style><style>/* 並びの直し */
+@media(max-width:760px){.nav .wrap{gap:0 14px;padding-block:8px;min-height:0}.menu{margin-left:0;flex-wrap:wrap;overflow:visible}.menu a{font-size:14px;padding:5px 0}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 25C14 14 18 7 25 4c-1 9-5 15-11 17" fill="#5c9a3f"/><path d="M14 25C13 16 9 10 3 8c0 8 4 13 11 14" fill="#2f6b2a"/></svg>はるかぜ農園</a>
+  <div class="menu">
+    <a href="#about">農園について</a><a href="#calendar">旬のカレンダー</a><a href="#shop">直売所・お届け</a><a href="#experience">収穫体験</a><a href="#access">アクセス</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="say">
+    <h1>はるかぜ農園</h1>
+    <p>山あいの畑で、季節ごとに40品目ほどの野菜を育てています。とれたてを直売所とお届けで。</p>
+    <div class="btns"><a class="btn main" href="#experience">収穫体験を申し込む</a><a class="btn" href="#calendar">旬の野菜を見る</a></div>
+  </div>
+  <img class="heroimg" src="img/hero.jpg" alt="朝の光の中、山あいの畑のうねの先に赤い屋根の納屋が見える" width="2000" height="1125">
+</header>
+
+<section class="band now" aria-labelledby="nowTitle"><div class="wrap">
+  <h2 id="nowTitle">今月とれる野菜</h2>
+  <ul class="chips" id="nowList"></ul>
+</div></section>
+
+<section class="band about" id="about"><div class="wrap">
+  <div class="txt">
+    <h2>土をつくることから始める畑</h2>
+    <p class="lead">落ち葉と米ぬかで作るたい肥で、土を育てています。農薬はできるだけ使わず、虫よけのネットや、相性のいい作物を隣に植える工夫で守ります。</p>
+    <p class="lead">朝にとった野菜は、その日のうちに直売所に並べ、お届けの箱も当日に詰めます。</p>
+    <div class="facts">
+      <div><b>2.4ha</b><span>畑の広さ</span></div>
+      <div><b>約40品目</b><span>1年で育てる野菜</span></div>
+      <div><b>1998年</b><span>畑を始めた年</span></div>
+    </div>
+  </div>
+  <div class="hands"><img src="img/basket.jpg" alt="朝の畑の土の上に置かれた、とれたての野菜を入れたかご" width="1200" height="900"></div>
+</div></section>
+
+<section class="band cal" id="calendar"><div class="wrap">
+  <h2>旬のカレンダー</h2>
+  <p class="lead">色の付いた月が、畑でとれる時期です。太い枠は今月。天気によって前後します。</p>
+  <div class="grid" id="calGrid" role="table" aria-label="野菜ごとのとれる月"></div>
+  <p class="note">いちごだけはビニールハウスで育てています。</p>
+</div></section>
+
+<section class="band shop" id="shop"><div class="wrap">
+  <div>
+    <h2>直売所とお届け</h2>
+    <p class="lead">畑の入口の直売所では、朝とれの野菜を量り売りしています。遠くの方には、季節の野菜を箱に詰めてお送りします。</p>
+    <div class="hours">
+      <div><span>直売所（土・日・祝）</span><b>9:00〜15:00</b></div>
+      <div><span>無人の販売棚（毎日）</span><b>7:00〜18:00</b></div>
+      <div><span>お届けの箱の発送</span><b>毎週 火・金</b></div>
+    </div>
+  </div>
+  <div class="sets" id="sets"></div>
+</div></section>
+
+<section class="band exp" id="experience"><div class="wrap">
+  <div>
+    <h2>収穫体験</h2>
+    <p class="lead">畑に入って、自分の手で野菜をとる体験です。とった分はお持ち帰りいただけます。長ぐつの貸し出しもあります。</p>
+    <div class="pic"><img src="img/experience.jpg" alt="さつまいも畑で、子どもがいものつるを引っぱって掘り上げ、親が横で見守る" width="1200" height="900"></div>
+    <ul class="seasons">
+      <li><b>春 2〜5月</b><span>ハウスのいちごつみ</span></li>
+      <li><b>夏 7〜8月</b><span>とうもろこし・トマトもぎ</span></li>
+      <li><b>秋 9〜11月</b><span>さつまいも掘り</span></li>
+    </ul>
+  </div>
+  <form id="book" novalidate>
+    <h3>申し込み</h3>
+    <label for="kind">体験
+      <select id="kind"></select>
+    </label>
+    <label for="day">希望日
+      <input id="day" type="date">
+    </label>
+    <div class="two">
+      <label for="adult">大人（中学生から）<input id="adult" type="number" min="0" max="20" value="2" inputmode="numeric"></label>
+      <label for="child">子ども（3歳から）<input id="child" type="number" min="0" max="20" value="1" inputmode="numeric"></label>
+    </div>
+    <div class="sum"><span id="sumNote">大人 1,500円 ・ 子ども 800円</span><b id="sum">3,800円</b></div>
+    <button type="submit">この内容で申し込む</button>
+    <p class="done" id="done" role="status"></p>
+  </form>
+</div></section>
+
+<section class="band access" id="access"><div class="wrap">
+  <div>
+    <h2>アクセス</h2>
+    <p class="lead">みどり県 はるかぜ町 2-14<br>電話 00-0000-0000（火曜休み）</p>
+    <ol class="route">
+      <li><i>1</i><span>はるかぜ駅から町のバスで12分、「畑前」で降ります。</span></li>
+      <li><i>2</i><span>バス停の向かいの坂道を、のぼり旗に沿って3分歩きます。</span></li>
+      <li><i>3</i><span>赤い納屋の横が直売所です。車は10台とめられます。</span></li>
+    </ol>
+  </div>
+  <div class="map"><img src="img/stand.jpg" alt="納屋の横の木の直売所に、ざるに盛った野菜が並ぶ" width="1200" height="900"><p class="cap">赤い屋根の納屋の横が直売所です。</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#top">はるかぜ農園</a><p>みどり県 はるかぜ町 2-14 ・ 電話 00-0000-0000</p></div>
+  <p>このページは見本です。農園の名前・住所・電話・値段はすべて架空です。</p>
+</div></footer>
+
+<script>
+{
+const VEG=[
+  {n:"トマト",m:[7,8,9],c:"#d4422b"},
+  {n:"きゅうり",m:[6,7,8,9],c:"#5c9a3f"},
+  {n:"なす",m:[7,8,9,10],c:"#6d3d8f"},
+  {n:"とうもろこし",m:[7,8],c:"#e8b72e"},
+  {n:"じゃがいも",m:[6,7],c:"#b98b4e"},
+  {n:"さつまいも",m:[9,10,11],c:"#a3365a"},
+  {n:"キャベツ",m:[4,5,6,11,12,1],c:"#86b866"},
+  {n:"白菜",m:[11,12,1],c:"#b7cf8a"},
+  {n:"大根",m:[11,12,1,2],c:"#9aa99a"},
+  {n:"ほうれん草",m:[11,12,1,2,3],c:"#2f6b2a"},
+  {n:"いちご",m:[1,2,3,4,5],c:"#e2566b"}
+];
+const cur=new Date().getMonth()+1;
+const yen=v=>v.toLocaleString("ja-JP")+"円";
+
+/* 今月の野菜 */
+const now=VEG.filter(v=>v.m.includes(cur));
+document.getElementById("nowTitle").textContent=cur+"月にとれる野菜";
+document.getElementById("nowList").innerHTML=now.length?now.map(v=>`<li><span class="dot" style="background:${v.c}"></span>${v.n}</li>`).join(""):"<li>畑の準備の月です</li>";
+
+/* 旬のカレンダー */
+const ms=[1,2,3,4,5,6,7,8,9,10,11,12];
+const head=`<div class="row head" role="row"><span class="n" role="columnheader">野菜</span>${ms.map(m=>`<span class="m${m===cur?" cur":""}" role="columnheader">${m}</span>`).join("")}</div>`;
+document.getElementById("calGrid").innerHTML=head+VEG.map(v=>`<div class="row" role="row"><span class="n" role="cell">${v.n}</span>${ms.map(m=>`<span class="m${v.m.includes(m)?" on":""}${m===cur?" cur":""}" style="--c:${v.c}" role="cell" aria-label="${m}月${v.m.includes(m)?" とれる":""}"></span>`).join("")}</div>`).join("");
+
+/* 野菜セット */
+const SETS=[
+  {s:"Sの箱",p:2000,k:"5〜6品",d:"1〜2人で1週間ほど",x:3},
+  {s:"Mの箱",p:3000,k:"8〜9品",d:"3〜4人の家族に",x:5,pick:1},
+  {s:"Lの箱",p:4200,k:"11〜12品",d:"たっぷり使いたい方に",x:7}
+];
+const cols=["#d4422b","#5c9a3f","#6d3d8f","#e8b72e","#86b866","#b98b4e","#2f6b2a"];
+const box0=n=>`<svg viewBox="0 0 160 70" aria-hidden="true">${Array.from({length:n},(_,i)=>`<circle cx="${22+i*(116/Math.max(n-1,1))}" cy="${30+(i%2)*6}" r="15" fill="${cols[i%cols.length]}"/>`).join("")}<path d="M6 34 H154 L146 66 H14Z" fill="#b98b4e"/><path d="M6 34 H154 L152 40 H8Z" fill="#8f6533"/></svg>`;
+document.getElementById("sets").innerHTML=SETS.map(t=>`<div class="set${t.pick?" pick":""}"><div><div class="size">${t.s}</div><p>${t.k} ・ ${t.d}</p></div><div class="yen">${yen(t.p)}<small>（税込・送料別）</small></div></div>`).join("");
+
+/* 収穫体験の料金 */
+const KIND=[
+  {n:"いちごつみ（2〜5月）",a:1800,c:1000,m:[2,3,4,5]},
+  {n:"とうもろこし・トマトもぎ（7〜8月）",a:1500,c:800,m:[7,8]},
+  {n:"さつまいも掘り（9〜11月）",a:1500,c:800,m:[9,10,11]}
+];
+const $=id=>document.getElementById(id);
+const nextOpen=KIND.findIndex(k=>k.m.some(m=>m>=cur));
+$("kind").innerHTML=KIND.map((k,i)=>`<option value="${i}">${k.n}</option>`).join("");
+$("kind").value=String(nextOpen<0?0:nextOpen);
+const n=v=>Math.max(0,Math.min(20,parseInt(v,10)||0));
+const calc=()=>{const k=KIND[+$("kind").value];const a=n($("adult").value),c=n($("child").value);$("sumNote").textContent=`大人 ${yen(k.a)}×${a} ・ 子ども ${yen(k.c)}×${c}`;$("sum").textContent=yen(k.a*a+k.c*c);return {k,a,c}};
+["kind","adult","child"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+$("book").addEventListener("submit",e=>{
+  e.preventDefault();
+  const {k,a,c}=calc();const d=$("day").value;const done=$("done");
+  if(!d){done.textContent="希望日を選んでください。";done.classList.add("show");return}
+  const [y,mo,da]=d.split("-").map(Number);
+  if(!k.m.includes(mo)){done.textContent=`${mo}月は「${k.n}」の時期ではありません。別の日か体験を選んでください。`;done.classList.add("show");return}
+  if(a+c===0){done.textContent="人数を入れてください。";done.classList.add("show");return}
+  done.textContent=`${mo}月${da}日・${k.n}・大人${a}人 子ども${c}人・合計 ${yen(k.a*a+k.c*c)}。見本のページなので、申し込みは送られません。`;
+  done.classList.add("show");
+});
+
+}
+</script>
+<script>addEventListener("message",e=>{if(e.data==="sample-reset"){try{localStorage.clear();sessionStorage.clear()}catch(x){}location.reload()}})</script></body>
+</html>

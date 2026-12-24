@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキマル｜工務店・設備工事の見積・請求をAIで（現場のメモから見積の下書き）</title>
+<meta name="description" content="現場のメモを撮るか、スマホに話すだけ。過去の見積から単価を引いて、見積書の下書きを作ります。工務店・設備工事向け。※ポートフォリオ用の架空のサービスです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Klee+One:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12.5' fill='%23fff' stroke='%23c8432b' stroke-width='2.5'/%3E%3Ctext x='14' y='19.5' text-anchor='middle' font-size='14' font-weight='900' fill='%23c8432b'%3E積%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="gh" id="top">
+  <div class="wrap gh-in">
+    <a class="logo" href="#top" aria-label="セキマル トップへ">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="14" y="19.5" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New">積</text></svg>
+      <span>セキマル</span><small>工務店・設備工事の見積AI</small>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="ページ内の案内">
+      <a href="#demo">見積ができるまで</a>
+      <a href="#flow">始め方</a>
+      <a href="#price">料金</a>
+      <a href="#voice">使っている会社</a>
+      <a href="#faq">よくある質問</a>
+      <a class="gnav-cta" href="contact.html?type=doc">資料をもらう</a>
+    </nav>
+    <div class="gh-tel"><span>電話・オンライン相談</span><b>平日 9:00〜18:00</b></div>
+    <a class="gh-btn" href="contact.html?type=doc">資料請求</a>
+    <button class="menu" type="button" aria-controls="gnav" aria-expanded="false"><span></span><span></span><b>メニュー</b></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ファーストビュー（案B：現場の課題型） -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="who"><span>こんな会社に</span><span>工務店・リフォーム・設備工事（電気・空調・水道）</span></p>
+      <h1><span class="h1-s">現場から戻って、また見積。</span>その夜なべ、<br>今日で<mark>終わり</mark>に<br>しませんか。</h1>
+      <p class="lead">現場のメモを撮るか、帰りの車でスマホに話すだけ。<b>御社の過去の見積から単価を引いて</b>、見積書の下書きを作ります。社長が確かめて、送るのはボタン1つ。</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="contact.html?type=doc"><span class="tag">3分で読める</span>資料をもらう（無料）</a>
+        <a class="btn btn-g" href="contact.html?type=demo"><span class="tag">御社の見積書で</span>無料デモを予約する</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>準備は約30分</b>過去の見積を送るだけ</li>
+        <li><b>最短4営業日</b>で1件目の見積</li>
+        <li><b>送るのは人</b>AIは下書きまで</li>
+      </ul>
+    </div>
+
+    <div class="scene" aria-label="手書きメモがスマホで見積書の下書きになる様子">
+      <div class="memo" aria-hidden="true"><div class="memo-d">10/14 くすのき歯科さん</div>事務所エアコン 2台入替<br>4馬力 天カセ<br>古いの撤去・処分<br>配管やり直し<br>電気 専用回路いる<div class="memo-cap">これまで：このメモを夜に打ち直し</div></div>
+      <svg class="scene-arw" width="120" height="70" viewBox="0 0 120 70" aria-hidden="true"><path d="M4 8 C 40 60, 80 64, 112 40" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><path d="M102 34 L113 40 L104 49" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <div class="phone">
+        <div class="ph-scr">
+          <div class="ph-st"><span>17:42</span><span>●●●</span></div>
+          <div class="ph-hd"><b>くすのき歯科 様</b><span>見積の下書き</span></div>
+          <div class="ph-bub"><small>メモの写真から</small>事務所エアコン2台入替。古いのは撤去、配管もやり直しで、電気は専用回路。</div>
+          <div class="ph-est">
+            <div class="ph-est-h">見積書の下書きができました</div>
+            <div class="r"><span>エアコン 天カセ4馬力 ×2</span><span>536,000</span></div>
+            <div class="r"><span>撤去・処分 ×2台</span><span>36,000</span></div>
+            <div class="r"><span>冷媒配管 更新</span><span>84,000</span></div>
+            <div class="r"><span>電気工事（専用回路）</span><span>42,000</span></div>
+            <div class="r"><span>消費税（10%）</span><span>69,800</span></div>
+            <div class="r tot"><span>合計</span><span>¥767,800</span></div>
+            <div class="r chk"><span>確認 3件：本体が前回より12%高め ほか</span></div>
+            <div class="ph-btns"><span>確認する</span><span class="p">承認へ</span></div>
+          </div>
+          <div class="ph-mic">話す・撮る<i><svg width="12" height="16" viewBox="0 0 12 16"><rect x="3" y="0" width="6" height="10" rx="3" fill="#fff"/><path d="M1 7a5 5 0 0 0 10 0M6 12v4" stroke="#fff" stroke-width="1.6" fill="none"/></svg></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="trades" aria-label="使える工事の例">
+    <div class="wrap trades-in">
+      <span class="trades-h">こんな見積に</span>
+      <ul>
+        <li><b>リフォーム</b>キッチン・浴室・洗面の交換</li>
+        <li><b>新築・増改築</b>工程ごとの内訳</li>
+        <li><b>空調</b>エアコン入替・配管</li>
+        <li><b>電気</b>分電盤・専用回路</li>
+        <li><b>水道・給湯</b>給湯器・配管の交換</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 実演：1件の見積ができるまで -->
+<section class="demo" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <header class="sec-head side rv">
+      <div><p class="eyebrow">1件の見積ができるまで</p><h2 id="demo-h">メモ1枚が、<br>送れる見積書になるまで。</h2></div>
+      <p class="sec-key">設備会社の見積1件（歯科医院の事務所エアコン2台の入替）を例に、実際に使う画面の順に見せます。<b>17:42に現場で撮って、18:07に送るまでの25分</b>です。</p>
+    </header>
+
+    <ol class="dm">
+      <!-- 1 撮る -->
+      <li class="dm-s rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>1</b><time>17:42 現場の車で</time></p>
+          <h3>メモを撮る。<br>話すだけでもいい。</h3>
+          <p>いつもの手書きメモをスマホで撮るだけ。字がくずれていても、略語のままでも構いません。</p>
+          <div class="say"><span class="say-h">話すなら</span><q>天カセ4馬力2台、処分あり</q><q>先週のもりした邸と同じで配管だけ長め</q></div>
+        </div>
+        <figure class="dm-v">
+          <div class="shot-cam">
+            <div class="sc-top"><span>×</span><b>見積のメモを撮る</b><span>音声</span></div>
+            <div class="sc-view"><div class="sc-paper"><span class="sc-d">10/14 くすのき歯科さん</span>事務所エアコン 2台入替<br>4馬力 天カセ<br>古いの撤去・処分<br>配管やり直し<br>電気 専用回路いる</div><i class="sc-c tl"></i><i class="sc-c tr"></i><i class="sc-c bl"></i><i class="sc-c br"></i></div>
+            <div class="sc-bot"><span>宛先：くすのき歯科 様</span><i class="sc-shut"></i><span>写真から</span></div>
+          </div>
+        </figure>
+      </li>
+
+      <!-- 2 読み取り -->
+      <li class="dm-s rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>2</b><time>17:42 読み取り 6秒</time></p>
+          <h3>AIが、品目と数量に<br>分けて読み取る。</h3>
+          <p>「天カセ」は天井カセット形、のように、<strong>御社の過去の見積で使われた言い方</strong>から意味を当てます。読み取りに自信がない所は、黄色で残します。</p>
+        </div>
+        <figure class="dm-v">
+          <div class="shot-read">
+            <div class="sr-h"><b>読み取り結果</b><span>5行・確認1件</span></div>
+            <div class="sr-r"><span class="sr-src">事務所エアコン 2台入替 / 4馬力 天カセ</span><span class="sr-arw">→</span><span class="sr-out"><b>エアコン 天井カセット形 4馬力</b><em>2台</em><small>「天カセ」＝天井カセット形（過去の見積で23回）</small></span></div>
+            <div class="sr-r"><span class="sr-src">古いの撤去・処分</span><span class="sr-arw">→</span><span class="sr-out"><b>既存機 撤去・処分</b><em>2台</em><small>台数は1行目から</small></span></div>
+            <div class="sr-r low"><span class="sr-src">配管やり直し</span><span class="sr-arw">→</span><span class="sr-out"><b>冷媒配管 更新</b><em>1式？</em><small>長さが書かれていません。数量を確かめてください</small></span></div>
+            <div class="sr-r"><span class="sr-src">電気 専用回路いる</span><span class="sr-arw">→</span><span class="sr-out"><b>電気工事（専用回路）</b><em>1式</em><small></small></span></div>
+          </div>
+        </figure>
+      </li>
+
+      <!-- 3 単価 -->
+      <li class="dm-s rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>3</b><time>17:43</time></p>
+          <h3>単価は、御社の過去の<br>見積から引く。</h3>
+          <p>どの見積から引いたかを、行ごとに必ず表示します。相場の値段ではなく、<strong>御社がいつも出している値段</strong>です。過去に無い品目は空けたまま、確認に回します。</p>
+        </div>
+        <figure class="dm-v">
+          <table class="shot-price">
+            <thead><tr><th>品目</th><th>単価</th><th>どこから引いたか</th></tr></thead>
+            <tbody>
+              <tr><td>エアコン 天カセ4馬力</td><td>268,000</td><td><span class="src q">見積 Q-2026-0388</span>もりした邸・9月2日</td></tr>
+              <tr><td>既存機 撤去・処分</td><td>18,000</td><td><span class="src q">見積 Q-2026-0371</span>あさひハウジング・8月21日</td></tr>
+              <tr><td>冷媒配管 更新</td><td>84,000</td><td><span class="src m">過去12件の中ほど</span>72,000〜96,000</td></tr>
+              <tr><td>電気工事（専用回路）</td><td>42,000</td><td><span class="src t">単価表</span>電気-03</td></tr>
+              <tr class="none"><td>高所作業車</td><td>—</td><td><span class="src n">入っていません</span>天井高3.5m以上では、いつも計上</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </li>
+
+      <!-- 4 下書き -->
+      <li class="dm-s rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>4</b><time>17:43</time></p>
+          <h3>いつもの様式で、<br>見積書の下書きに。</h3>
+          <p>ロゴ・印影・振込先・端数の扱いまで、今お使いの見積書と同じ形。下書きは社長のスマホと事務所のパソコンに届きます。</p>
+        </div>
+        <figure class="dm-v">
+          <div class="shot-paper">
+            <div class="sp-stamp">下書き</div>
+            <p class="sp-t">御 見 積 書</p>
+            <div class="sp-hd"><div><b>くすのき歯科 御中</b><span>件名：事務所空調入替工事</span></div><div class="sp-no">No. Q-2026-0418<br>2026年10月14日<br><b>しらかわ設備株式会社</b></div></div>
+            <p class="sp-sum">御見積金額 <b>¥767,800</b><small>（税込）</small></p>
+            <table><tr><td>エアコン 天井カセット形 4馬力</td><td>2台</td><td>536,000</td></tr><tr><td>既存機 撤去・処分</td><td>2台</td><td>36,000</td></tr><tr><td>冷媒配管 更新</td><td>1式</td><td>84,000</td></tr><tr><td>電気工事（専用回路）</td><td>1式</td><td>42,000</td></tr><tr class="tx"><td>消費税（10%）</td><td></td><td>69,800</td></tr></table>
+          </div>
+        </figure>
+      </li>
+
+      <!-- 5 確認・承認 -->
+      <li class="dm-s dm-wide rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>5</b><time>18:05 事務所で</time></p>
+          <h3>印の付いた行だけ、<br>社長が見て直す。</h3>
+          <p>見るのは印の3行だけ。<strong>直して「承認」を押すまで、見積は送れません。</strong>誰が・いつ承認したかも残ります。</p>
+          <ul class="legend">
+            <li><i class="lg-y"></i>AIの自信が低い（読み取り・数量）</li>
+            <li><i class="lg-r"></i>いつもの値段とずれている</li>
+            <li><i class="lg-m"></i>いつも入る項目が抜けている</li>
+          </ul>
+        </div>
+        <figure class="dm-v">
+          <div class="app">
+            <div class="app-bar"><i></i><i></i><i></i><span>sekimaru.example/estimates/Q-2026-0418</span></div>
+            <div class="app-body">
+              <aside class="app-side" aria-hidden="true"><b>セキマル</b><span>ホーム</span><span class="on">見積</span><span>請求</span><span>入金</span><span>お客様</span><span>単価表</span></aside>
+              <div class="app-main">
+                <div class="am-h"><div><small>見積書 Q-2026-0418</small><b>くすのき歯科 様　事務所空調入替工事</b></div><span class="st ok">承認済み</span></div>
+                <table class="am-t">
+                  <thead><tr><th>品名</th><th>数量</th><th>単価</th><th>金額</th></tr></thead>
+                  <tbody>
+                    <tr class="warn"><td>エアコン 天カセ4馬力<span class="fix">社長が修正</span></td><td>2台</td><td><s>268,000</s> 245,000</td><td>490,000</td></tr>
+                    <tr><td>既存機 撤去・処分</td><td>2台</td><td>18,000</td><td>36,000</td></tr>
+                    <tr class="low"><td>冷媒配管 更新<span class="fix">数量を確認</span></td><td>1式</td><td>84,000</td><td>84,000</td></tr>
+                    <tr><td>電気工事（専用回路）</td><td>1式</td><td>42,000</td><td>42,000</td></tr>
+                    <tr class="miss"><td>高所作業車 1日<span class="fix">社長が追加</span></td><td>1日</td><td>30,000</td><td>30,000</td></tr>
+                  </tbody>
+                </table>
+                <div class="am-sum"><span>小計 682,000</span><span>消費税 68,200</span><b>合計 ¥750,200</b></div>
+              </div>
+              <div class="app-ai">
+                <p class="ai-h">確認 <span>3件</span></p>
+                <div class="ai-i w done"><b>本体が前回より12%高い</b><p>9月は 245,000円。仕入れ値は変わっていないため、前回の値段に直しました。</p></div>
+                <div class="ai-i y done"><b>配管の数量が不明</b><p>現場で約12m。1式のままでよいと確認。</p></div>
+                <div class="ai-i m done"><b>高所作業車が入っていない</b><p>天井高3.8m。1日分を追加。</p></div>
+                <div class="ai-ap"><b>承認しました</b>白川（代表）10/14 18:05<small>50万円以上は代表の承認が必要（自社で設定）</small></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </li>
+
+      <!-- 6 送る -->
+      <li class="dm-s rv">
+        <div class="dm-t">
+          <p class="dm-n"><b>6</b><time>18:07</time></p>
+          <h3>PDFにして、<br>メールかLINEで送る。</h3>
+          <p>送り状の文面も下書きされています。<strong>送信ボタンを押すのは人だけ</strong>。送った見積は「第1版」として保存され、受注したらそのまま請求書になります。</p>
+        </div>
+        <figure class="dm-v">
+          <div class="shot-send">
+            <div class="ss-r"><span>宛先</span><b>くすのき歯科 事務長 様</b></div>
+            <div class="ss-r"><span>件名</span><b>事務所空調入替工事のお見積り（しらかわ設備）</b></div>
+            <div class="ss-file"><i>PDF</i><div><b>御見積書_くすのき歯科_Q-2026-0418.pdf</b><small>1ページ・第1版・¥750,200</small></div></div>
+            <p class="ss-body">いつもお世話になっております。本日拝見した事務所のエアコン入替について、お見積りをお送りします。工事は半日・2名で、診療のない木曜午後を想定しています。</p>
+            <div class="ss-btns"><span>LINEで送る</span><span class="p">メールで送る</span></div>
+          </div>
+        </figure>
+      </li>
+    </ol>
+
+    <!-- 間違いに気づける仕組み -->
+    <div class="guard rv" id="guard">
+      <div class="guard-h">
+        <p class="eyebrow">いちばん聞かれること</p>
+        <h3>金額を間違えたら、<br>どう気づけますか？</h3>
+        <p>AIに任せきりにはしません。<b>送る前に4回、送った後にも1回</b>、人が気づける所を作っています。</p>
+      </div>
+      <ol class="guard-l">
+        <li><span>送る前</span><b>いつもの値段と比べる</b>同じ品目の過去の見積より10%以上ずれたら赤い印（上の例ではエアコン本体）。</li>
+        <li><span>送る前</span><b>抜けを知らせる</b>いつも一緒に入る項目が無ければ知らせます（上の例では高所作業車）。</li>
+        <li><span>送る前</span><b>自信のない行は止める</b>読み取りに自信がない行は黄色。人が確かめるまで送れません。</li>
+        <li><span>送る前</span><b>大きい金額は承認制</b>決めた金額以上は、代表の承認なしでは送れない設定にできます。</li>
+        <li class="after"><span>送った後</span><b>版で直せる</b>送った後に気づいたら「第2版」として送り直し。前の版と、どこを変えたかが残ります。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 始め方：準備 -->
+<section class="flow" id="flow" aria-labelledby="flow-h">
+  <div class="wrap">
+    <header class="sec-head side rv">
+      <div><p class="eyebrow">始め方</p><h2 id="flow-h">用意するのは、<br>過去の見積だけ。</h2></div>
+      <p class="sec-key"><b>御社の作業は約30分。</b>ファイルを集めて送っていただければ、取り込みと見積書の様式づくりはこちらで行います。<b>申し込みから最短4営業日</b>で、1件目の見積を作れます。</p>
+    </header>
+
+    <div class="prep rv">
+      <h3 class="prep-h">用意していただく物</h3>
+      <ul class="prep-l">
+        <li><b>過去の見積 50〜100件</b><span>直近1年分が目安。Excel・PDF・紙の写真のどれでも。フォルダごと共有か、まとめてアップロード。</span></li>
+        <li><b>いつもの見積書を1枚</b><span>ロゴ・印影・振込先が入った物。この形をそのまま再現します。</span></li>
+        <li><b>単価表・仕入れ値の表</b><span class="opt-t">あれば</span><span>無ければ、過去の見積から単価表の下書きを作ります。</span></li>
+      </ul>
+    </div>
+
+    <div class="lane rv" role="table" aria-label="導入の流れ">
+      <div class="lane-row lane-time" role="row">
+        <span role="columnheader" class="lane-lab"></span>
+        <span role="columnheader">申し込み当日</span><span role="columnheader">1〜3営業日</span><span role="columnheader">4営業日目</span><span role="columnheader">その後2週間</span>
+      </div>
+      <div class="lane-row lane-step" role="row">
+        <span role="rowheader" class="lane-lab">ステップ</span>
+        <span role="cell"><b>1</b>相談と受け渡し<small>オンライン30分</small></span>
+        <span role="cell"><b>2</b>取り込み</span>
+        <span role="cell"><b>3</b>確認会と1件目<small>30分</small></span>
+        <span role="cell"><b>4</b>無料のお試し</span>
+      </div>
+      <div class="lane-row lane-you" role="row">
+        <span role="rowheader" class="lane-lab">御社</span>
+        <span role="cell">過去の見積と見積書1枚を送る<sup>※1</sup></span>
+        <span role="cell">待つだけ</span>
+        <span role="cell">単価表の下書きを見て、違う所を伝える</span>
+        <span role="cell">実際の現場で使い、続けるか決める<sup>※2</sup></span>
+      </div>
+      <div class="lane-row lane-us" role="row">
+        <span role="rowheader" class="lane-lab">セキマル</span>
+        <span role="cell">ファイルの抜けがないか、その場で確認</span>
+        <span role="cell">品目と単価を読み取り、単価表と見積書の様式を作る</span>
+        <span role="cell">一緒に1件目の見積を作ってみる</span>
+        <span role="cell">週1回、15分の使い方相談</span>
+      </div>
+    </div>
+    <ol class="lane-m">
+      <li data-n="1"><h3>相談と受け渡し<small>申し込み当日・30分</small></h3><p><b>御社</b>過去の見積と見積書1枚を送る<sup>※1</sup></p><p class="us"><b>セキマル</b>ファイルの抜けがないか、その場で確認</p></li>
+      <li data-n="2"><h3>取り込み<small>1〜3営業日</small></h3><p><b>御社</b>待つだけ</p><p class="us"><b>セキマル</b>品目と単価を読み取り、単価表と様式を作る</p></li>
+      <li data-n="3"><h3>確認会と1件目<small>4営業日目・30分</small></h3><p><b>御社</b>単価表の下書きを見て、違う所を伝える</p><p class="us"><b>セキマル</b>一緒に1件目の見積を作ってみる</p></li>
+      <li data-n="4"><h3>無料のお試し<small>その後2週間</small></h3><p><b>御社</b>実際の現場で使い、続けるか決める<sup>※2</sup></p><p class="us"><b>セキマル</b>週1回、15分の使い方相談</p></li>
+    </ol>
+    <p class="fn">※1 紙しかない場合は、スマホで撮った写真で構いません。件数が少なくても始められます（単価表を一緒に作ります）。　※2 お試しが終わっても、自動で有料にはなりません。</p>
+  </div>
+</section>
+
+<!-- これまでの夜と、これから -->
+<section class="night" id="problem" aria-labelledby="problem-h">
+  <div class="wrap night-in">
+    <div class="night-head rv">
+      <p class="eyebrow">変わること</p>
+      <h2 id="problem-h">見積は、<br>いつも「今日の最後の仕事」<br>でした。</h2>
+      <p>工事は昼間。見積と請求は、職人さんが帰ったあとの事務所に残ります。ある設備会社の社長の、よくある一日と、これからの一日です。</p>
+    </div>
+    <ol class="clock">
+      <li class="rv"><time>17:30</time><div><h3>現場を出る。明細はメモ帳に。</h3><p>「4馬力」「天カセ」「処分あり」。自分にしか読めない字で、走り書き。</p><p class="now">これから：車の中で撮って、読み取りは6秒。</p></div></li>
+      <li class="rv"><time>19:10</time><div><h3>事務所でメモを解読して、Excelに打ち直す。</h3><p>前の見積ファイルをコピーして、品名と数量を一行ずつ書き換える。</p><p class="now">これから：事務所に着く前に、下書きができている。</p></div></li>
+      <li class="rv"><time>21:40</time><div><h3>単価が思い出せず、半年前の見積を探す。</h3><p>フォルダは「見積_最新」「見積_最新2」。人によって値段がばらつく原因もここ。</p><p class="now">これから：過去の見積から引いた単価と、その出どころが並ぶ。</p></div></li>
+      <li class="rv late"><time>翌朝</time><div><h3>「処分費が入ってないよ」と電話。出し直し。</h3><p>受注したら、同じ内容を請求書にもう一度。入金の確認は月末に通帳で。</p><p class="now">これから：抜けは送る前に印。請求書は見積からそのまま。</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 見積のあと：請求と入金 -->
+<section class="feat" id="features" aria-labelledby="feat-h">
+  <article class="f f3">
+    <div class="wrap f-in">
+      <div class="f-txt rv">
+        <p class="eyebrow">見積のあとも</p>
+        <h2 id="feat-h" class="f-h2">受注したら、そのまま請求書。<br>入金まで見張ります。</h2>
+        <p>見積をワンタップで請求書に。インボイス制度の形式で発行し、銀行の明細と照らして入金を確かめます。<strong>払われていない請求は、期日の翌朝にお知らせ</strong>します。</p>
+        <ul class="ck">
+          <li>見積→請求書→領収書を、同じ内容のまま作成</li>
+          <li>追加工事は「見積の第2版」から請求書へ。差額も自動で計算</li>
+          <li>未入金は期日の翌朝に通知。催促文の下書きも用意</li>
+        </ul>
+      </div>
+      <figure class="f-vis rv">
+        <div class="inv">
+          <div class="inv-h"><b>請求と入金</b><span>10月</span></div>
+          <div class="inv-alert"><b>期日を過ぎた請求が1件あります</b><span>あさひハウジング 様　¥132,000（10/10期日）</span><em>催促文を見る</em></div>
+          <ul class="inv-l">
+            <li><span class="dot paid"></span><span>もりした邸 様</span><span>¥583,000</span><span class="s paid">入金済み</span></li>
+            <li><span class="dot late"></span><span>あさひハウジング 様</span><span>¥132,000</span><span class="s late">期日超過</span></li>
+            <li><span class="dot wait"></span><span>みどり台保育園 様</span><span>¥286,000</span><span class="s wait">入金待ち</span></li>
+            <li><span class="dot wait"></span><span>高橋様邸</span><span>¥64,900</span><span class="s wait">入金待ち</span></li>
+            <li><span class="dot draft"></span><span>くすのき歯科 様</span><span>¥750,200</span><span class="s draft">工事後に請求</span></li>
+          </ul>
+          <div class="inv-f">今月の請求 5件　入金済み 1件　<b>残り ¥1,233,100</b></div>
+        </div>
+        <figcaption>請求・入金の状況を1画面で（画面はイメージ・社名は架空）</figcaption>
+      </figure>
+    </div>
+  </article>
+</section>
+
+<!-- 中間CTA -->
+<aside class="mid-cta" aria-label="デモのご案内">
+  <div class="wrap mid-in">
+    <p><b>御社の見積書で、上の流れを30分でお見せします。</b>今お使いの見積書（Excel・PDF・紙の写真）を1枚お持ちください。</p>
+    <a class="btn btn-p sm" href="contact.html?type=demo">無料デモを予約する</a>
+  </div>
+</aside>
+
+<!-- 料金 -->
+<section class="price" id="price" aria-labelledby="price-h">
+  <div class="wrap">
+    <header class="sec-head side rv">
+      <div><p class="eyebrow">料金</p><h2 id="price-h">初期費用0円。<br>2週間は無料で試せます。</h2></div>
+      <div class="bill" role="group" aria-label="支払い方法">
+        <button type="button" class="on" data-bill="m" aria-pressed="true">月払い</button>
+        <button type="button" data-bill="y" aria-pressed="false">年払い<small>2か月分おトク</small></button>
+      </div>
+    </header>
+    <div class="plans rv" role="table" aria-label="料金プランの比較">
+      <div class="pl-row pl-head" role="row">
+        <span role="columnheader" class="pl-lab"><span class="sr">項目</span><b>どのプランも</b>初期費用 0円<br>2週間の無料お試し<br>取り込みの代行つき</span>
+        <div role="columnheader" class="pl-col">
+          <p class="pl-n">ライト</p><p class="pl-for">ひとり親方・夫婦の工務店に</p>
+          <p class="pl-p"><span class="yen">¥</span><b data-m="4,980" data-y="4,150">4,980</b><span class="per">/月</span></p>
+          <p class="pl-y" data-m="月ごとのお支払い" data-y="年額 49,800円（一括）">月ごとのお支払い</p>
+          <a class="btn btn-o" href="contact.html?type=doc&amp;plan=light">資料をもらう</a>
+        </div>
+        <div role="columnheader" class="pl-col rec">
+          <p class="pl-badge">いちばん選ばれています</p>
+          <p class="pl-n">スタンダード</p><p class="pl-for">社員5名までの工務店・設備会社に</p>
+          <p class="pl-p"><span class="yen">¥</span><b data-m="9,800" data-y="8,170">9,800</b><span class="per">/月</span></p>
+          <p class="pl-y" data-m="月ごとのお支払い" data-y="年額 98,000円（一括）">月ごとのお支払い</p>
+          <a class="btn btn-p sm" href="contact.html?type=demo&amp;plan=standard">デモで確かめる</a>
+        </div>
+        <div role="columnheader" class="pl-col">
+          <p class="pl-n">プロ</p><p class="pl-for">現場が多い・営業所がある会社に</p>
+          <p class="pl-p"><span class="yen">¥</span><b data-m="19,800" data-y="16,500">19,800</b><span class="per">/月</span></p>
+          <p class="pl-y" data-m="月ごとのお支払い" data-y="年額 198,000円（一括）">月ごとのお支払い</p>
+          <a class="btn btn-o" href="contact.html?type=consult&amp;plan=pro">料金を相談する</a>
+        </div>
+      </div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">使える人数</span><span role="cell">1人</span><span role="cell">5人まで</span><span role="cell">20人まで</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">見積・請求の件数</span><span role="cell">月30件まで</span><span role="cell">無制限</span><span role="cell">無制限</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">メモ・音声から下書き</span><span role="cell" class="y">あり</span><span role="cell" class="y">あり</span><span role="cell" class="y">あり</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">過去の見積との金額チェック</span><span role="cell" class="n">—</span><span role="cell" class="y">あり</span><span role="cell" class="y">あり</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">承認のルール（金額で設定）</span><span role="cell" class="n">—</span><span role="cell" class="y">あり</span><span role="cell" class="y">あり</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">入金の確認・未入金の通知</span><span role="cell" class="n">—</span><span role="cell" class="y">あり</span><span role="cell" class="y">あり</span></div>
+      <div class="pl-row" role="row"><span role="rowheader" class="pl-lab">会計ソフトへの書き出し</span><span role="cell">CSVのみ</span><span role="cell">CSVのみ</span><span role="cell">主要ソフトと連携</span></div>
+    </div>
+    <div class="pl-m" aria-label="料金プラン（スマホ表示）">
+      <div class="pl-c "><p class="pl-n">ライト</p><p class="pl-for">ひとり親方・夫婦の工務店に</p><p class="pl-p"><span class="yen">¥</span><b data-m="4,980" data-y="4,150">4,980</b><span class="per">/月</span></p><p class="pl-y" data-m="月ごとのお支払い" data-y="年額 49,800円（一括）">月ごとのお支払い</p><ul><li><span>使える人数</span><span>1人</span></li><li><span>件数</span><span>月30件まで</span></li><li><span>メモ・音声から下書き</span><span>あり</span></li><li><span>金額チェック・承認</span><span>—</span></li><li><span>入金の確認</span><span>—</span></li></ul><a class="btn btn-o" href="contact.html?type=doc&amp;plan=light">資料をもらう</a></div>
+      <div class="pl-c rec"><p class="pl-badge">いちばん選ばれています</p><p class="pl-n">スタンダード</p><p class="pl-for">社員5名までの工務店・設備会社に</p><p class="pl-p"><span class="yen">¥</span><b data-m="9,800" data-y="8,170">9,800</b><span class="per">/月</span></p><p class="pl-y" data-m="月ごとのお支払い" data-y="年額 98,000円（一括）">月ごとのお支払い</p><ul><li><span>使える人数</span><span>5人まで</span></li><li><span>件数</span><span>無制限</span></li><li><span>メモ・音声から下書き</span><span>あり</span></li><li><span>金額チェック・承認</span><span>あり</span></li><li><span>入金の確認</span><span>あり</span></li></ul><a class="btn btn-p sm" href="contact.html?type=demo&amp;plan=standard">デモで確かめる</a></div>
+      <div class="pl-c "><p class="pl-n">プロ</p><p class="pl-for">現場が多い・営業所がある会社に</p><p class="pl-p"><span class="yen">¥</span><b data-m="19,800" data-y="16,500">19,800</b><span class="per">/月</span></p><p class="pl-y" data-m="月ごとのお支払い" data-y="年額 198,000円（一括）">月ごとのお支払い</p><ul><li><span>使える人数</span><span>20人まで</span></li><li><span>件数</span><span>無制限</span></li><li><span>メモ・音声から下書き</span><span>あり</span></li><li><span>金額チェック・承認</span><span>あり</span></li><li><span>会計ソフト</span><span>主要ソフトと連携</span></li></ul><a class="btn btn-o" href="contact.html?type=consult&amp;plan=pro">料金を相談する</a></div>
+    </div>
+    <p class="fn">※表示は税抜きです。年払いは1か月あたりに換算した金額です。最低利用期間はありません（年払いは1年単位）。※架空の料金です。</p>
+  </div>
+</section>
+
+<!-- 安心の材料（案Cの信頼の見せ方） -->
+<section class="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <h2 id="trust-h" class="trust-h rv">安心して任せていただくために</h2>
+    <ul class="trust-l rv">
+      <li><b>AIは下書きまで</b><span>送信・承認は必ず人の操作。誰が承認したかも残ります。</span></li>
+      <li><b>見積は御社だけの物</b><span>御社の単価が、他社の見積に使われることはありません。<sup>※</sup></span></li>
+      <li><b>インボイスの形式</b><span>登録番号・税率ごとの金額を自動で記載します。</span></li>
+      <li><b>自動で有料になりません</b><span>お試しのあと、続けると決めた時だけ契約です。</span></li>
+    </ul>
+    <p class="fn">※架空のサービスのため、実際のデータの保管・運用は行っていません。</p>
+  </div>
+</section>
+
+<!-- 導入前後（案Cの根拠つき数字・量を絞って後ろへ） -->
+<section class="ba" id="result" aria-labelledby="ba-h">
+  <div class="wrap ba-in">
+    <div class="ba-head rv">
+      <p class="eyebrow">導入前と後（想定）</p>
+      <h2 id="ba-h">ひと月の見積の時間が、<br>18時間から3時間に。</h2>
+      <p>従業員10名以下の工事会社で、導入前の1か月と導入後3か月目の1か月を比べた想定です。</p>
+    </div>
+    <div class="ba-tbl rv">
+      <div class="ba-legend" aria-hidden="true"><span class="b">導入前</span><span class="a">導入後</span></div>
+      <dl>
+        <div class="ba-r"><dt>見積づくりの時間</dt><dd><div class="bar"><i class="b" style="--w:100%"></i><i class="a" style="--w:17%"></i></div><span class="v"><s>18時間</s><b>3時間</b></span></dd></div>
+        <div class="ba-r"><dt>見積の出し直し</dt><dd><div class="bar"><i class="b" style="--w:100%"></i><i class="a" style="--w:25%"></i></div><span class="v"><s>8件</s><b>2件</b></span></dd></div>
+        <div class="ba-r"><dt>請求漏れ</dt><dd><div class="bar"><i class="b" style="--w:100%"></i><i class="a" style="--w:0%"></i></div><span class="v"><s>2件</s><b>0件</b></span></dd></div>
+      </dl>
+      <p class="fn">※すべて架空のデモ数値です。1社あたり1か月の平均として想定。見積は月30〜45件。時間は社長・事務担当の作業時間の合計で、現場での聞き取りは含みません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- お客様の声（2件に絞る） -->
+<section class="voice" id="voice" aria-labelledby="voice-h">
+  <div class="wrap">
+    <header class="sec-head rv">
+      <p class="eyebrow">使っている会社の声</p>
+      <h2 id="voice-h">社長の夜が、変わりました。</h2>
+      <p class="sec-note">掲載している会社・人物・声はすべて架空です（ポートフォリオ用のデモ）。</p>
+    </header>
+    <div class="v-grid">
+      <figure class="v-main rv">
+        <ul class="v-tags"><li>設備工事</li><li>従業員 8名</li><li>メモと音声で見積</li></ul>
+        <blockquote>見積は、ずっと夜の仕事でした。いまは帰りの車でメモを撮って、事務所に着いたら印の所だけ見て送るだけ。<em>平日の夜に、子どもと夕飯を食べられるようになりました。</em></blockquote>
+        <figcaption><span class="av" aria-hidden="true">設</span><span><b>しらかわ設備 株式会社</b>代表取締役 白川 様（架空）</span></figcaption>
+      </figure>
+      <div class="v-sub">
+        <figure class="rv">
+          <ul class="v-tags"><li>工務店</li><li>従業員 5名</li><li>金額チェック</li></ul>
+          <blockquote>若手が作った見積でも、処分費の入れ忘れをAIが止めてくれる。単価の出どころが出るので、私が全部見なくてよくなりました。</blockquote>
+          <figcaption><span class="av" aria-hidden="true">工</span><span><b>くすのき工務店</b>専務 様（架空）</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- よくある質問 -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="faq-head rv">
+      <p class="eyebrow">よくある質問</p>
+      <h2 id="faq-h">導入前に、<br>よく聞かれること</h2>
+      <p>ここにない質問は、お気軽にお問い合わせください。1営業日以内にお返事します。</p>
+      <a class="txt-link" href="contact.html?type=consult">質問を送る</a>
+    </div>
+    <div class="faq-l rv">
+      <details>
+        <summary>スマホが苦手な職人でも使えますか？</summary>
+        <div><p>はい。現場でやることは「撮る」か「話す」の2つだけです。LINEに写真を送るのと同じ感覚で使えるように作っています。お試し期間中は、週1回15分の使い方相談もあります。</p></div>
+      </details>
+      <details>
+        <summary>過去の見積が少ない・紙しかありません。</summary>
+        <div><p>始められます。紙はスマホで撮った写真で構いません。件数が少ない場合は、確認会で単価表を一緒に作り、使うほど単価が揃っていきます。</p></div>
+      </details>
+      <details>
+        <summary>今使っているExcelの見積書の形は、そのまま使えますか？</summary>
+        <div><p>使えます。今お使いの見積書を1枚お送りいただければ、ロゴ・項目の並び・端数の扱いまで同じ形で出力できるよう、こちらで設定します。</p></div>
+      </details>
+      <details>
+        <summary>仕入れ値が上がった時は、どうなりますか？</summary>
+        <div><p>単価表の値段を1か所直せば、次の見積から新しい値段で引きます。メーカーの価格改定の時期には、変わりそうな品目を一覧でお知らせします。</p></div>
+      </details>
+      <details>
+        <summary>元請けの指定の書式で出したい時は？</summary>
+        <div><p>書式は何種類でも登録できます。宛先ごとに使う書式を決めておけば、下書きの時点でその形になります。</p></div>
+      </details>
+      <details>
+        <summary>インボイス制度・電子帳簿保存法に対応していますか？</summary>
+        <div><p>適格請求書の記載事項（登録番号・税率ごとの合計など）を自動で入れて発行します。発行した見積・請求書は、検索できる形で保存されます。</p></div>
+      </details>
+      <details>
+        <summary>解約したら、データはどうなりますか？</summary>
+        <div><p>解約後90日間は、見積・請求書・単価表をまとめて書き出せます。その後、データは消去します。解約の手数料はかかりません。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 最後のCTA -->
+<section class="end" aria-labelledby="end-h">
+  <div class="wrap end-in">
+    <div class="end-copy rv">
+      <h2 id="end-h">今夜の見積から、<br>軽くしませんか。</h2>
+      <p>入力は約1分。営業の電話をこちらからかけることはありません。</p>
+      <p class="end-sub">料金や導入の進め方だけ聞きたい方は <a href="contact.html?type=consult">メールで相談する</a></p>
+    </div>
+    <div class="doors rv">
+      <a class="door" href="contact.html?type=doc">
+        <span class="door-k">まずは読んでみる</span>
+        <b>資料をもらう（無料）</b>
+        <span class="door-d">画面・料金・準備の進め方をまとめたPDF 24ページ。送信後すぐにメールでお届けします。</span>
+        <span class="door-a" aria-hidden="true">→</span>
+      </a>
+      <a class="door alt" href="contact.html?type=demo">
+        <span class="door-k">御社の見積書で確かめる</span>
+        <b>無料デモを予約する</b>
+        <span class="door-d">オンライン30分。見積書を1枚お持ちいただければ、その場で下書きを作ってみせます。</span>
+        <span class="door-a" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="gf">
+  <div class="wrap gf-in">
+    <div class="gf-co">
+      <a class="logo" href="#top"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="14" y="19.5" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New">積</text></svg><span>セキマル</span></a>
+      <p class="gf-tag">工務店・設備工事の見積と請求を、AIで。</p>
+      <dl class="gf-info">
+        <div><dt>運営会社</dt><dd>株式会社みずなら計算室（架空）</dd></div>
+        <div><dt>所在地</dt><dd>〒000-0000 みずなら県 本町1-2-3（架空）</dd></div>
+        <div><dt>電話</dt><dd>000-0000-0000（平日 9:00〜18:00・架空）</dd></div>
+      </dl>
+    </div>
+    <nav class="gf-nav" aria-label="フッターの案内">
+      <div><p>サービス</p><a href="#demo">見積ができるまで</a><a href="#flow">始め方</a><a href="#price">料金</a><a href="#faq">よくある質問</a></div>
+      <div><p>お問い合わせ</p><a href="contact.html?type=doc">資料をもらう</a><a href="contact.html?type=demo">デモを予約する</a><a href="contact.html?type=consult">料金・導入の相談</a></div>
+      <div><p>会社と規約</p><a href="privacy.html">プライバシーポリシー</a><a href="privacy.html#security">情報セキュリティ</a><a href="privacy.html#contact">個人情報の窓口</a></div>
+    </nav>
+  </div>
+  <div class="wrap gf-bt">
+    <p>このページは、ポートフォリオ用に制作した架空のサービスです。セキマル・株式会社みずなら計算室、掲載の数値・声・会社名はすべて架空で、実在の企業・人物とは関係ありません。</p>
+    <p><small>&copy; 2026 Mizunara Keisanshitsu (fictional)</small></p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

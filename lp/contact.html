@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資料請求・デモ予約｜セキマル</title>
+<meta name="description" content="セキマルの資料請求・無料デモ予約のフォームです。3ステップ・約1分で終わります。※ポートフォリオ用の架空のサービスです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/form.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12.5' fill='%23fff' stroke='%23c8432b' stroke-width='2.5'/%3E%3Ctext x='14' y='19.5' text-anchor='middle' font-size='14' font-weight='900' fill='%23c8432b'%3E積%3C/text%3E%3C/svg%3E">
+</head>
+<body class="cf-body">
+<a class="skip" href="#form">フォームへ移動</a>
+<header class="gh cf-gh">
+  <div class="wrap gh-in">
+    <a class="logo" href="index.html" aria-label="セキマル トップへ">
+      <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="2.5"/><text x="14" y="19.5" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor" font-family="Zen Kaku Gothic New">積</text></svg>
+      <span>セキマル</span><small>工務店・設備工事の見積AI</small>
+    </a>
+    <div class="cf-help"><span>入力で困ったら</span><b>000-0000-0000</b><small>平日 9:00〜18:00（架空）</small></div>
+    <a class="cf-back" href="index.html">サービスの説明に戻る</a>
+  </div>
+</header>
+
+<main class="cf" id="main">
+  <div class="wrap cf-in">
+
+    <aside class="cf-side" aria-label="このフォームについて">
+      <p class="eyebrow" id="side-k">資料請求</p>
+      <h1 class="cf-h1" id="side-h">見積・請求のAI化が<br>3分でわかる資料をお送りします。</h1>
+      <div class="cf-doc" id="side-doc" aria-hidden="true">
+        <div class="pdf"><span class="pdf-l">セキマル</span><b>工務店・設備の<br>見積を、夜の<br>仕事から外す。</b><small>サービス資料 2026年版</small><i></i></div>
+        <ul><li>メモ1枚から見積までの画面</li><li>金額の間違いに気づける仕組み</li><li>準備の進め方（約30分・最短4営業日）</li><li>料金プランの比較</li></ul>
+      </div>
+      <ul class="cf-promise">
+        <li><b>営業の電話はしません</b>こちらからの連絡はメールだけです。</li>
+        <li><b>入力は約1分</b>3つのステップ。途中で戻って直せます。</li>
+        <li><b>情報の扱い</b><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に沿って管理します。</li>
+      </ul>
+      <details class="cf-faq">
+        <summary>送る前によく聞かれること</summary>
+        <dl>
+          <dt>ひとり親方でも申し込めますか？</dt><dd>はい。会社名の欄には屋号をご記入ください。</dd>
+          <dt>デモには何を用意すればいいですか？</dt><dd>今お使いの見積書を1枚（Excel・PDF・紙の写真）。それで下書きを作ってみせます。</dd>
+          <dt>資料はいつ届きますか？</dt><dd>送信後すぐに、ご入力のメールアドレスへ届きます。</dd>
+        </dl>
+      </details>
+    </aside>
+
+    <section class="cf-main" id="form" aria-labelledby="form-h">
+      <div class="cf-card">
+        <div class="cf-top" id="cf-top">
+          <h2 id="form-h" class="cf-title" tabindex="-1">ご入力（3ステップ・約1分）</h2>
+          <p class="cf-req"><span class="req">必須</span>の項目だけ入力すれば送れます</p>
+        </div>
+
+        <!-- 進み具合 -->
+        <div class="prog" id="prog" data-testid="progress">
+          <ol>
+            <li class="cur" data-s="1"><b>1</b><span>ご用件</span></li>
+            <li data-s="2"><b>2</b><span>会社のこと</span></li>
+            <li data-s="3"><b>3</b><span>ご連絡先</span></li>
+            <li data-s="4"><b><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></b><span>確認</span></li>
+          </ol>
+          <div class="prog-bar"><i id="prog-fill" style="width:0%"></i></div>
+          <p class="prog-t" id="prog-t" aria-live="polite">ステップ1／3　あと約1分</p>
+        </div>
+
+        <form id="cform" novalidate>
+          <div class="sum" id="sum" role="alert" hidden data-testid="error-summary"><b>入力内容を確かめてください</b><ul></ul></div>
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <!-- ステップ1 -->
+          <fieldset class="step" data-step="1" data-testid="step1">
+            <legend class="sr">ステップ1 ご用件</legend>
+            <div class="fld" data-f="type">
+              <p class="lab" id="lab-type">ご用件<span class="req">必須</span></p>
+              <div class="tiles" role="radiogroup" aria-labelledby="lab-type">
+                <label class="tile"><input type="radio" name="type" value="doc" data-testid="type-doc"><span><b>資料をもらう</b><small>PDF 24ページ・すぐ届きます</small></span></label>
+                <label class="tile"><input type="radio" name="type" value="demo" data-testid="type-demo"><span><b>デモを予約する</b><small>オンライン30分・画面を見ながら</small></span></label>
+                <label class="tile"><input type="radio" name="type" value="consult" data-testid="type-consult"><span><b>料金・導入の相談</b><small>メールでお返事します</small></span></label>
+              </div>
+              <p class="err" id="err-type"></p>
+            </div>
+
+            <div class="demo-box" id="demo-box" hidden>
+              <p class="demo-h">デモのご希望日時</p>
+              <div class="row2">
+                <div class="fld" data-f="date">
+                  <label class="lab" for="f-date">第1希望の日<span class="req">必須</span></label>
+                  <input id="f-date" name="date" type="date" aria-describedby="hint-date err-date" data-testid="date">
+                  <p class="hint" id="hint-date">平日のみ。翌営業日から60日先まで選べます</p>
+                  <p class="err" id="err-date"></p>
+                </div>
+                <div class="fld" data-f="slot">
+                  <label class="lab" for="f-slot">時間帯<span class="req">必須</span></label>
+                  <select id="f-slot" name="slot" aria-describedby="err-slot" data-testid="slot">
+                    <option value="">選んでください</option>
+                    <option>10:00〜12:00</option><option>13:00〜15:00</option><option>15:00〜17:00</option><option>どの時間でもよい</option>
+                  </select>
+                  <p class="err" id="err-slot"></p>
+                </div>
+              </div>
+              <p class="hint">担当者が日程を確かめて、1営業日以内にメールで確定のご連絡をします。</p>
+            </div>
+
+            <div class="fld" data-f="pains">
+              <p class="lab" id="lab-pains">いま困っていること<span class="opt">任意・いくつでも</span></p>
+              <div class="chips" role="group" aria-labelledby="lab-pains">
+                <label class="chip"><input type="checkbox" name="pains" value="見積に時間がかかる"><span>見積に時間がかかる</span></label>
+                <label class="chip"><input type="checkbox" name="pains" value="人によって金額がばらつく"><span>人によって金額がばらつく</span></label>
+                <label class="chip"><input type="checkbox" name="pains" value="処分費などの入れ忘れ"><span>処分費などの入れ忘れ</span></label>
+                <label class="chip"><input type="checkbox" name="pains" value="請求漏れ・二度手間がある"><span>請求漏れ・二度手間がある</span></label>
+                <label class="chip"><input type="checkbox" name="pains" value="入金の確認が大変"><span>入金の確認が大変</span></label>
+                <label class="chip"><input type="checkbox" name="pains" value="インボイス対応が不安"><span>インボイス対応が不安</span></label>
+              </div>
+              <p class="hint">選んでいただくと、資料やデモでその部分を詳しくご案内します。</p>
+            </div>
+          </fieldset>
+
+          <!-- ステップ2 -->
+          <fieldset class="step" data-step="2" hidden data-testid="step2">
+            <legend class="sr">ステップ2 会社のこと</legend>
+            <div class="fld" data-f="company">
+              <label class="lab" for="f-company">会社名・屋号<span class="req">必須</span></label>
+              <input id="f-company" name="company" type="text" autocomplete="organization" placeholder="例：株式会社しらかわ設備" maxlength="60" aria-describedby="err-company" data-testid="company">
+              <p class="err" id="err-company"></p>
+            </div>
+            <div class="row2">
+              <div class="fld" data-f="industry">
+                <label class="lab" for="f-industry">工事の種類<span class="req">必須</span></label>
+                <select id="f-industry" name="industry" aria-describedby="err-industry" data-testid="industry">
+                  <option value="">選んでください</option>
+                  <option>工務店・リフォーム</option><option>新築・住宅会社</option><option>電気工事</option><option>空調・管工事</option><option>水道・給湯設備</option><option>内装・塗装・外構</option><option>その他の工事業</option>
+                </select>
+                <p class="err" id="err-industry"></p>
+              </div>
+              <div class="fld" data-f="size">
+                <p class="lab" id="lab-size">従業員数<span class="req">必須</span></p>
+                <div class="seg" role="radiogroup" aria-labelledby="lab-size">
+                  <label><input type="radio" name="size" value="1〜5名" data-testid="size-1"><span>1〜5名</span></label>
+                  <label><input type="radio" name="size" value="6〜20名"><span>6〜20名</span></label>
+                  <label><input type="radio" name="size" value="21〜50名"><span>21〜50名</span></label>
+                  <label><input type="radio" name="size" value="51名以上"><span>51名以上</span></label>
+                </div>
+                <p class="err" id="err-size"></p>
+              </div>
+            </div>
+            <div class="fld zip" data-f="zip">
+              <label class="lab" for="f-zip">郵便番号<span class="req">必須</span></label>
+              <div class="zip-row">
+                <span class="zip-mk" aria-hidden="true">〒</span>
+                <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="例：390-0811" maxlength="8" aria-describedby="hint-zip err-zip" data-testid="zip">
+                <span class="zip-st" id="zip-st" aria-live="polite" data-testid="zip-status"></span>
+              </div>
+              <p class="hint" id="hint-zip">7けたを入れると、住所を自動で入力します（ハイフンなしでも可）</p>
+              <p class="err" id="err-zip"></p>
+            </div>
+            <div class="fld" data-f="address">
+              <label class="lab" for="f-address">住所（都道府県・市区町村）<span class="req">必須</span></label>
+              <input id="f-address" name="address" type="text" autocomplete="address-level1" placeholder="例：長野県松本市中央" aria-describedby="err-address" data-testid="address">
+              <p class="err" id="err-address"></p>
+            </div>
+            <div class="fld" data-f="address2">
+              <label class="lab" for="f-address2">番地・建物名<span class="opt">任意</span></label>
+              <input id="f-address2" name="address2" type="text" autocomplete="address-line2" placeholder="例：1-2-3 みずならビル2階" data-testid="address2">
+            </div>
+          </fieldset>
+
+          <!-- ステップ3 -->
+          <fieldset class="step" data-step="3" hidden data-testid="step3">
+            <legend class="sr">ステップ3 ご連絡先</legend>
+            <div class="row2">
+              <div class="fld" data-f="name">
+                <label class="lab" for="f-name">お名前<span class="req">必須</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="例：白川 太郎" maxlength="40" aria-describedby="err-name" data-testid="name">
+                <p class="err" id="err-name"></p>
+              </div>
+              <div class="fld" data-f="kana">
+                <label class="lab" for="f-kana">ふりがな<span class="opt">任意</span></label>
+                <input id="f-kana" name="kana" type="text" placeholder="例：しらかわ たろう" maxlength="40" aria-describedby="err-kana" data-testid="kana">
+                <p class="err" id="err-kana"></p>
+              </div>
+            </div>
+            <div class="fld" data-f="email">
+              <label class="lab" for="f-email">メールアドレス<span class="req">必須</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="例：taro@shirakawa-setsubi.example" aria-describedby="hint-email err-email" data-testid="email">
+              <p class="hint" id="hint-email">資料・デモの案内をこのアドレスへお送りします</p>
+              <p class="sug" id="sug-email" hidden data-testid="email-suggest"></p>
+              <p class="err" id="err-email"></p>
+            </div>
+            <div class="fld" data-f="tel">
+              <label class="lab" for="f-tel">電話番号<span class="opt" id="tel-opt">任意</span><span class="req" id="tel-req" hidden>デモは必須</span></label>
+              <input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="例：0263-00-0000" maxlength="15" aria-describedby="hint-tel err-tel" data-testid="tel">
+              <p class="hint" id="hint-tel">デモ当日につながらない時だけ使います。営業の電話はしません</p>
+              <p class="err" id="err-tel"></p>
+            </div>
+            <div class="fld" data-f="message">
+              <label class="lab" for="f-message">ご質問・ご要望<span class="opt">任意</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="500" placeholder="例：今はExcelで見積を作っています。月に40件ほどです。" aria-describedby="cnt-message err-message" data-testid="message"></textarea>
+              <p class="hint cnt" id="cnt-message">0／500文字</p>
+              <p class="err" id="err-message"></p>
+            </div>
+            <div class="fld agree" data-f="agree">
+              <label class="ag"><input type="checkbox" name="agree" value="yes" aria-describedby="err-agree" data-testid="agree"><span><a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></span></label>
+              <p class="err" id="err-agree"></p>
+            </div>
+          </fieldset>
+
+          <!-- 確認 -->
+          <div class="step confirm" data-step="4" hidden data-testid="confirm">
+            <p class="cf-lead">この内容で送信します。直したい所は「修正する」から戻れます。</p>
+            <div id="confirm-list"></div>
+            <p class="hint">送信すると、ご入力のメールアドレスに受付の確認メールが届きます。<br>（このページはポートフォリオ用のデモです。実際のメールは送られず、送信内容はこのパソコンの中にだけ保存されます）</p>
+          </div>
+
+          <div class="nav">
+            <button type="button" class="b-back" id="b-back" hidden data-testid="back">戻る</button>
+            <button type="button" class="b-next" id="b-next" data-testid="next">次へ進む<span aria-hidden="true">→</span></button>
+            <button type="submit" class="b-send" id="b-send" hidden data-testid="submit">この内容で送信する</button>
+          </div>
+          <p class="send-err" id="send-err" role="alert" hidden data-testid="send-error"></p>
+        </form>
+
+        <!-- 完了 -->
+        <div class="done" id="done" hidden tabindex="-1" data-testid="done">
+          <div class="done-mk" aria-hidden="true"><svg width="34" height="28" viewBox="0 0 34 28"><path d="M3 15l9 9L31 4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h2 class="done-h" id="done-h">お申し込みを受け付けました</h2>
+          <p class="done-id">受付番号 <b id="done-id" data-testid="receipt"></b></p>
+          <p class="done-lead" id="done-lead"></p>
+          <ol class="next" id="done-next"></ol>
+          <div class="done-demo"><b>見本のフォームです</b>入力した内容はどこにも送られていません。メールも届きません。</div>
+          <div class="done-btns"><a class="btn btn-g" href="index.html">サービスの説明に戻る</a><a class="txt-link" href="index.html#faq">よくある質問を見る</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="gf cf-gf">
+  <div class="wrap gf-bt">
+    <p>セキマル・株式会社みずなら計算室は、ポートフォリオ用に制作した架空のサービス・会社です。　<a href="privacy.html">プライバシーポリシー</a></p>
+    <p><small>&copy; 2026 Mizunara Keisanshitsu (fictional)</small></p>
+  </div>
+</footer>
+<script src="js/form.js" defer></script>
+</body>
+</html>

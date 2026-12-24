@@ -1,0 +1,49 @@
+<!doctype html><html lang="ja"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>コエ日報 - 届いた日報（上長・架空のデモ）</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff5a1f;--or3:#ffd9c8;--ink:#17171a;--sub:#5f6066;--mute:#97989e;--line:#e7e6e3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"M PLUS 1p","Hiragino Sans",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-size:14px}
+header{display:flex;align-items:center;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line)} header b{font-size:16px;letter-spacing:.04em} header span{font-size:12px;color:var(--sub)} header em{margin-left:auto;font-style:normal;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:1px 8px}
+.mk{display:flex;align-items:flex-end;gap:2px;height:16px} .mk i{width:4px;background:var(--or)}
+main{display:grid;grid-template-columns:minmax(0,260px) 1fr;min-height:calc(100vh - 53px)}
+@media (max-width:700px){main{grid-template-columns:1fr}}
+.list{border-right:1px solid var(--line);padding:12px 0} .list h2,.det h2{font-size:12px;color:var(--mute);font-weight:700;letter-spacing:.06em;padding:0 22px 8px}
+.it{padding:10px 22px;border-left:3px solid transparent} .it.on{background:#fbfaf8;border-left-color:var(--or)} .it b{display:block;font-size:14px} .it small{font-size:12px;color:var(--sub)}
+.new{font-size:10.5px;font-weight:800;color:#fff;background:var(--or);border-radius:3px;padding:0 5px;margin-left:6px}
+.det{padding:14px 22px 22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub);margin-bottom:12px} .meta b{color:var(--ink)}
+.fixn{display:flex;gap:8px;align-items:center;background:#fff4ee;border:1px solid var(--or3);border-radius:8px;padding:8px 12px;font-size:13px;margin-bottom:12px} .fixn b{color:#a8380e}
+.rp{padding:10px 0;border-top:1px solid var(--line)} .rp h3{font-size:15px;display:flex;gap:8px;align-items:center} .rp h3 span{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--sub)} .rp h3 em{margin-left:auto;font-style:normal;font-weight:800}
+.rp p{font-size:13.5px;line-height:1.65;margin-top:4px} .ed{background:#ffe2d4;color:#a8380e;font-weight:700;border-radius:2px;padding:0 1px}
+.was{font-size:12px;color:var(--sub);margin-top:4px} .was s{color:var(--mute)}
+.sec{margin-top:14px} .td{font-size:13px;padding:5px 0;border-top:1px solid var(--line)} .td b{color:var(--or);margin-right:8px}
+.ev{font-size:13.5px;margin-top:4px} .ev b{font-variant-numeric:tabular-nums}
+.empty{padding:28px 22px;color:var(--sub);font-size:13.5px;line-height:1.8} .empty b{display:block;color:var(--ink);font-size:15px}
+.foot{font-size:11px;color:var(--mute);padding:10px 22px;border-top:1px solid var(--line)}
+header b,header span{white-space:nowrap}header em{white-space:nowrap}.det h2{padding:0 0 8px}@media(max-width:480px){header{padding:12px 16px}header em{display:none}.it,.list h2{padding-left:16px}.det{padding:14px 16px}}</style></head><body>
+<header><span class="mk"><i style="height:6px"></i><i style="height:12px"></i><i style="height:9px"></i><i style="height:16px"></i></span><b>コエ日報</b><span>届いた日報（上長）</span><em>架空のデモ</em></header>
+<main><div class="list"><h2>受け取り箱</h2><div id="list"></div></div><div class="det" id="det"></div></main>
+<div class="foot">画面・会社名・人名・金額はすべて架空のデモです。</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WD='日月火水木金土';
+function md(d){const x=new Date(d+'T00:00:00');return (x.getMonth()+1)+'/'+x.getDate()+'（'+WD[x.getDay()]+'）';}
+function after(d){return d.filter(x=>x[0]!=='del').map(x=>x[0]==='ins'?'<mark class="ed">'+esc(x[1])+'</mark>':esc(x[1])).join('');}
+function before(d){return d.filter(x=>x[0]!=='ins').map(x=>x[0]==='del'?'<s>'+esc(x[1])+'</s>':esc(x[1])).join('');}
+window.loadInbox=async function(){
+  const box=window.BOX||[];
+  if(!box.length){$('#list').innerHTML='<div class="empty"><b>まだ届いていません</b>担当者が「上長へ提出」を押すと、ここに届きます。</div>';$('#det').innerHTML='';return box;}
+  $('#list').innerHTML=box.map((x,i)=>'<div class="it'+(i?'':' on')+'"><b>'+md(x.date)+' '+esc(x.who)+(i?'':'<span class="new">新着</span>')+'</b><small>'+x.report.length+'件の訪問・'+x.version+'版・'+x.submitted_at.slice(11,16)+' 提出</small></div>').join('');
+  const x=box[0]; const nfix=x.report.filter(r=>r.edited&&Object.keys(r.edited).length).length;
+  let h='<h2>日報</h2><div class="meta"><span><b>'+md(x.date)+'</b> の日報</span><span>担当 <b>'+esc(x.who)+'</b></span><span><b>'+x.version+'版</b>（'+x.submitted_at.slice(5,16).replace('-','/')+' 提出）</span></div>';
+  if(nfix) h+='<div class="fixn">担当者がAIの下書きを <b>'+x.n_edits+'か所</b> 直して提出しました（印の所）</div>';
+  h+=x.report.map(r=>{const e=r.edited&&r.edited.summary;return '<div class="rp"><h3>'+esc(r.client)+'<span>'+esc(r.tag)+'</span><em>'+esc(r.amount||'')+'</em></h3><p>'+(e?after(e):esc(r.summary))+'</p>'+(e?'<div class="was">直す前（AIの下書き）：'+before(e)+'</div>':'')+'</div>';}).join('');
+  h+='<div class="sec"><h2>明日のToDo</h2>'+x.todos.slice().sort((a,b)=>a.priority-b.priority).map(t=>'<div class="td"><b>'+t.priority+'</b>'+esc(t.task)+'</div>').join('')+'</div>';
+  h+='<div class="sec"><h2>予定</h2>'+x.events.map(e=>'<div class="ev"><b>'+md(e.date)+' '+e.start+'–'+e.end+'</b> '+esc(e.title)+'</div>').join('')+'</div>';
+  $('#det').innerHTML=h; return box;
+};
+addEventListener('message',e=>{if(e.data&&e.data.inbox){window.BOX=e.data.inbox;loadInbox();}});loadInbox();parent.postMessage('boss-ready','*');
+</script></body></html>

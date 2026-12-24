@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カキトリ 受付</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="data.js"></script><script>window.DEMO_NAME="docs"</script><script src="../shim/core.js"></script><script src="../shim/docs.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* 白い紙＋藍（濃紺）＋朱（判子の赤）。朱は「判子」と「人が見る所」だけに使う */
+:root{
+  --ai:#22346B; --ai-d:#17244C; --ai-t:#E9EDF6; --ai-t2:#F4F6FB;
+  --shu:#C8412C; --shu-t:#FBECE8;
+  --ink:#161C2E; --sub:#555C6E; --mute:#8A90A0; --line:#DADEE7; --line2:#EDEFF4;
+  --desk:#E8EAEF; --paper:#FFFFFF;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:var(--desk);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow:hidden}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+button{font:inherit;cursor:pointer;color:inherit}
+
+/* 上の細い帯 */
+.bar{height:56px;display:flex;align-items:center;gap:18px;padding:0 40px;border-bottom:1px solid #D3D7E0;background:#F3F4F7}
+.word{font-family:var(--mincho);font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--ai-d)}
+.word small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:12px;letter-spacing:.02em;color:var(--sub);margin-left:12px}
+.bar .shop{margin-left:auto;font-size:13px;color:var(--sub)}
+.bar .demo{font-size:12px;color:var(--sub);border:1px solid #C9CEDA;padding:2px 10px;border-radius:2px;background:#fff}
+
+/* 机の上：スマホ2台＋紙 */
+.desk{height:calc(100vh - 56px);display:grid;grid-template-columns:auto auto 1fr;gap:44px;padding:30px 40px 24px;align-items:start}
+.lane > h2{font-size:14px;font-weight:700;color:var(--ai);letter-spacing:.06em;margin:0 0 12px 4px;display:flex;align-items:baseline;gap:10px}
+.lane > h2 i{font-style:normal;font-family:var(--mincho);font-size:22px;line-height:1}
+.lane > h2 span{font-weight:500;color:var(--sub);letter-spacing:0;font-size:13px}
+
+/* スマホの枠 */
+.phone{zoom:1.16;width:400px;height:840px;border-radius:54px;background:#0E1222;padding:12px;box-shadow:0 1px 0 #2B3150 inset,0 30px 60px -20px rgba(22,28,46,.45),0 8px 18px rgba(22,28,46,.18);position:relative}
+.screen{width:100%;height:100%;border-radius:43px;overflow:hidden;background:#fff;position:relative;display:flex;flex-direction:column}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px;z-index:20}
+.sbar{height:50px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 34px;font-size:14px;font-weight:700}
+.sbar .ind{display:flex;gap:5px;align-items:center}
+.sbar .ind i{display:block;width:17px;height:10px;border:1.5px solid currentColor;border-radius:3px}
+.sbar .ind b{display:block;width:3px;height:9px;background:currentColor;border-radius:1px}
+.home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:130px;height:5px;border-radius:3px;background:#161C2E;z-index:20}
+
+/* 1台目：撮る */
+.cam{background:#0B0D14;color:#fff}
+.cam .sbar{color:#fff}
+.cam .ctop{display:flex;justify-content:space-between;align-items:center;padding:6px 22px 10px;font-size:14px}
+.cam .ctop b{font-weight:700;font-size:16px}
+.cam .ctop span{color:#AEB5C8;font-size:13px}
+.view-f{position:relative;flex:1;margin:0;overflow:hidden;background:#3A2F25}
+.view-f{display:flex;align-items:center}
+.view-f .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(16px) brightness(.55)}
+.imgbox{position:relative;width:100%;aspect-ratio:4/3}
+.imgbox img{display:block;width:100%;height:100%}
+.imgbox svg{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(11,13,20,.72);border-radius:20px;padding:6px 14px;font-size:13px;white-space:nowrap}
+.cbot{height:178px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-bottom:12px}
+.modes{display:flex;gap:22px;font-size:13px;color:#8F96AA;letter-spacing:.04em}
+.modes b{color:#fff;font-weight:700;border-bottom:2px solid #fff;padding-bottom:2px}
+.shutter{width:74px;height:74px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center;transition:transform .12s}
+.shutter i{width:58px;height:58px;border-radius:50%;background:#fff}
+.shutter.press{transform:scale(.9)}
+.sent{position:absolute;left:18px;right:18px;bottom:196px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;display:none;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sent.on{display:flex}
+.sent img{width:52px;height:40px;object-fit:cover;border-radius:4px}
+.sent b{display:block;font-size:14px}
+.sent small{font-size:12px;color:var(--sub)}
+.sent .pg{height:4px;background:var(--line2);border-radius:2px;margin-top:6px;overflow:hidden}
+.sent .pg i{display:block;height:100%;background:var(--ai)}
+
+/* 2台目：アプリ本体 */
+.app{background:#fff}
+.app .nav{flex:none;display:flex;align-items:center;gap:8px;padding:4px 18px 10px;border-bottom:1px solid var(--line2)}
+.app .nav .back{font-size:15px;color:var(--ai);text-decoration:none;font-weight:500;white-space:nowrap}
+.app .nav .tt{margin-left:auto;text-align:right}
+.app .nav .tt b{display:block;font-size:14px}
+.app .nav .tt small{font-size:11.5px;color:var(--mute)}
+.v{display:none;flex:1;flex-direction:column;min-height:0}
+.v.on{display:flex}
+.ihead{padding:4px 22px 12px}
+.ihead h1{font-family:var(--mincho);font-size:30px;font-weight:700;letter-spacing:.06em}
+.ihead p{font-size:12.5px;color:var(--sub);margin-top:2px}
+.seg{display:flex;gap:6px;padding:0 22px 12px}
+.seg a{font-size:12.5px;padding:4px 11px;border-radius:14px;border:1px solid var(--line);color:var(--sub)}
+.seg a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#rows{list-style:none;flex:1;overflow:hidden;border-top:1px solid var(--line2)}
+#rows li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:13px 22px;border-bottom:1px solid var(--line2);align-items:center;cursor:pointer}
+#rows li.new{background:var(--ai-t2)}
+#rows .th{width:48px;height:48px;border-radius:6px;object-fit:cover;background:var(--line2);display:grid;place-items:center;font-size:11px;color:var(--sub)}
+#rows .nm{font-size:15px;font-weight:700}
+#rows .nm em{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--shu);border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}
+#rows .ds{font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+#rows .rt{text-align:right}
+#rows .am{font-size:14.5px;font-weight:700}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}
+.pill.wait{border-color:var(--shu);color:var(--shu)}
+.pill.run{border-color:#9AA6C6;color:var(--ai)}
+.pill.ok{background:var(--ai);border-color:var(--ai);color:#fff}
+.pill.back{background:var(--shu);border-color:var(--shu);color:#fff}
+.skel{display:inline-block;height:11px;border-radius:3px;background:linear-gradient(90deg,#ECEEF3 0%,#F6F7FA 50%,#ECEEF3 100%);vertical-align:middle}
+.fab{margin:14px 22px 34px;height:52px;border-radius:12px;background:var(--ai);color:#fff;border:0;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
+.fab svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.fab.press{transform:scale(.97);background:var(--ai-d)}
+
+/* 確認の画面 */
+.ph{flex:none;height:204px;position:relative;overflow:hidden;background:#3A2F25}
+.ph img{position:absolute;left:0;top:-18px;width:100%;display:block}
+.mk{position:absolute;left:8px;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ai);font-size:12px;font-weight:700;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.3);opacity:.35}
+.mk.on{opacity:1}
+.mk.cur{background:var(--shu);color:#fff;opacity:1}
+.scan{position:absolute;left:0;right:0;height:2px;background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.7);display:none}
+.ph.reading .scan{display:block}
+.sheet{flex:1;min-height:0;margin-top:-14px;background:#fff;border-radius:16px 16px 0 0;position:relative;z-index:2;display:flex;flex-direction:column;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.grab{width:38px;height:4px;border-radius:2px;background:#CDD2DC;margin:8px auto 4px}
+.shd{display:flex;align-items:baseline;justify-content:space-between;padding:4px 20px 8px}
+.shd b{font-size:15px}
+.shd span{font-size:12.5px;color:var(--sub)}
+.shd span b{font-size:15px;color:var(--ai)}
+#chk{flex:1;overflow:hidden;padding:0 14px}
+#chk label{display:grid;grid-template-columns:1fr 30px;gap:10px;align-items:start;padding:9px 6px 9px 8px;border-top:1px solid var(--line2);cursor:pointer}
+#chk label:first-child{border-top:0}
+#chk input{position:absolute;opacity:0;pointer-events:none}
+#chk .box{width:26px;height:26px;border-radius:7px;border:2px solid #B8BFCE;display:grid;place-items:center;margin-top:2px}
+#chk input:checked + .c + .box,#chk label.ck .box{background:var(--ai);border-color:var(--ai)}
+#chk .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+#chk label.ck .box::after{opacity:1}
+#chk .k{font-size:11.5px;color:var(--mute);display:flex;gap:8px}
+#chk .k em{font-style:normal;color:var(--ai);font-weight:700}
+#chk .val{font-size:15.5px;font-weight:700;line-height:1.4}
+#chk .val small{font-size:12.5px;font-weight:500;color:var(--sub)}
+#chk.off label{opacity:.45}
+#items{list-style:none;margin-top:2px}
+#items li{display:grid;grid-template-columns:1fr auto 72px;gap:8px;font-size:13.5px;padding:2px 0;align-items:center}
+#items li .q{font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+#items li .a{text-align:right;color:var(--sub)}
+#items li.cur{color:var(--shu)}
+#items li.chg .q b{color:var(--shu)}
+.step{display:none;width:22px;height:22px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:14px;line-height:1;align-items:center;justify-content:center;color:var(--ai)}
+.editing .step{display:inline-flex}
+#items.editing li{grid-template-columns:1fr auto 54px;font-size:12.5px;gap:6px}
+.pricesrc{font-size:11.5px;color:var(--ai);font-weight:700;margin-top:3px}
+#tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:4px;padding-top:4px;font-size:12.5px;color:var(--sub)}
+#tot b{font-size:18px;color:var(--ink)}
+.acts{flex:none;padding:10px 16px 30px;border-top:1px solid var(--line2);display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:center}
+.sub-b{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:500;color:var(--ink)}
+.sub-b.on{border-color:var(--ai);color:var(--ai);background:var(--ai-t2)}
+#b-approve{height:44px;border-radius:10px;border:0;background:var(--ai);color:#fff;font-size:14.5px;font-weight:700;transition:transform .12s}
+#b-approve:disabled{background:#C6CBD6;cursor:not-allowed}
+#b-approve.press{transform:scale(.97);background:var(--ai-d)}
+#b-redo{height:44px;border-radius:10px;border:0;background:var(--shu);color:#fff;font-size:14.5px;font-weight:700;transition:transform .12s}
+#b-redo[hidden]{display:none}
+#b-redo:disabled{opacity:.6}
+#b-redo.press{transform:scale(.97)}
+.ver{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--ai);border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+.ver.shu{background:var(--shu)}
+.lane > h2 .ver{color:#fff;font-size:12.5px}
+.note{position:absolute;left:14px;right:14px;bottom:96px;background:var(--ink);color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;line-height:1.5;display:none;z-index:5}
+.note.on{display:block}
+.note b{display:block;font-size:14px}
+.note.red{background:var(--shu)}
+
+/* 紙（主役） */
+.paperlane{min-width:0;display:flex;flex-direction:column;height:100%}
+.tabs{display:flex;gap:2px;margin-left:24px;flex:none}
+.tabs a{white-space:nowrap;font-size:14px;padding:8px 18px 7px;border-radius:6px 6px 0 0;background:#D9DCE4;color:var(--sub);text-decoration:none;font-weight:500}
+.tabs a.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 -2px 0 var(--ai) inset}
+.stack{position:relative;flex:none}
+.sheetp{background:var(--paper);box-shadow:0 1px 2px rgba(22,28,46,.08),0 18px 40px -12px rgba(22,28,46,.28);position:relative}
+.sheetp.under{position:absolute;inset:0;transform:rotate(1.6deg) translate(10px,6px);box-shadow:0 10px 30px -10px rgba(22,28,46,.25)}
+#doc{aspect-ratio:595/842;width:100%;position:relative;overflow:hidden}
+#doc img.pdf{width:100%;display:block}
+.stamp{position:absolute;left:83.6%;top:22.2%;width:7.8%;aspect-ratio:1;border-radius:50%;border:3px solid var(--shu);color:var(--shu);font-family:var(--mincho);font-weight:700;display:none;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;transform:rotate(-8deg);background:rgba(255,255,255,.9)}
+.stamp.on{display:flex}
+.stamp b{font-size:19px;letter-spacing:.04em;border-bottom:1.5px solid var(--shu);padding:0 2px 1px}
+.stamp span{font-size:12px;margin-top:2px;letter-spacing:.1em}
+.tag{position:absolute;right:-8px;top:54%;background:var(--shu);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:3px 0 0 3px;box-shadow:0 4px 10px rgba(200,65,44,.3);display:none;max-width:62%;line-height:1.45}
+.tag.on{display:block}
+.blank{position:absolute;inset:0;padding:9% 8%;display:flex;flex-direction:column;gap:14px}
+.blank p{margin-top:auto;font-size:15px;color:var(--mute);text-align:center;padding-bottom:30%}
+.ledger{width:100%;border-collapse:collapse;font-size:16px}
+.ledger th{background:var(--ai);color:#fff;font-weight:500;text-align:left;padding:11px 12px;font-size:14px}
+.ledger td{padding:14px 12px;border-bottom:1px solid var(--line2)}
+.ledger .r{text-align:right}
+.ledger tr.add td{background:var(--ai-t);font-weight:700}
+.lethead{padding:7% 7% 4%}
+.lethead h3{font-family:var(--mincho);font-size:34px;letter-spacing:.1em}
+.lethead p{font-size:15px;color:var(--sub);margin-top:6px}
+.mailhead{padding:6% 7% 3%;font-size:16px;color:var(--sub);border-bottom:1px solid var(--line2);display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.mailhead b{color:var(--ink)}
+pre.mail{font-family:inherit;white-space:pre-wrap;font-size:17px;line-height:1.8;padding:4% 7%;color:var(--ink)}
+#b-copy{position:absolute;right:6%;top:5.5%;height:42px;padding:0 18px;border-radius:8px;border:1px solid var(--ai);background:#fff;color:var(--ai);font-size:15px;font-weight:700}
+#b-copy.done{background:var(--ai);color:#fff}
+.trow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#files{display:flex;gap:6px;padding-bottom:6px;min-width:0}
+#files div{display:flex;align-items:center;gap:8px;background:#F6F7FA;border:1px solid #D3D7E0;border-radius:6px;padding:4px 10px;font-size:12.5px;white-space:nowrap}
+#files .ext{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--ai);border-radius:3px;padding:2px 6px}
+#files .fn{font-weight:700}
+#files small{color:var(--sub)}
+.foot{display:none}
+
+/* 撮影・デモ用 */
+.cursor{position:fixed;width:30px;height:30px;pointer-events:none;z-index:99;display:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.cursor.on{display:block}
+</style><style>/* 並びの直し */
+html,body{height:auto;min-height:100%}
+body{overflow:auto}
+.bar{height:auto;min-height:56px;flex-wrap:wrap;padding:10px 28px;gap:6px 18px}
+.word small{font-size:13px}
+.desk{height:auto;max-width:1560px;margin:0 auto;gap:32px;padding:24px 28px 40px;grid-template-columns:auto auto minmax(0,1fr)}
+.phone{zoom:.9}
+#rows,#chk{overflow-y:auto}
+.paperlane{height:auto}
+.trow{flex-direction:column-reverse;align-items:stretch;gap:10px}
+#files{flex-wrap:wrap;padding:0}
+#files:empty{display:none}
+.tabs{margin-left:0;flex-wrap:nowrap}
+.tabs a{padding:8px 16px 7px}
+#rows .ds,.app .nav .tt small,.pill,#chk .k,.pricesrc{font-size:13px}
+@media(max-width:1240px){.desk{grid-template-columns:auto auto;justify-content:center}.paperlane{grid-column:1/-1}}
+@media(max-width:800px){
+ .bar{padding:10px 16px}.bar .shop{display:none}.word small{display:block;margin:2px 0 0}
+ .desk{grid-template-columns:minmax(0,1fr);padding:20px 16px 40px;gap:36px}
+ .lane{min-width:0}
+ .phone{zoom:1;width:100%;max-width:400px;margin:0 auto;border-radius:44px;padding:9px}.screen{border-radius:36px}
+ .lane:first-child .phone{height:600px}.lane:nth-child(2) .phone{height:780px}
+ .lane:first-child .cbot{height:140px}.sent{bottom:156px}
+ .island{width:92px;height:26px}
+ #rows li{padding:13px 14px;gap:10px;grid-template-columns:44px minmax(0,1fr) auto}#rows .ds{max-width:none}
+ .acts{padding:10px 12px 28px;grid-template-columns:1fr 1fr}#b-approve,#b-redo{grid-column:1/-1}
+ .tabs a{flex:1;text-align:center;padding:9px 4px;font-size:14px}
+ .sheetp.under{display:none}.stack{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .sheetp:has(img.pdf),.sheetp:has(svg.pdf),.sheetp:has(.ledger){width:600px}
+ #doc:has(.mail),#doc:has(.ledger){aspect-ratio:auto}
+ pre.mail{font-size:15.5px;padding:18px}.mailhead{font-size:14.5px;padding:18px 18px 12px}
+ .mailhead+*,.mailhead{margin:0}#b-copy{position:static;margin:14px 18px 0}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="word">カキトリ<small>手書きの注文から見積まで（架空の製品）</small></div>
+  <span class="shop" id="shop"></span>
+  <span class="demo">デモ：店名・人名・金額はすべて架空</span>
+</header>
+
+<main class="desk">
+  <!-- 1台目：撮る -->
+  <section class="lane">
+    <h2><i>一</i>撮る<span>職人・受付のスマホ</span></h2>
+    <div class="phone"><div class="screen cam" id="cam">
+      <div class="island"></div>
+      <div class="sbar"><span class="num">10:24</span><span class="ind"><i></i><b></b></span></div>
+      <div class="ctop"><b>注文メモを撮る</b><span id="camcnt">1枚目</span></div>
+      <div class="view-f">
+        <img class="bg" id="cambg" alt="">
+        <div class="imgbox"><img id="camimg" alt="手書きの注文メモ">
+        <!-- 紙の四隅の枠（画面の飾り。位置は写真に合わせて手で置いた物で、AIの出力ではない） -->
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="14,10 93,1 97,92 19,98" fill="rgba(34,52,107,.12)" stroke="#fff" vector-effect="non-scaling-stroke" style="stroke-width:2.5px"/><g fill="#fff"><circle cx="14" cy="10" r="1.6"/><circle cx="93" cy="1.6" r="1.6"/><circle cx="97" cy="92" r="1.6"/><circle cx="19" cy="98" r="1.6"/></g></svg></div>
+        <div class="hint" id="hint">紙の四隅が入るように</div>
+      </div>
+      <div class="sent" id="sent"><img id="sentimg" alt=""><div style="flex:1"><b id="sent-t">受付に送っています</b><small id="sent-s">memo.png ・ 1枚</small><div class="pg"><i id="sent-p" style="width:0"></i></div></div></div>
+      <div class="cbot"><div class="modes"><span>FAX</span><b>メモ</b><span>名刺</span></div><div class="shutter" id="shutter"><i></i></div></div>
+      <div class="home" style="background:#fff"></div>
+    </div></div>
+  </section>
+
+  <!-- 2台目：確かめる -->
+  <section class="lane">
+    <h2><i>二</i>確かめる<span>担当者のスマホ</span></h2>
+    <div class="phone"><div class="screen app">
+      <div class="island"></div>
+      <div class="sbar"><span class="num">10:25</span><span class="ind"><i></i><b></b></span></div>
+
+      <!-- 受付一覧 -->
+      <div class="v on" id="v-inbox">
+        <div class="ihead"><h1>受付</h1><p id="isub"></p></div>
+        <div class="seg" id="seg"></div>
+        <ul id="rows"></ul>
+        <button class="fab" id="b-upload"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>注文メモを撮って受付</button>
+      </div>
+
+      <!-- 受付の確認 -->
+      <div class="v" id="v-detail">
+        <div class="nav"><a class="back" href="#">‹ 受付</a><div class="tt"><b id="d-title"></b><small id="d-id"></small></div></div>
+        <div class="ph" id="photo"><img id="memo" alt="手書きの注文メモ"><div class="scan" id="scan"></div></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="shd"><b>確かめる4点</b><span id="d-status"></span></div>
+          <div id="chk"></div>
+        </div>
+        <div class="acts">
+          <button class="sub-b" id="b-return">差し戻す</button>
+          <button class="sub-b" id="b-edit">見積を編集</button>
+          <button id="b-approve" disabled>確認して返信へ</button>
+          <button id="b-redo" hidden>書類を作り直す</button>
+        </div>
+        <div class="note" id="toast"></div>
+      </div>
+      <div class="home"></div>
+    </div></div>
+  </section>
+
+  <!-- 紙：できた書類（主役） -->
+  <section class="lane paperlane">
+    <h2><i>三</i>できた書類<span id="made">見積書・顧客台帳・返信の下書き</span></h2>
+    <div class="trow"><div class="tabs" id="dtabs"></div><div id="files"></div></div>
+    <div class="stack" id="stack">
+      <div class="sheetp under"></div>
+      <div class="sheetp"><div id="doc"></div></div>
+    </div>
+    <p class="foot" id="foot"></p>
+  </section>
+</main>
+<svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.4-7.6L20.5 11z" fill="#161C2E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+
+<script>
+const D = window.DATA;
+const $ = s => document.querySelector(s);
+const yen = n => "¥" + n.toLocaleString("ja-JP");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const S = {view:"inbox", stage:"done", reveal:99, tab:"pdf", checks:[], approved:false, returned:false, edit:false, qty:null,
+           progress:100, shot:false, doc:null, history:[], busy:false, scan:0, press:null, cursor:null, toast:null, copied:false};
+// stage: none(まだ撮っていない) / upload / reading / matching / making / done
+const STAGE_N = {none:-1, upload:0, reading:1, matching:2, making:3, done:4};
+
+// 写真の上の行番号（表示用に手で合わせた位置。AIの出力ではない）。確認画面の写真は上下を切って見せるので、そのぶん位置を写し直す
+const ROWS = [9.8, 17.4, 25.8, 34.8, 43.6, 52.8, 61.6, 76.4];
+const FIELD_ORDER = ["name","phone","address","i0","i1","i2","i3","wish"];
+// 今の版の書類。最初は AI が作った第1版（data.js）。「書類を作り直す」で作った第N版に替わる
+const BASE_DOC = {ver:1, quote:D.quote, reply:D.reply, ledger:D.ledger, png:"assets/quote_page.png",
+  files:[{ext:"PDF", name:"見積書.pdf"}, {ext:"XLSX", name:"customers.xlsx"}, {ext:"TXT", name:"返信下書き.txt"}]};
+const DOC = () => S.doc || BASE_DOC;
+const ONLINE = true;
+const qtys = () => S.qty || DOC().quote.lines.map(l => l["数量"]);
+// 画面で数量を直した時の金額（元の仕組みと同じ計算：税は10%の切り捨て）
+function calc(){
+  const q = qtys(), lines = DOC().quote.lines.map((l, i) => ({...l, 数量:q[i], 金額:l["単価"]*q[i]}));
+  const sub = lines.reduce((a, l) => a + l["金額"], 0), tax = Math.floor(sub*0.1);
+  return {lines, sub, tax, total:sub + tax, changed:q.some((x, i) => x !== DOC().quote.lines[i]["数量"])};
+}
+
+function statusPill(){
+  const n = STAGE_N[S.stage];
+  if (S.returned) return '<span class="pill back">差し戻し</span>';
+  if (S.approved) return '<span class="pill ok">返信待ち</span>';
+  if (n >= 4) return `確認 <b class="num">${S.checks.length}</b> / 4`;
+  if (n >= 1) return '<span class="pill run">AIが読み取り中</span>';
+  return "";
+}
+
+function renderInbox(){
+  const L = D.ledger, n = STAGE_N[S.stage], has = n >= 0, old = L.slice(0, -1);
+  const waiting = (n >= 4 && !S.approved && !S.returned) ? 1 : 0;
+  $("#isub").textContent = `今月 ${old.length + (has ? 1 : 0)}件 ・ あなたの確認待ち ${waiting}件`;
+  $("#seg").innerHTML = `<a class="on">すべて</a><a>確認待ち ${waiting}</a><a>返信待ち ${S.approved ? 1 : 0}</a><a>日程調整</a>`;
+  let rows = "";
+  if (has) {
+    const c = calc();
+    let nm, ds, rt;
+    if (n <= 1) {
+      nm = `<span class="skel" style="width:96px"></span><em>新着</em>`; ds = n === 0 ? `写真を受け取りました ${S.progress}%` : "AIが読み取っています";
+      rt = '<span class="pill run">読み取り中</span>';
+    } else {
+      nm = `${esc(D.ex.name)} 様<em>新着</em>`;
+      ds = `${DOC().ver > 1 ? `<span class="ver">第${DOC().ver}版</span>` : ""}${esc(DOC().quote.lines[0]["品目"])} ほか${DOC().quote.lines.length - 1}件`;
+      const st = S.returned ? '<span class="pill back">差し戻し</span>' : S.approved ? '<span class="pill ok">返信待ち</span>' : n >= 4 ? '<span class="pill wait">確認待ち</span>' : '<span class="pill run">書類を作成中</span>';
+      rt = `<div class="am num">${n >= 3 ? yen(c.total) : ""}</div>${st}`;
+    }
+    rows += `<li class="new"><img class="th" src="assets/memo.png" alt=""><div><div class="nm">${nm}</div><div class="ds">${ds}</div></div><div class="rt">${rt}</div></li>`;
+  }
+  const map = {"施工済み":"", "見積送付済み":"", "日程調整中":"run"};
+  old.slice().reverse().forEach(r => {
+    rows += `<li><div class="th">${r.date_label.split("（")[0]}</div><div><div class="nm">${esc(r.name)} 様</div><div class="ds">${esc(r.req)}</div></div><div class="rt"><div class="am num">${yen(r.amount)}</div><span class="pill ${map[r.state] || ""}">${esc(r.state)}</span></div></li>`;
+  });
+  $("#rows").innerHTML = rows;
+  $("#b-upload").classList.toggle("press", S.press === "upload");
+}
+
+function renderDetail(){
+  const n = STAGE_N[S.stage], ex = D.ex, c = calc();
+  $("#d-title").textContent = (n >= 2 || S.reveal >= 1) ? ex.name + " 様" : "読み取り中…";
+  $("#d-id").textContent = `${D.rid} ・ ${D.recv_label}`;
+  $("#d-status").innerHTML = statusPill();
+  // 写真：確認画面では上 2% 〜 下 92% を見せる（object-fit の切り取りに合わせて行番号を置き直す）
+  const ph = $("#photo"); ph.classList.toggle("reading", S.stage === "reading");
+  ph.querySelectorAll(".mk").forEach(b => b.remove());
+  const curKey = FIELD_ORDER[Math.min(S.reveal, FIELD_ORDER.length) - 1];
+  const vis = ph.clientWidth * 900/1200, OFF = 18;   // 写真は幅いっぱい・上を18px切って見せる
+  ROWS.forEach((top, i) => {
+    const y = top/100*vis - OFF;
+    const b = document.createElement("div");
+    const k = FIELD_ORDER[i];
+    b.className = "mk" + (i < S.reveal ? " on" : "") + (k === curKey && S.stage === "reading" ? " cur" : "");
+    b.style.top = y + "px"; b.textContent = i + 1; ph.appendChild(b);
+  });
+  $("#scan").style.top = (S.scan/100*vis - OFF) + "px";
+  const show = k => FIELD_ORDER.indexOf(k) < S.reveal;
+  const sk = w => `<span class="skel" style="width:${w}px"></span>`;
+  const cur = k => (k === curKey && S.stage === "reading") ? ' style="color:var(--shu)"' : "";
+  const itemsAll = ["i0","i1","i2","i3"].every(show);
+  const blocks = [
+    ["お名前", "メモ 1行目", show("name") ? `<span${cur("name")}>${esc(ex.name)} 様</span> <small>${D.is_new ? "台帳に無い新しいお客さま" : "台帳にあるお客さま"}</small>` : sk(140)],
+    ["電話・現場住所", "メモ 2・3行目", (show("phone") ? `<span${cur("phone")}>${esc(ex.phone)}</span>` : sk(130)) + "<br>" + (show("address") ? `<small${cur("address")}>${esc(ex.address)}</small>` : sk(170))],
+    ["品目と数量 " + DOC().quote.lines.length + "件", "メモ 4〜7行目",
+      `<ul id="items" class="${S.edit ? "editing" : ""}">` + c.lines.map((l, i) => {
+        const k = "i" + i;
+        if (!show(k)) return `<li><span>${sk(150)}</span><span class="q">${sk(30)}</span><span class="a"></span></li>`;
+        const chg = l["数量"] !== DOC().quote.lines[i]["数量"];
+        return `<li class="${k === curKey && S.stage === "reading" ? "cur" : ""}${chg ? " chg" : ""}"><span>${esc(l["品目"])}</span><span class="q"><button class="step minus" data-i="${i}" data-d="-1">−</button><b class="num">${l["数量"]}</b>${esc(l["単位"])}<button class="step plus" data-i="${i}" data-d="1">＋</button></span><span class="a num">${n >= 3 ? l["金額"].toLocaleString() : sk(44)}</span></li>`;
+      }).join("") + `</ul><p class="pricesrc">数量はメモから・単価は御社の登録済み単価表から</p><div id="tot"><span>小計 ${n >= 3 ? yen(c.sub) : "—"} ・ 税 ${n >= 3 ? yen(c.tax) : "—"}</span><span>合計 <b class="num" id="total">${n >= 3 ? yen(c.total) : "—"}</b></span></div>`],
+    ["訪問の候補日（返信に入る）", "希望日 メモ 8行目", show("wish") ? `${D.cands.map(x => x.label).join(" ・ ")} <small>（希望 ${ex.wish_month}/${ex.wish_day}ごろ）</small>` : sk(160)]
+  ];
+  const can = n >= 4 && !S.approved && !S.returned;
+  // label に for を付ける：3つ目の中に数量の＋−ボタンがあるため、for が無いとボタンの方が「ラベルの相手」になってしまう
+  $("#chk").className = n >= 4 ? "" : "off";
+  $("#chk").innerHTML = blocks.map((b, i) => {
+    const on = S.checks.includes(i) || S.approved;
+    return `<label for="ck${i}" class="${on ? "ck" : ""}"><div class="c"><div class="k"><em>${i + 1}</em>${b[0]}<span>${b[1]}</span></div><div class="val">${b[2]}</div></div><input type="checkbox" id="ck${i}" data-i="${i}" ${on ? "checked" : ""} ${can ? "" : "disabled"}><span class="box"></span></label>`;
+  }).join("");
+  const ap = $("#b-approve"), rd = $("#b-redo");
+  // 数量を直したら、承認の代わりに「書類を作り直す」。作り直すまで承認できない
+  rd.hidden = !c.changed || S.approved; ap.hidden = !rd.hidden;
+  rd.disabled = S.busy || !ONLINE; rd.classList.toggle("press", S.press === "redo");
+  rd.textContent = S.busy ? "作り直しています…" : ONLINE ? "書類を作り直す" : "書類を作り直す";
+  ap.disabled = !(can && S.checks.length === 4 && !c.changed);
+  ap.classList.toggle("press", S.press === "approve");
+  ap.textContent = S.approved ? "確認済み" : S.returned ? "差し戻し中" : "確認して返信へ";
+  $("#b-edit").classList.toggle("on", S.edit); $("#b-edit").textContent = S.edit ? "編集を終える" : "見積を編集";
+  $("#b-edit").disabled = !(n >= 4) || S.approved;
+  $("#b-return").textContent = S.returned ? "差し戻しを取消" : "差し戻す";
+  $("#b-return").disabled = !(n >= 4) || S.approved;
+  const t = $("#toast");
+  t.className = "note" + (S.toast ? " on" : "") + (S.toast === "return" || S.toast === "error" ? " red" : "");
+  t.innerHTML = S.toast === "approve" ? "<b>確認済み。見積書に確認印を押しました</b>返信の下書きは右の「返信の下書き」でコピーして、メールで送ってください（AIは送りません）。"
+    : S.toast === "return" ? "<b>差し戻しました</b>撮った人に撮り直しを頼みます。直るまで返信へ進めません。"
+    : S.toast === "redo" ? `<b>第${DOC().ver}版を保存しました</b>見積書・台帳・返信の下書きを直した数量で作り直しました。前の版も残っています。`
+    : S.toast === "error" ? `<b>作り直せませんでした</b>${esc(S.err || "")}` : "";
+}
+
+function renderPaper(){
+  const n = STAGE_N[S.stage], d = DOC(), q = d.quote, c = calc();
+  const tabs = [["pdf", "見積書"], ["ledger", "顧客台帳"], ["mail", "返信の下書き"]];
+  $("#dtabs").innerHTML = tabs.map(([k, l]) => `<a href="#" class="${S.tab === k ? "on" : ""}" data-tab="${k}">${l}</a>`).join("");
+  const h = S.history, last = h[h.length - 1];
+  $("#made").innerHTML = n < 4 ? "見積書・顧客台帳・返信の下書き"
+    : d.ver > 1 ? `<span class="ver shu">第${d.ver}版</span>${last.changes.map(x => `${esc(x["品目"])} ${x.from}→${x.to}`).join("・")}で作り直し（${yen(last.prev_total)} → ${yen(last.total)}）・前の版も保存`
+    : `写真から ${D.timing.total_sec.toFixed(1)}秒で3点（実測）`;
+  const doc = $("#doc");
+  if (n < 4) {
+    doc.innerHTML = `<div class="blank"><span class="skel" style="width:38%;height:26px"></span><span class="skel" style="width:30%"></span><br><span class="skel" style="width:52%;height:18px"></span><span class="skel" style="width:100%"></span><span class="skel" style="width:100%"></span><span class="skel" style="width:86%"></span><p>${n >= 3 ? "見積書・台帳・返信の下書きを作っています" : "読み取りが終わると、ここに見積書ができます"}</p></div>`;
+  } else if (S.tab === "pdf") {
+    doc.innerHTML = `${d.ver > 1 ? quoteSheet(d) : `<img class="pdf" src="${d.png}" alt="見積書PDFの1ページ目（第1版）">`}<div class="stamp ${S.approved ? "on" : ""}"><b>確認</b><span>受付</span></div>
+      <div class="tag ${c.changed ? "on" : ""}">数量を直しました（合計 ${yen(c.total)}）。<br>「書類を作り直す」で第${d.ver + 1}版を保存します</div>`;
+  } else if (S.tab === "ledger") {
+    doc.innerHTML = `<div class="lethead"><h3>顧客台帳</h3><p>顧客台帳（Excel）・ ${d.ver > 1 ? `第${d.ver}版で色つきの行の金額と状態を直した` : `${d.ledger.length - 1}件 → ${d.ledger.length}件（色つきの行を追加）`}</p></div>
+      <div style="padding:0 5%"><table class="ledger"><thead><tr><th>顧客ID</th><th>受付日</th><th>氏名</th><th>依頼内容</th><th class="r">見積(税込)</th><th>状態</th></tr></thead><tbody>${
+      d.ledger.map((r, i) => `<tr class="${i === d.ledger.length - 1 ? "add" : ""}"><td class="num">${r.id}</td><td class="num">${r.date_label.split("（")[0]}</td><td>${esc(r.name)}</td><td>${esc(r.req_short)}</td><td class="r num">${r.amount.toLocaleString()}</td><td>${esc(r.state)}</td></tr>`).join("")
+    }</tbody></table></div>`;
+  } else {
+    doc.innerHTML = `<div class="mailhead"><span>宛先</span><b>${esc(D.ex.name)} 様</b><span>件名</span><b>お見積りのご送付（${q.quote_no}）</b><span>添付</span><b>${esc(d.files[0].name)}</b></div>
+      <button id="b-copy" class="${S.copied ? "done" : ""}">${S.copied ? "コピーしました" : "返信文をコピー"}</button><pre class="mail">${esc(d.reply)}</pre>`;
+  }
+  $("#files").innerHTML = n < 4 ? "" : d.files.map(f => `<div><span class="ext">${f.ext}</span><span class="fn">${esc(f.ext === "XLSX" ? "顧客台帳.xlsx" : f.name)}</span></div>`).join("");
+  $("#foot").textContent = "第1版の書類は、AIがメモの写真から実際に作った物です。送信は担当者が行い、AIは送りません。";
+}
+
+function renderCam(){
+  const n = STAGE_N[S.stage];
+  $("#shutter").classList.toggle("press", S.press === "shutter");
+  const sent = $("#sent"); sent.classList.toggle("on", n >= 0);
+  $("#sent-t").textContent = n === 0 ? "受付に送っています" : "受付に送りました";
+  $("#sent-s").textContent = n === 0 ? `memo.png ・ 1枚 ・ ${S.progress}%` : "担当者のスマホに届きました";
+  $("#sent-p").style.width = (n === 0 ? S.progress : 100) + "%";
+  $("#hint").textContent = n >= 0 ? "次のメモを撮れます" : "紙の四隅が入るように";
+  $("#camcnt").textContent = n >= 0 ? "1枚 送信済み" : "1枚目";
+}
+
+function render(){
+  $("#shop").textContent = D.shop + " の受付";
+  ["#memo", "#camimg", "#sentimg", "#cambg"].forEach(s => { if (!$(s).getAttribute("src")) $(s).src = "assets/memo.png"; });
+  $("#v-inbox").classList.toggle("on", S.view === "inbox");
+  $("#v-detail").classList.toggle("on", S.view === "detail");
+  renderCam(); renderInbox(); renderDetail(); renderPaper();
+  const cu = $("#cursor");
+  if (S.cursor) { cu.classList.add("on"); cu.style.left = S.cursor[0] + "px"; cu.style.top = S.cursor[1] + "px"; } else cu.classList.remove("on");
+}
+window.setState = o => { Object.assign(S, o); render(); };
+
+async function copyReply(){
+  let ok = false;
+  const text = DOC().reply;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+    ok = document.execCommand("copy"); ta.remove();
+  }
+  window.__copied = ok ? text : null; S.copied = ok; render();
+}
+
+// 「書類を作り直す」：直した数量で、第N版の見積書・台帳・返信を作る
+async function redoDocs(){
+  S.busy = true; render();
+  try {
+    const r = await fetch("/api/redo", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({qty:qtys()})});
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+    S.doc = j; S.history = j.history; S.qty = null; S.edit = false; S.checks = S.checks.filter(x => x !== 2); S.toast = "redo"; S.copied = false;
+  } catch (e) { S.err = String(e.message || e); S.toast = "error"; }
+  S.busy = false; render();
+}
+// 開いた時：保存済みの修正版があれば、それを今の版として出す（開き直しても直した書類が残る）
+async function loadState(){
+  if (!ONLINE) return;
+  try { const j = await (await fetch("/api/state", {cache:"no-store"})).json(); S.history = j.history; S.doc = j.latest; render(); window.__loaded = true; } catch (e) { window.__loaded = true; }
+}
+
+// 人が触った時の動き（チェック・編集・差し戻し・承認・タブ・コピー・一覧と詳細の行き来）
+document.addEventListener("change", e => {
+  if (e.target.matches("#chk input")) { const i = +e.target.dataset.i; S.checks = e.target.checked ? [...new Set([...S.checks, i])] : S.checks.filter(x => x !== i); render(); }
+});
+document.addEventListener("click", e => {
+  const st = e.target.closest(".step");
+  if (st) { e.preventDefault(); const q = qtys().slice(), i = +st.dataset.i; q[i] = Math.max(0, q[i] + (+st.dataset.d)); S.qty = q; S.checks = S.checks.filter(x => x !== 2); render(); return; }
+  const t = e.target.closest("[data-tab]"); if (t) { e.preventDefault(); S.tab = t.dataset.tab; render(); return; }
+  if (e.target.closest("#b-copy")) { copyReply(); return; }
+  if (e.target.closest("#b-edit")) { S.edit = !S.edit; render(); return; }
+  if (e.target.closest("#b-return")) { S.returned = !S.returned; S.checks = []; S.edit = false; S.toast = S.returned ? "return" : null; render(); return; }
+  if (e.target.closest("#b-redo") && !$("#b-redo").disabled) { redoDocs(); return; }
+  if (e.target.closest("#b-approve") && !$("#b-approve").disabled) { S.approved = true; S.edit = false; S.toast = "approve"; render(); return; }
+  if (e.target.closest("#rows li.new")) { S.view = "detail"; render(); return; }
+  if (e.target.closest(".back")) { e.preventDefault(); S.view = "inbox"; S.toast = null; render(); }
+});
+render(); loadState();
+</script>
+</body>
+</html>

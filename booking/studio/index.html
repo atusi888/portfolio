@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ひとことでアプリ｜作業画面（デモ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 白黒＋鮮やかな青1点。青は「AIに頼む」ボタンと「テスト合格」の印だけに使う */
+:root{
+  --ink:#0A0A0A; --ink2:#3F3F3F; --mute:#8A8A8A; --line:#E4E4E4; --line2:#F0F0F0;
+  --bg:#FFFFFF; --soft:#F6F6F6; --blue:#0B5FFF;
+  --sans:"IBM Plex Sans JP","Hiragino Sans",sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);font-size:14px;line-height:1.6;
+  display:grid;grid-template-rows:48px 1fr;overflow:hidden}
+.mono{font-family:var(--mono)}
+.top{display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--ink)}
+.brand{font-weight:700;font-size:15px;letter-spacing:.02em}
+.path{font:13px var(--mono);color:var(--mute)}
+.path b{color:var(--ink);font-weight:500;font-family:var(--sans)}
+.sp{flex:1}
+.tag{font:12px var(--mono);color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:1px 8px}
+.note{font-size:12px;color:var(--mute)}
+
+.main{display:grid;grid-template-columns:600px 1fr;min-height:0}
+/* 左：チャット */
+.chat{border-right:1px solid var(--ink);display:flex;flex-direction:column;min-height:0}
+.thread{flex:1;min-height:0;overflow:hidden;padding:22px 28px 10px;display:flex;flex-direction:column;gap:20px}
+body.done .thread,body.test .thread{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 56px),transparent)}
+.who{font:12px var(--mono);color:var(--mute);margin-bottom:6px;display:flex;justify-content:space-between}
+.who b{font-family:var(--sans);font-weight:500;color:var(--ink2)}
+.ask{background:var(--soft);border-radius:6px;padding:12px 16px;font-size:17px;line-height:1.7;font-weight:500}
+.say{font-size:14.5px;color:var(--ink2)}
+.say strong{color:var(--ink)}
+.log{border-top:1px solid var(--ink);margin-top:10px}
+.log .head{display:flex;align-items:baseline;gap:12px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.log .big{font:500 32px var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.log .sub{font-size:12.5px;color:var(--mute)}
+.log table{width:100%;border-collapse:collapse;font-size:13.5px}
+.log td{padding:5px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+.log td.t{width:62px;font:12.5px var(--mono);color:var(--mute);padding-top:6px;font-variant-numeric:tabular-nums}
+.log tr.todo td{color:#C4C4C4}
+.log tr.now td:last-child::after{content:" …";color:var(--mute)}
+.meter{height:2px;background:var(--line2);margin-top:-1px}
+.meter i{display:block;height:100%;background:var(--ink);width:0}
+.tests .head{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.score{font:600 15px var(--mono);color:#fff;background:var(--ink);border-radius:4px;padding:1px 9px}
+body.done .score{background:var(--blue)}
+.cells{display:flex;gap:2px}
+.cells i{width:5px;height:9px;background:var(--line)}
+.cells i.ok{background:var(--ink)}
+.tests ol{list-style:none;columns:1;font-size:12.5px}
+.tests li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:2.5px 0;color:var(--ink2);border-bottom:1px solid var(--line2)}
+.tests li b{font:500 11px var(--mono);color:var(--ink)}
+.tests li.wait{color:#C4C4C4}
+.tests li.wait b{color:#C4C4C4}
+body.typing .thread{justify-content:flex-end}
+.hello h1{font-size:30px;font-weight:700;letter-spacing:.01em}
+.hello p{color:var(--mute);margin-top:6px;font-size:14px}
+/* 入力欄 */
+.composer{padding:14px 28px 18px;border-top:1px solid var(--line)}
+.box{border:1px solid var(--ink);border-radius:8px;padding:12px 14px 10px}
+.box .txt{min-height:52px;font-size:16px;line-height:1.7;color:var(--ink)}
+.box .txt.ph{color:var(--mute)}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+.box .bar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.model{font:12.5px var(--mono);color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.go{height:34px;padding:0 16px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:600 13.5px var(--sans)}
+body.gen .go,body.test .go{background:var(--ink)}
+.cond{font-size:12px;color:var(--mute);margin-top:8px}
+
+/* 右：プレビュー */
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar2{height:46px;display:flex;align-items:stretch;gap:0;padding:0 16px 0 0;border-bottom:1px solid var(--line)}
+.tab{display:flex;align-items:center;padding:0 18px;font-size:13.5px;color:var(--mute);border-right:1px solid var(--line);cursor:pointer}
+.tab.on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+.file{display:flex;align-items:center;gap:12px;padding-left:18px;font:13px var(--mono);color:var(--ink2)}
+.file span{color:var(--mute);font-family:var(--sans);font-size:12.5px}
+.seg{align-self:center;display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg span{padding:3px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer}
+.seg span.on{background:var(--ink);color:#fff}
+.view{flex:1;min-height:0;position:relative;background:var(--soft);overflow:hidden}
+.view iframe{position:absolute;left:0;top:0;border:0;background:#fff;transform-origin:0 0}
+#app2{display:none}
+body.both #app2{display:block}
+.dlabel{position:absolute;display:none;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.dlabel span{font-weight:400;color:var(--mute);margin-left:8px;font-size:12px}
+body.both .dlabel{display:block}
+.wire{position:absolute;display:none;height:2px;background:var(--ink)}
+body.both .wire{display:block}
+.wire b{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font:500 12px var(--mono);background:#fff;border:1px solid var(--ink);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.code{position:absolute;inset:0;display:none;overflow:hidden;background:#fff;font:12.5px/1.65 var(--mono);color:var(--ink2);padding:14px 0}
+.code div{white-space:pre;padding-right:20px}
+.code i{display:inline-block;width:56px;text-align:right;padding-right:18px;color:#BDBDBD;font-style:normal}
+body.codeview .code{display:block}
+.pend{position:absolute;inset:0;display:none;padding:40px 48px;background:#fff}
+.sk{background:var(--line2);margin-bottom:14px}
+.waitmsg{position:absolute;left:48px;bottom:40px;font-size:15px;color:var(--ink2)}
+.waitmsg b{font-family:var(--mono);color:var(--ink)}
+body.gen .pend,body.typing .pend{display:block}
+.foot{height:34px;display:flex;align-items:center;gap:22px;padding:0 18px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--mute)}
+.foot b{color:var(--ink);font-weight:500}
+.tab,.seg span,.file,.live{white-space:nowrap}
+@media (max-width:1500px){.main{grid-template-columns:480px 1fr}.thread,.composer{padding-left:22px;padding-right:22px}.file span{display:none}}
+body.focus .main{grid-template-columns:0 1fr}
+body.focus .chat{overflow:hidden;border:0}
+.live{display:none;align-self:center;margin-left:14px;font-size:12.5px;color:var(--ink);border:1px solid var(--ink);border-radius:4px;padding:1px 8px}
+body.focus .live{display:inline-block}
+</style><style>/* 並びの直し */
+.thread{overflow-y:auto}
+.tests .head{flex-wrap:wrap}
+.tests .head .cells{order:3;flex:1 0 100%}.cells i{flex:1;width:auto}
+.tag,.note,.foot,.dlabel span{font-size:12.5px}
+.code{overflow:auto}
+.view{overflow:auto}
+@media(max-width:860px){
+ html,body{height:auto}
+ body{display:block;overflow:auto}
+ .top{height:auto;min-height:48px;padding:8px 16px;flex-wrap:wrap;gap:4px 12px}.top .path,.top .note,.top .sp{display:none}
+ .main,body.focus .main{display:flex;flex-direction:column}
+ .chat{border-right:0;border-bottom:1px solid var(--ink)}
+ .thread{overflow:visible;padding:20px 16px 10px;-webkit-mask-image:none!important;mask-image:none!important}
+ .composer{padding:14px 16px 18px}.box .bar{flex-wrap:wrap}
+ .pane{order:-1}
+ .bar2{height:auto;padding:0;overflow-x:auto}.bar2 .tab{padding:12px 14px}.bar2 .seg{margin:8px 12px}
+ .view{flex:none;height:660px}
+ .foot{height:auto;flex-wrap:wrap;gap:4px 16px;padding:10px 16px}
+ body.focus .chat{display:none}
+}
+</style>
+</head>
+<body class="done">
+<header class="top">
+  <span class="brand">ひとことでアプリ</span>
+  <span class="path">projects / <b>整体院の予約と管理画面</b></span>
+  <span class="sp"></span>
+  <span class="tag" id="ver">v1</span>
+  <span class="note">デモ用の画面・データはすべて架空</span>
+</header>
+<div class="main">
+  <section class="chat">
+    <div class="thread" id="thread"></div>
+    <div class="composer">
+      <div class="box">
+        <div class="txt" id="box"></div>
+        <div class="bar"><span class="model" id="model">Claude</span><span class="sp"></span><span class="note" id="len"></span><button class="go" id="go">アプリを作る</button></div>
+      </div>
+      <p class="cond">作る時の条件は毎回同じ（日本の予約システムの画面の水準・予約を受付に届ける仕組み）。依頼に書くのは一言だけ。</p>
+    </div>
+  </section>
+  <section class="pane">
+    <div class="bar2">
+      <span class="tab on" data-tab="preview">プレビュー</span><span class="tab" data-tab="code">コード</span>
+      <span class="file" id="fname">整体院の予約アプリ <span id="meta"></span></span>
+      <span class="live">いま実際に操作しています</span>
+      <span class="sp"></span>
+      <div class="seg" id="seg"><span class="on" data-d="pc">PC</span><span data-d="sp">スマホ</span><span data-d="both">お客様と受付</span></div>
+    </div>
+    <div class="view" id="view">
+      <iframe id="app" title="できたアプリ（受付のパソコン）"></iframe>
+      <iframe id="app2" title="できたアプリ（お客様のスマホ）"></iframe>
+      <div class="dlabel" id="lab2">お客様の画面<span>スマホの大きさ・別のブラウザ</span></div>
+      <div class="dlabel" id="lab1">受付の画面<span>別のブラウザ・3秒ごとに読み直し</span></div>
+      <div class="wire" id="wire"><b id="wiretext">予約が届く</b></div>
+      <div class="code" id="code"></div>
+      <div class="pend" id="wait">
+        <div class="sk" style="width:34%;height:24px"></div>
+        <div class="sk" style="width:62%;height:12px"></div>
+        <div class="sk" style="width:100%;height:60px;margin-top:26px"></div>
+        <div class="sk" style="width:100%;height:60px"></div>
+        <div class="sk" style="width:100%;height:60px"></div>
+        <div class="waitmsg" id="waitmsg"></div>
+      </div>
+    </div>
+    <div class="foot" id="foot"></div>
+  </section>
+</div>
+<script src="run_log.js"></script>
+<script>
+(function(){
+  const L = window.RUN_LOG || {one_line:"", build_sec:0, checks:[], passed:0, total:0, attempts:[]};
+  const last = L.attempts && L.attempts.length ? L.attempts[L.attempts.length-1] : {events:[], check_sec:0};
+  const BUILD = L.build_sec || 0, CHECK = last.check_sec || 0, TOTAL = BUILD + CHECK;
+  const $ = id => document.getElementById(id);
+  const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const iframe = $("app"), iframe2 = $("app2"), view = $("view");
+  const APPURL = new URLSearchParams(location.search).get("app") || "../first/index.html";
+  let device = innerWidth < 760 ? "sp" : "pc", tab = "preview", phase = "done", focus = false;
+
+  // 作業の記録：Claude CLI（stream-json）の実際の時刻から作る
+  const steps = [{t:0, text:"依頼を受け付け"}];
+  const plain = x => x.replace(/（[\d,]+文字）/, "").replace("index.html を書き出し", "画面を書き出し").replace("server.py を書き出し", "予約を保存する仕組みを書き出し");
+  (last.events||[]).forEach(e => { if (e.kind === "write") steps.push({t:e.t, text:plain(e.text)}); });
+  steps.push({t:BUILD, text:"できあがり → 自動の確認へ"});
+  steps.push({t:TOTAL, text:`自動の確認 ${L.passed}/${L.total} 項目 合格`});
+
+  function fit(){
+    const vw = view.clientWidth, vh = view.clientHeight;
+    if (device === "both") {
+      // 左＝お客様のスマホ（390×844）、右＝受付のパソコン（1280幅）。上に名前、間に「届く」の線
+      const top = 44, k2 = Math.min((vh - top - 24) / 844, 0.86), pw = 390 * k2, gap = 120, x2 = 28;
+      Object.assign(iframe2.style, {width: "390px", height: "844px", transform: `scale(${k2})`, left: x2 + "px", top: top + "px", boxShadow: "0 0 0 1px #0A0A0A"});
+      const x1 = x2 + pw + gap, w1 = vw - x1 - 28, k1 = Math.min(w1 / 1280, 1), h1 = vh - top - 24;
+      Object.assign(iframe.style, {width: "1280px", height: (h1 / k1) + "px", transform: `scale(${k1})`, left: x1 + "px", top: top + "px", boxShadow: "0 0 0 1px #0A0A0A"});
+      Object.assign($("lab2").style, {left: x2 + "px", top: "14px"}); Object.assign($("lab1").style, {left: x1 + "px", top: "14px"});
+      Object.assign($("wire").style, {left: (x2 + pw + 10) + "px", width: (gap - 20) + "px", top: (top + 300) + "px"});
+      return;
+    }
+    const w = device === "pc" ? Math.max(1280, vw) : 390, h = device === "pc" ? 860 : 844;
+    const k = Math.min(vw / w, device === "pc" ? 1 : vh / h, 1);
+    iframe.style.width = w + "px";
+    iframe.style.height = (device === "pc" ? vh / k : h) + "px";
+    iframe.style.transform = `scale(${k})`;
+    iframe.style.left = device === "pc" ? "0px" : Math.round((vw - w*k)/2) + "px";
+    iframe.style.top = device === "pc" ? "0px" : Math.max(0, Math.round((vh - h*k)/2)) + "px";
+    iframe.style.boxShadow = device === "pc" ? "none" : "0 0 0 1px #0A0A0A";
+  }
+  window.addEventListener("resize", fit);
+
+  function cls(){ document.body.className = phase + (focus ? " focus" : "") + (tab === "code" ? " codeview" : "") + (device === "both" && tab !== "code" ? " both" : ""); }
+  function fileMeta(){ const f = L.files || {}; return Object.keys(f).length ? Object.entries(f).map(([n, v]) => `${n === "index.html" ? "画面" : "予約を保存する仕組み"} ${v.lines.toLocaleString()}行`).join("・") : `${L.html_lines.toLocaleString()}行`; }
+
+  function render(state){
+    // state: {phase:"typing"|"gen"|"test"|"done", typed:n, t:秒, tests:n, ff:早送り, focus:左を畳む}
+    phase = state.phase || "done"; focus = !!state.focus; cls();
+    const one = L.one_line, ph = phase;
+    const t = ph === "typing" ? 0 : (ph === "done" ? TOTAL : (state.t ?? 0));
+    const shown = ph === "done" ? L.checks.length : ph === "test" ? (state.tests ?? 0) : 0;
+
+    // 入力欄
+    if (ph === "typing") {
+      const n = state.typed ?? 0;
+      $("box").className = "txt" + (n ? "" : " ph");
+      $("box").innerHTML = n ? esc(one.slice(0, n)) + '<span class="cur"></span>' : "作りたい物を一言で";
+      $("len").textContent = n ? n + "文字" : "";
+    } else {
+      $("box").className = "txt ph"; $("box").textContent = ph === "done" ? "作りたい物を一言で" : "作成中は入力できません";
+      $("len").textContent = "";
+    }
+    $("go").textContent = ph === "gen" ? "作成中…" : ph === "test" ? "確認中…" : "アプリを作る";
+
+    // 会話
+    let h = "";
+    if (ph === "typing") {
+      h = `<div class="hello"><h1>何を作りますか？</h1><p>日本語の一言で頼むと、右にできたアプリが出ます。できたアプリは自動の確認で確かめてから渡します。</p></div>`;
+    } else {
+      h += `<div><div class="who"><b>依頼</b><span>0:00</span></div><div class="ask">${esc(one)}</div></div>`;
+      const rows = steps.map((s, i) => {
+        const c = t >= s.t && (i < steps.length-1 || ph === "done") ? "done" : (i > 0 && t >= steps[i-1].t ? "now" : "todo");
+        if (c === "todo") return "";
+        return `<tr class="${c}"><td class="t">${c === "now" ? "" : fmt(s.t)}</td><td>${esc(c !== "now" ? s.text : i === steps.length-1 ? "自動の確認中" : i <= steps.length-3 ? "プログラムを書いています" : "仕上げています")}</td></tr>`;
+      }).join("");
+      const sub = ph === "done" ? `一言から確認の合格まで（作成 ${fmt(BUILD)}＋確認 ${fmt(CHECK)}）` : ph === "gen" ? "AIが作成中" : "自動の確認中";
+      const say = ph === "done" ? `お客様の予約画面と、受付の管理画面を作りました。<strong>お客様の画面で入れた予約が、受付の画面に届きます</strong>。自動の確認は <strong>${L.passed}/${L.total}</strong> 合格、直した回数 ${L.fixes} 回です。`
+        : ph === "gen" ? "予約ページと管理画面を作っています。" : "できたアプリを ブラウザで実際に操作して確かめています。";
+      h += `<div><div class="who"><b>AI（${esc("Claude")}）</b><span>${fmt(t)}</span></div><div class="say">${say}</div>
+        <div class="log"><div class="head"><span class="big">${fmt(t)}</span><span class="sub">${sub}${state.ff && ph !== "done" ? "・早送り" : ""}</span></div>
+        <div class="meter"><i style="width:${Math.min(100, t / TOTAL * 100)}%"></i></div><table>${rows}</table></div></div>`;
+      if (ph !== "gen") {
+        const ok = L.checks.slice(0, shown).filter(c => c.ok).length;
+        h += `<div class="tests"><div class="head"><b style="font-size:13.5px">自動の確認</b><span class="note">ブラウザで実際に操作</span><span class="sp"></span>
+          <span class="cells">${L.checks.map((c, i) => `<i class="${i < shown && c.ok ? "ok" : ""}"></i>`).join("")}</span><span class="score">${ok}/${L.total}</span></div>
+          <ol>${L.checks.map((c, i) => `<li class="${i < shown ? "" : "wait"}"><b>${i < shown ? (c.ok ? "OK" : "NG") : "--"}</b><span>${esc(c.name)}</span></li>`).join("")}</ol></div>`;
+      }
+    }
+    $("thread").innerHTML = h;
+
+    $("meta").textContent = ph === "done" || ph === "test" ? "" : "";
+    $("waitmsg").innerHTML = ph === "gen" ? `AIがアプリを書いています <b>${fmt(t)}</b>` : "一言を送ると、ここにアプリができます";
+    $("foot").innerHTML = ph === "done" ? `<span>直した回数 <b>${L.fixes}</b></span><span class="sp" style="flex:1"></span><span>お店・人名・電話番号はすべて架空</span>` : "";
+  }
+
+  function setTab(x){ tab = x; document.querySelectorAll(".tab").forEach(e => e.classList.toggle("on", e.dataset.tab === x)); cls(); }
+  document.querySelectorAll(".tab").forEach(e => e.onclick = () => setTab(e.dataset.tab));
+  document.querySelectorAll("#seg span").forEach(s => s.onclick = () => window.studio.device(s.dataset.d));
+  window.studio = {
+    render(s){ render(s); fit(); },
+    device(d){ device = d; document.querySelectorAll("#seg span").forEach(x => x.classList.toggle("on", x.dataset.d === d)); cls(); fit(); },
+    wire(text){ $("wiretext").textContent = text; },
+    tab: setTab,
+    // コードのタブ：AIが書いた index.html の中身（make_media.py が読んで渡す）。from 行目から表示
+    code(text, from){ const ls = text.split("\n"), s = Math.max(1, from || 1);
+      $("code").innerHTML = ls.slice(s-1, s+70).map((l, i) => `<div><i>${s+i}</i>${esc(l.slice(0, 220))}</div>`).join(""); },
+    load(){ return Promise.all([iframe, iframe2].map(f => new Promise(res => { f.onload = () => { fit(); res(); }; f.src = APPURL; }))); },
+  };
+  iframe.src = APPURL; iframe2.src = APPURL; iframe.onload = fit; fit();
+  const q = new URLSearchParams(location.search);
+  render({phase: q.get("phase") || "done", typed: +q.get("typed") || 0, t: +q.get("t") || 0, tests: +q.get("tests") || 0, ff: q.get("ff") === "1"});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>まるばつゲーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* VOICE: のんびりした休み時間の遊び。手書きの温かさ、きちんと動く
+   IDEA: 方眼ノートの1ページに鉛筆で線を引いて遊ぶまるばつ
+   PICTURE: 大きな盤そのもの。〇は青インク、×は赤鉛筆で一筆ずつ描かれる
+   COLOUR and TYPE: 方眼の白い紙・紺のインク・朱の鉛筆、夜は紺の紙に白いチョーク／Klee One と Zen Maru Gothic
+   LAYOUT: 上に小さな題と遊び方の切り替え、まん中に盤、下に点数と「もう一回」 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfaf5,#14213a);--grid:light-dark(#dfe8ef,#22324f);--ink:light-dark(#1d2a3a,#eef2f8);
+ --sub:light-dark(#5b6676,#a9b4c6);--line:light-dark(#2b3440,#dfe6f0);--o:light-dark(#1f4fbf,#7fb1ff);
+ --x:light-dark(#d2412e,#ff8a74);--chip:light-dark(#ffffff,#1b2b49);--chipb:light-dark(#cfd6de,#34476b);
+ --on:light-dark(#1d2a3a,#eef2f8);--ontext:light-dark(#ffffff,#14213a);--hl:light-dark(#fff2a8,#3c4a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 40px;display:flex;flex-direction:column;gap:16px}
+h1{font:600 clamp(32px,7vw,44px)/1.05 "Klee One",serif;margin:0;text-wrap:balance}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--chip);border:1.5px solid var(--chipb);border-radius:999px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font:700 15px/1 "Zen Maru Gothic",sans-serif;padding:0 14px;min-height:40px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--ontext)}
+.lbl{font-size:13px;color:var(--sub);margin-right:2px}
+button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.status{font:600 clamp(20px,5vw,26px)/1.3 "Klee One",serif;min-height:1.3em;text-align:center}
+.status .o{color:var(--o)}.status .x{color:var(--x)}
+.board{position:relative;width:min(100%,440px);aspect-ratio:1;margin:0 auto}
+.board>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cells{position:absolute;inset:0;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+.cell{border:0;background:transparent;padding:10%;cursor:pointer;border-radius:12px;position:relative}
+.cell:disabled{cursor:default}
+.cell:not(:disabled):hover{background:color-mix(in srgb,var(--hl) 60%,transparent)}
+.cell svg{width:100%;height:100%;display:block;overflow:visible}
+.cell.win{background:color-mix(in srgb,var(--hl) 85%,transparent)}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:pen .32s ease-out forwards}
+.draw.d2{animation-delay:.18s}
+@keyframes pen{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.score div{background:var(--chip);border:1.5px solid var(--chipb);border-radius:14px;padding:8px 6px;text-align:center}
+.score b{display:block;font:600 clamp(26px,7vw,34px)/1.1 "Klee One",serif}
+.score span{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.score .so b{color:var(--o)}.score .sx b{color:var(--x)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 140px;min-height:48px;border-radius:14px;border:1.5px solid var(--chipb);background:var(--chip);color:var(--ink);font:700 16px/1 "Zen Maru Gothic",sans-serif;cursor:pointer}
+.btn.main{background:var(--on);color:var(--ontext);border-color:var(--on)}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:var(--sub);text-align:center;margin:0}
+</style><style>/* 並びの直し */
+#aiopts{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;gap:8px 10px}
+.lbl{font-size:14px;margin:0}
+.wrap{gap:12px;padding-top:clamp(16px,2.4vh,32px);padding-bottom:24px}
+.board{width:min(100%,440px,max(260px,calc(100vh - 480px)))}
+.note,.score span{font-size:14px}
+@media(min-width:900px) and (min-height:600px){
+ .wrap{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:18px 56px;align-content:center;min-height:100vh}
+ .wrap>*{grid-column:1}
+ .board{grid-column:2;grid-row:2/span 7;width:min(100%,480px,calc(100vh - 170px));align-self:center}
+ .status{grid-column:2;grid-row:1;align-self:end}
+ .note{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>まるばつゲーム</h1>
+ <div class="bar">
+  <div class="seg" role="group" aria-label="遊び方">
+   <button id="m-ai" data-mode="ai">AIと対戦</button>
+   <button id="m-pp" data-mode="pp">2人で遊ぶ</button>
+  </div>
+ </div>
+ <div class="bar" id="aiopts">
+  <span class="lbl">強さ</span>
+  <div class="seg" role="group" aria-label="AIの強さ">
+   <button data-lv="1">やさしい</button><button data-lv="2">ふつう</button><button data-lv="3">つよい</button>
+  </div>
+  <span class="lbl">先手</span>
+  <div class="seg" role="group" aria-label="先手">
+   <button data-first="me">あなた</button><button data-first="ai">AI</button>
+  </div>
+ </div>
+ <div class="status" id="status" aria-live="polite"></div>
+ <div class="board">
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+   <g stroke="var(--line)" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M101 8 C 98 90, 103 200, 99 292"/><path d="M200 10 C 203 100, 197 210, 201 290"/>
+    <path d="M8 100 C 90 97, 210 103, 292 99"/><path d="M10 201 C 100 204, 205 197, 290 200"/>
+   </g>
+   <path id="winline" fill="none" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div class="cells" id="cells"></div>
+ </div>
+ <div class="score">
+  <div class="so"><b id="s-o">0</b><span id="l-o">あなた（〇）</span></div>
+  <div><b id="s-d">0</b><span>引き分け</span></div>
+  <div class="sx"><b id="s-x">0</b><span id="l-x">AI（×）</span></div>
+ </div>
+ <div class="acts">
+  <button class="btn" id="undo">1手もどす</button>
+  <button class="btn main" id="again">もう一回</button>
+ </div>
+ <div class="acts"><button class="btn" id="reset">点数を0にする</button></div>
+ <p class="note">「つよい」AIは負けません。引き分けに持ちこめたら上出来です。</p>
+</div>
+<script>
+{
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('ttt.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('ttt.'+k,JSON.stringify(v))}catch(e){}}};
+let mode=store.get('mode','ai'),lv=store.get('lv',2),first=store.get('first','me');
+let scores=store.get('scores',{ai:{o:0,x:0,d:0},pp:{o:0,x:0,d:0}});
+let board,turn,over,hist,starter='o',thinking=false,timer=null;
+
+const cellsEl=$('cells');
+cellsEl.innerHTML=Array.from({length:9},(_,i)=>`<button class="cell" data-i="${i}" aria-label="${Math.floor(i/3)+1}行目 ${i%3+1}列目 空き"></button>`).join('');
+const cells=[...cellsEl.children];
+
+function winner(b){for(const l of LINES){const[a,c,d]=l;if(b[a]&&b[a]===b[c]&&b[a]===b[d])return{who:b[a],line:l}}return b.every(Boolean)?{who:'d'}:null}
+function markSVG(m){
+ if(m==='o')return `<svg viewBox="0 0 100 100"><path class="draw" style="--len:260" d="M50 10 C 76 9, 91 28, 90 52 C 89 77, 70 91, 48 90 C 24 89, 9 70, 10 48 C 11 26, 28 11, 54 12" fill="none" stroke="var(--o)" stroke-width="9" stroke-linecap="round"/></svg>`;
+ return `<svg viewBox="0 0 100 100"><g fill="none" stroke="var(--x)" stroke-width="10" stroke-linecap="round"><path class="draw" style="--len:120" d="M16 15 C 40 40, 62 60, 85 86"/><path class="draw d2" style="--len:120" d="M84 14 C 60 38, 38 62, 15 86"/></g></svg>`;
+}
+const sym=m=>m==='o'?'<span class="o">〇</span>':'<span class="x">×</span>';
+const nameOf=m=>mode==='ai'?(m==='o'?'あなた':'AI'):(m==='o'?'〇の人':'×の人');
+
+function newGame(){
+ clearTimeout(timer);thinking=false;
+ board=Array(9).fill(null);hist=[];over=null;
+ if(mode==='ai')starter=first==='me'?'o':'x';
+ turn=starter;render(true);
+ if(mode==='ai'&&turn==='x')aiMove();
+}
+function play(i){
+ if(over||board[i])return;
+ board[i]=turn;hist.push(i);
+ over=winner(board);
+ if(over){const k=over.who;scores[mode][k]++;store.set('scores',scores);
+  if(mode==='pp')starter=starter==='o'?'x':'o';}
+ else turn=turn==='o'?'x':'o';
+ render(false,i);
+ if(!over&&mode==='ai'&&turn==='x')aiMove();
+}
+function aiMove(){
+ thinking=true;render();
+ timer=setTimeout(()=>{thinking=false;play(pick())},420);
+}
+function minimax(b,p,depth){
+ const w=winner(b);
+ if(w)return w.who==='x'?10-depth:w.who==='o'?depth-10:0;
+ let best=p==='x'?-99:99;
+ for(let i=0;i<9;i++)if(!b[i]){b[i]=p;const s=minimax(b,p==='x'?'o':'x',depth+1);b[i]=null;
+  best=p==='x'?Math.max(best,s):Math.min(best,s)}
+ return best;
+}
+function bestMoves(){
+ let best=-99,list=[];
+ for(let i=0;i<9;i++)if(!board[i]){board[i]='x';const s=minimax(board,'o',1);board[i]=null;
+  if(s>best){best=s;list=[i]}else if(s===best)list.push(i)}
+ return list;
+}
+const empties=()=>board.map((v,i)=>v?null:i).filter(v=>v!==null);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function finishing(p){for(const i of empties()){board[i]=p;const w=winner(board);board[i]=null;if(w&&w.who===p)return i}return null}
+function pick(){
+ if(lv===3)return rnd(bestMoves());
+ if(lv===2){const w=finishing('x');if(w!==null)return w;const b=finishing('o');if(b!==null)return b;
+  return Math.random()<.55?rnd(bestMoves()):rnd(empties());}
+ const w=finishing('x');if(w!==null&&Math.random()<.6)return w;
+ return Math.random()<.2?rnd(bestMoves()):rnd(empties());
+}
+function undo(){
+ if(!hist.length||thinking)return;
+ if(over){const k=over.who;scores[mode][k]=Math.max(0,scores[mode][k]-1);store.set('scores',scores);
+  if(mode==='pp')starter=starter==='o'?'x':'o';}
+ const back=mode==='ai'?(board[hist[hist.length-1]]==='x'&&hist.length>1?2:1):1;
+ for(let n=0;n<back;n++){const i=hist.pop();board[i]=null}
+ if(mode==='ai'&&hist.length===0&&starter==='x'){over=null;newGame();return}
+ over=null;turn=hist.length%2===0?starter:(starter==='o'?'x':'o');render(true);
+}
+function render(full,changed){
+ cells.forEach((c,i)=>{
+  const m=board[i];
+  if(full||i===changed){c.innerHTML=m?markSVG(m):'';}
+  c.disabled=!!m||!!over||thinking||(mode==='ai'&&turn==='x');
+  c.classList.toggle('win',!!(over&&over.line&&over.line.includes(i)));
+  c.setAttribute('aria-label',`${Math.floor(i/3)+1}行目 ${i%3+1}列目 ${m==='o'?'〇':m==='x'?'×':'空き'}`);
+ });
+ const wl=$('winline');
+ if(over&&over.line){const p=i=>[50+100*(i%3),50+100*Math.floor(i/3)];const[a,,c]=over.line;const A=p(a),C=p(c);
+  const dx=C[0]-A[0],dy=C[1]-A[1],L=Math.hypot(dx,dy),ex=dx/L*34,ey=dy/L*34;
+  wl.setAttribute('d',`M${A[0]-ex} ${A[1]-ey} L${C[0]+ex} ${C[1]+ey}`);wl.setAttribute('stroke',over.who==='o'?'var(--o)':'var(--x)');
+  wl.setAttribute('class','draw');wl.style.setProperty('--len',Math.ceil(L+70));wl.style.animationDelay='.3s';}
+ else{wl.setAttribute('d','');wl.removeAttribute('class')}
+ let s;
+ if(over){s=over.who==='d'?'引き分け！':mode==='ai'?(over.who==='o'?'あなたの勝ち！':'AIの勝ち'):`${sym(over.who)} の勝ち！`}
+ else if(thinking)s='AIが考えています…';
+ else s=`${sym(turn)} ${nameOf(turn)}の番です`;
+ $('status').innerHTML=s;
+ $('s-o').textContent=scores[mode].o;$('s-x').textContent=scores[mode].x;$('s-d').textContent=scores[mode].d;
+ $('l-o').textContent=mode==='ai'?'あなた（〇）':'〇の人';$('l-x').textContent=mode==='ai'?'AI（×）':'×の人';
+ $('aiopts').style.display=mode==='ai'?'':'none';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lv===lv));
+ document.querySelectorAll('[data-first]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.first===first));
+ $('undo').disabled=!hist.length||thinking;
+ $('again').textContent=over?'もう一回':'はじめから';
+}
+cellsEl.addEventListener('click',e=>{const c=e.target.closest('.cell');if(c&&!c.disabled)play(+c.dataset.i)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;store.set('mode',mode);starter='o';newGame()}));
+document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>{lv=+b.dataset.lv;store.set('lv',lv);newGame()}));
+document.querySelectorAll('[data-first]').forEach(b=>b.addEventListener('click',()=>{first=b.dataset.first;store.set('first',first);newGame()}));
+$('again').addEventListener('click',newGame);
+$('undo').addEventListener('click',undo);
+$('reset').addEventListener('click',()=>{scores[mode]={o:0,x:0,d:0};store.set('scores',scores);render()});
+newGame();
+}
+</script>
+<script>addEventListener("message",e=>{if(e.data==="sample-reset"){try{localStorage.clear();sessionStorage.clear()}catch(x){}location.reload()}})</script></body>
+</html>

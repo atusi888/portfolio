@@ -1,0 +1,265 @@
+<!doctype html><html lang="ja"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>コエ日報 - 話すだけで日報（架空のデモ）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--or:#ff5a1f;--or2:#fff1ea;--or3:#ffd9c8;--ink:#17171a;--sub:#5f6066;--mute:#97989e;--line:#e7e6e3;--bg:#efeeeb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"M PLUS 1p","Hiragino Sans",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;width:1440px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ic{flex:none;display:block}
+/* 上の帯 */
+.bar{display:flex;align-items:center;gap:18px;padding:22px 48px 0}
+.mark{display:flex;align-items:flex-end;gap:3px;height:22px} .mark i{width:5px;background:var(--or);border-radius:1px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.06em}
+.bar p{font-size:14px;color:var(--sub)}
+.bar .fk{margin-left:auto;font-size:12.5px;color:var(--sub);border:1px solid #d3d2ce;border-radius:4px;padding:2px 10px}
+/* 並び */
+.stage{display:grid;grid-template-columns:320px 320px 320px 1fr;column-gap:28px;padding:26px 48px 20px;align-items:start}
+.stp{display:flex;align-items:baseline;gap:10px;margin:0 4px 12px} .stp b{font-size:30px;font-weight:800;color:var(--or);font-variant-numeric:tabular-nums;line-height:1}
+.stp span{font-size:17px;font-weight:700} .stp small{font-size:12.5px;color:var(--sub);margin-left:auto}
+.phone{width:320px;height:700px;border-radius:46px;background:#141416;padding:9px;box-shadow:0 24px 44px -18px rgba(30,20,10,.35)}
+.scr{width:100%;height:100%;border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 4px;font-size:12px;font-weight:700} .sig{display:flex;gap:2px;align-items:flex-end} .sig i{width:3px;height:6px;background:var(--ink);border-radius:1px} .sig i:nth-child(2){height:8px} .sig i:nth-child(3){height:10px} .sig b{width:18px;height:9px;border:1.5px solid var(--ink);border-radius:3px;margin-left:5px}
+.nav{display:flex;align-items:center;gap:6px;padding:8px 18px 10px;border-bottom:1px solid var(--line)} .nav h3{font-size:15px;font-weight:700} .nav .r{margin-left:auto;display:flex;gap:4px}
+.pill{font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 8px;border:1px solid;white-space:nowrap}
+.pill.ai{color:var(--or);border-color:var(--or3);background:var(--or2)} .pill.wait{color:#fff;background:var(--ink);border-color:var(--ink)}
+.body{flex:1;overflow:hidden;padding:12px 18px 0}
+.lbl{font-size:11px;font-weight:700;color:var(--mute);letter-spacing:.08em;margin:2px 0 7px;display:flex;align-items:baseline;gap:6px} .lbl b{color:var(--or);font-size:12px}
+/* 1 録音 */
+.rec .body{display:flex;flex-direction:column;padding-top:18px}
+.when{font-size:12.5px;color:var(--sub)} .ttl{font-size:19px;font-weight:800;margin-top:2px}
+.state{margin-top:22px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--or)} .state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or)}
+.state.idle{color:var(--mute)} .state.idle::before{background:var(--mute)}
+.clock{font-size:56px;font-weight:500;letter-spacing:.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.wvw{position:relative;height:84px;margin:14px -18px 0;padding:0 18px;background:#faf9f7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wv{height:100%;display:flex;align-items:center;gap:2px} .wv i{flex:1;background:#d9d8d4;border-radius:1px} .wv i.p{background:var(--ink)}
+.head{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--or);left:50%} .head::before{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+.live{margin-top:12px;height:120px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.lv-l{font-size:12.5px;line-height:1.6;color:var(--sub);display:grid;grid-template-columns:34px 1fr} .lv-l time{font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:1px}
+.lv-l:last-child{color:var(--ink)}
+.hint{font-size:11px;color:var(--mute);margin-top:6px}
+.ctl{display:flex;align-items:center;justify-content:space-between;padding:12px 26px 26px} .ctl span{font-size:12px;color:var(--sub);width:56px;text-align:center}
+.big{width:70px;height:70px;border-radius:50%;border:4px solid var(--or3);background:var(--or);display:flex;align-items:center;justify-content:center} .big i{width:22px;height:22px;background:#fff;border-radius:4px}
+.big.idle i{border-radius:50%;width:26px;height:26px}
+.press{transform:scale(.93);filter:brightness(.9)}
+/* 2 下書き */
+.sumr{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;margin-bottom:12px} .sumr div{flex:1;padding:6px 0 5px;text-align:center;font-size:10.5px;color:var(--sub)} .sumr div+div{border-left:1px solid var(--line)} .sumr b{display:block;font-size:18px;color:var(--ink);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums} .sumr .o b{color:var(--or)}
+.rps{list-style:none} .rp{padding:7px 0 8px;border-bottom:1px solid var(--line)} .rp:last-child{border-bottom:0}
+.rp-h{display:flex;align-items:center;gap:6px} .cl{font-size:13.5px;font-weight:700}
+.tg{font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;border:1px solid} .tg.q{background:var(--or);border-color:var(--or);color:#fff} .tg.f{color:var(--ink);border-color:#cfcfcb} .tg.p{color:var(--mute);border-color:var(--line)}
+.edb{font-size:10.5px;font-weight:700;color:var(--or);border:1px solid var(--or3);border-radius:5px;padding:0 7px;margin-left:6px;white-space:nowrap} .rp-h .tg+.edb{margin-left:auto}
+.ed{background:#ffe2d4;color:#a8380e;font-weight:700;border-radius:2px;padding:0 1px} .edtag{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:var(--ink);border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.edit textarea{width:100%;font:inherit;font-size:12px;line-height:1.55;border:1.5px solid var(--or);border-radius:8px;padding:6px 8px;margin-top:5px;resize:none;color:var(--ink)}
+.edit .eb{display:flex;gap:6px;justify-content:flex-end;margin-top:5px} .edit .eb button{font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 12px;border:1px solid var(--line)} .edit .eb .sv{background:var(--or);border-color:var(--or);color:#fff}
+.saved{font-size:10.5px;color:var(--sub);margin-top:6px;display:none;align-items:center;gap:6px} .saved::before{content:"";width:7px;height:7px;border-radius:50%;background:#2e9a5b} .is-live .saved.on{display:flex}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;border-radius:10px;padding:9px 16px;display:none;z-index:60}
+.amt{margin-left:auto;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.sm{font-size:11.5px;line-height:1.55;color:#333338;margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden} .nx{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.5} .nx b{color:var(--or);margin-right:6px;font-size:10.5px}
+.w{background:linear-gradient(transparent 62%,var(--or3) 62%)} .w.back{background:#ececea;color:#a1361a;text-decoration:underline wavy #e07a55;text-underline-offset:3px}
+.fxs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:2px}
+.fx{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:7px;padding:3px 6px;font-size:11px;text-align:left;white-space:nowrap;overflow:hidden}
+.fx s{color:var(--mute);font-size:10px} .fx .to{font-weight:700} .fx .to::before{content:"→";color:var(--mute);font-weight:400;margin-right:3px}
+.fx.chk{border:1.5px dashed #e07a55} .fxlg{font-size:10.5px;color:var(--sub);margin-top:6px;display:flex;align-items:center;gap:6px} .fxlg i{width:18px;height:11px;border:1.5px dashed #e07a55;border-radius:3px}
+.fx.undone{border-color:var(--ink);background:#f6f6f4} .fx.undone .to{color:var(--mute);text-decoration:line-through} .fx.undone s{color:#a1361a;text-decoration:none;font-weight:700;font-size:10px} .fx.undone .to{font-size:10px}
+.fxnote{font-size:10.5px;color:var(--mute);margin-top:6px;line-height:1.5}
+.proc{display:none;padding-top:8px} .proc li{list-style:none;display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--line)}
+.proc li i{width:12px;height:12px;border-radius:50%;border:2px solid #cfcfcb} .proc li.ok i{background:var(--or);border-color:var(--or)} .proc li.run i{border-color:var(--or)} .proc li small{color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
+.proc p{font-size:11px;color:var(--mute);margin-top:10px;line-height:1.6}
+.wait-msg{display:none;color:var(--mute);font-size:12.5px;line-height:1.7;padding-top:40px} .wait-msg b{display:block;color:var(--ink);font-size:14px}
+/* 3 提出 */
+.tds{list-style:none} .td{display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.5} .td .n{font-weight:800;color:var(--or);font-variant-numeric:tabular-nums}
+.due{font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:3px;padding:0 4px;white-space:nowrap} .due.hot{color:#fff;background:var(--ink);border-color:var(--ink)}
+.evc{margin-top:6px;border:1px solid var(--line);border-left:3px solid var(--or);border-radius:8px;padding:8px 10px} .evc b{display:block;font-size:12.5px} .evc .d{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums} .evc small{display:block;font-size:10.5px;color:var(--sub);margin-top:2px}
+a.ics{color:var(--ink);text-decoration:none} .ics{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;font-weight:700;border:1px solid var(--ink);border-radius:6px;padding:2px 8px}
+.to-who{margin-top:12px;font-size:11px;color:var(--sub);line-height:1.7} .to-who b{color:var(--ink)}
+.sub-btn.done{background:#fff;color:var(--ink);border:2px solid var(--ink)} .sub-btn{width:calc(100% - 36px);margin:10px 18px 12px;height:48px;border-radius:12px;background:var(--or);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.sub-note{text-align:center;font-size:10.5px;color:var(--mute);padding:0 18px 20px;line-height:1.5}
+/* 4 上長のPC（脇役） */
+.side{padding-top:0}
+.side .cap{font-size:12.5px;color:var(--sub);margin:0 2px 8px;display:flex;gap:8px;align-items:center}
+.pc{background:#fff;border:1px solid #d6d5d1;border-radius:10px;overflow:hidden;opacity:.97}
+.pc .chrome{height:26px;background:#f5f4f2;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px} .pc .chrome i{width:8px;height:8px;border-radius:50%;background:#d8d7d3}
+.pc .chrome span{font-size:10.5px;color:var(--sub);margin-left:8px} .bw{position:relative;height:590px;overflow:hidden}
+.side{min-width:0} .bw iframe{position:absolute;left:0;top:0;border:0;width:450px;height:885px;transform:scale(.6667);transform-origin:0 0;display:none} .is-live .bw iframe{display:block} .is-live .off{display:none}
+.off{padding:20px 16px;font-size:12px;color:var(--sub);line-height:1.7}
+.pc .hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700} .pc .hd small{margin-left:auto;font-weight:400;color:var(--mute);font-size:11px}
+.pc table{width:100%;border-collapse:collapse;font-size:11.5px} .pc th{text-align:left;font-weight:500;color:var(--mute);font-size:10.5px;padding:6px 14px;border-bottom:1px solid var(--line)}
+.pc td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top} .pc td b{display:block;font-size:12.5px} .pc .num{font-weight:800;font-variant-numeric:tabular-nums}
+.pc .ft{padding:9px 14px;font-size:10.5px;color:var(--mute);line-height:1.6}
+.legal{padding:0 48px 22px;font-size:11.5px;color:var(--sub)}
+.hide{display:none!important}
+.cursor{position:fixed;left:0;top:0;width:26px;height:26px;z-index:50;pointer-events:none;display:none}
+.cursor circle{fill:rgba(23,23,26,.18);stroke:#17171a;stroke-width:1.5}
+</style><style>/* 並びの直し */
+body{width:auto;max-width:1520px;margin:0 auto}
+.bar{padding:20px 28px 0;flex-wrap:wrap;gap:8px 18px}
+.stage{grid-template-columns:auto auto auto minmax(0,1fr);column-gap:20px;padding:22px 28px 20px}
+.phone{zoom:1.05}
+.scr .body{overflow-y:auto}
+.stp small{font-size:13px}
+.side .cap{font-size:13px}
+.bw{height:660px}.bw iframe{width:100%;height:100%;transform:none}
+.legal{padding:0 28px 22px;font-size:13px}
+.fx{padding:3px 5px;gap:3px;letter-spacing:-.03em}.fx .to::before{margin-right:1px}
+@media(max-width:1320px){.stage{grid-template-columns:auto auto;justify-content:center;gap:36px 28px}.side{width:336px}}
+@media(max-width:760px){
+ .bar{padding:16px 16px 0}.bar .fk{margin-left:0}.bar p{flex:1 0 100%;order:3;font-size:15px}
+ .stage{grid-template-columns:minmax(0,1fr);padding:22px 16px;gap:40px;justify-items:center}
+ .stage>*{width:100%;max-width:360px}
+ .phone{zoom:1;width:100%;height:auto;min-height:640px;border-radius:40px}.scr{height:auto;min-height:622px;border-radius:32px}
+ .scr{zoom:1.1}.rec .scr{min-height:560px}.phone.rec{min-height:0}
+ .scr .body{overflow:visible}
+ .fx{overflow:visible;white-space:normal}
+ .bw{height:560px}
+ .legal{padding:0 16px 24px}
+}
+</style></head><body>
+<div class="bar"><span class="mark"><i style="height:9px"></i><i style="height:17px"></i><i style="height:12px"></i><i style="height:22px"></i></span><span class="brand">コエ日報</span>
+<p>営業の帰り道に話すだけ。日報・明日のToDo・予定の下書きまで</p><span class="fk">架空の製品・架空のデータのデモ</span></div>
+<div class="stage">
+<!-- 1 録音 -->
+<section><div class="stp"><b>01</b><span>話す</span><small>帰りの車で</small></div>
+<div class="phone rec"><div class="scr"><div class="sb"><span>18:11</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+<div class="body"><div class="when">10月15日（木）・営業一課</div><div class="ttl">今日の報告を話す</div>
+<div class="state" id="r-state">録音中</div><div class="clock" id="r-clock">0:57</div>
+<div class="wvw"><div class="wv" id="wv"><i style="height:47%"></i><i style="height:57%"></i><i style="height:82%"></i><i style="height:75%"></i><i style="height:20%"></i><i style="height:69%"></i><i style="height:7%"></i><i style="height:49%"></i><i style="height:99%"></i><i style="height:57%"></i><i style="height:64%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:51%"></i><i style="height:54%"></i><i style="height:41%"></i><i style="height:47%"></i><i style="height:65%"></i><i style="height:42%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:88%"></i><i style="height:36%"></i><i style="height:85%"></i><i style="height:43%"></i><i style="height:51%"></i><i style="height:44%"></i><i style="height:62%"></i><i style="height:41%"></i><i style="height:55%"></i><i style="height:100%"></i><i style="height:44%"></i><i style="height:5%"></i><i style="height:58%"></i><i style="height:61%"></i><i style="height:70%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:53%"></i><i style="height:43%"></i><i style="height:37%"></i><i style="height:35%"></i><i style="height:24%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:22%"></i><i style="height:95%"></i><i style="height:31%"></i><i style="height:73%"></i><i style="height:24%"></i><i style="height:68%"></i><i style="height:69%"></i><i style="height:63%"></i><i style="height:25%"></i><i style="height:22%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:50%"></i><i style="height:62%"></i><i style="height:66%"></i><i style="height:67%"></i><i style="height:31%"></i><i style="height:43%"></i></div><div class="head" id="r-head" style="left:calc(100% - 20px)"></div></div>
+<div class="live" id="live"><p class="lv-l" data-i="0"><time>0:00</time>おつかれさまです 営業一家の高木です</p><p class="lv-l" data-i="1"><time>0:03</time>今日の訪問 三元報告します</p><p class="lv-l" data-i="2"><time>0:06</time>一件目は青葉ベーカリーさん 先月入れたオーブンの調子を</p><p class="lv-l" data-i="3"><time>0:10</time>聞きに行きました 温度の村はなくなったそうで</p><p class="lv-l" data-i="4"><time>0:12</time>喜んでもらえました 二件目は緑公務店さん</p><p class="lv-l" data-i="5"><time>0:16</time>新宿の店舗で中暴と空調をまとめて 頼みたいと相談を受けました</p><p class="lv-l" data-i="6"><time>0:22</time>三つ森書が欲しいと言われたので 金曜日までに送ります</p><p class="lv-l" data-i="7"><time>0:25</time>金額は百二十万円くらいを 想定しています</p><p class="lv-l" data-i="8"><time>0:29</time>三元目はサクラシカさん 町合室の夜困の入れ替えを</p><p class="lv-l" data-i="9"><time>0:33</time>検討中ですがまだ決まっていない ので様子を見ます</p><p class="lv-l" data-i="10"><time>0:37</time>明日やることです まず緑公務店さんの見積もり</p><p class="lv-l" data-i="11"><time>0:40</time>書を作ります 次に青葉ベーカリーさんに</p><p class="lv-l" data-i="12"><time>0:43</time>保守転検の案内を送ります 最後にサクラシカさんに</p><p class="lv-l" data-i="13"><time>0:47</time>資料を輸送します それと来週の火曜日の</p><p class="lv-l" data-i="14"><time>0:51</time>午後二時に緑公務店さんの現場 で打ち合わせをする約束をしました</p><p class="lv-l" data-i="15"><time>0:56</time>以上です</p></div>
+<div class="hint">聞き取りはそのまま表示（直すのは送った後）</div></div>
+<div class="ctl"><span>やり直す</span><div class="big" id="r-btn"><i></i></div><span>送る</span></div></div></div></section>
+<!-- 2 下書き -->
+<section><div class="stp"><b>02</b><span>下書きを直す</span><small>AIが作り、本人が直す</small></div>
+<div class="phone draft"><div class="scr"><div class="sb"><span>18:13</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+<div class="nav"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><h3>10/15 の日報</h3><span class="r"><span class="pill ai">AI下書き</span><span class="pill wait" id="d-pill">確認待ち</span></span></div>
+<div class="body">
+<div class="wait-msg" id="d-wait"><b>音声メモを待っています</b>送ると、文字起こし・聞き違いの補正・日報・ToDo・予定の下書きをAIが作ります。</div>
+<div class="proc" id="d-proc"><ol>
+<li data-s="0"><i></i><span>文字起こし</span><small>29.4秒</small></li>
+<li data-s="1"><i></i><span>名簿・用語集で聞き違いを直す</span><small></small></li>
+<li data-s="2"><i></i><span>日報・ToDo・予定に分ける</span><small>21.7秒</small></li></ol>
+<p>秒数は実測（2026-10-17、Mac）。動きは早送り。</p></div>
+<div id="d-main">
+<div class="sumr"><div class="o"><b>10</b>語を補正</div><div><b>3</b>件の日報</div><div><b>3</b>件のToDo</div><div><b>1</b>件の予定</div></div>
+<div class="lbl">日報（訪問先ごと）<span style="margin-left:auto;font-weight:500">話した順</span></div><ul class="rps"><li class="rp" data-i="0"><div class="rp-h"><span class="cl">青葉ベーカリー</span><span class="tg f">フォロー</span><button class="edb" onclick="openEdit(0)">直す</button></div>
+<p class="sm">先月入れた業務用オーブンの調子を確認しに訪問。<span class="w" data-k="8" data-fixed="温度のムラ" data-heard="温度の村">温度のムラ</span>はなくなったそうで、喜んでもらえた。</p></li><li class="rp" data-i="1"><div class="rp-h"><span class="cl"><span class="w" data-k="0" data-fixed="みどり工務店" data-heard="緑公務店">みどり工務店</span></span><span class="tg q">見積依頼</span><span class="amt">120万円</span><button class="edb" onclick="openEdit(1)">直す</button></div>
+<p class="sm">新宿の店舗で<span class="w" data-k="2" data-fixed="厨房機器" data-heard="中暴">厨房機器</span>と空調をまとめて頼みたいと相談を受けた。<span class="w" data-k="3" data-fixed="見積書" data-heard="三つ森書">見積書</span>が欲しいとのことで、金曜日（10月16日）までに送る。金額は120万円くらいを想定。</p></li><li class="rp" data-i="2"><div class="rp-h"><span class="cl"><span class="w" data-k="1" data-fixed="さくら歯科" data-heard="サクラシカ">さくら歯科</span></span><span class="tg p">検討中</span><button class="edb" onclick="openEdit(2)">直す</button></div>
+<p class="sm"><span class="w" data-k="4" data-fixed="待合室" data-heard="町合室">待合室</span>の<span class="w" data-k="5" data-fixed="エアコン" data-heard="夜困">エアコン</span>の入れ替えを検討中だが、まだ決まっていないため様子を見る。</p></li></ul><div class="saved" id="d-saved"></div>
+<div class="lbl" style="margin-top:9px">AIが直した言葉 <b>10</b><span style="margin-left:auto;font-weight:500">押すと元に戻る</span></div>
+<div class="fxs" id="fxs"><button class="fx" data-k="0" onclick="toggleFix(0)" title="押すと元の聞き取りに戻す"><s>緑公務店</s><span class="to">みどり工務店</span></button><button class="fx" data-k="1" onclick="toggleFix(1)" title="押すと元の聞き取りに戻す"><s>サクラシカ</s><span class="to">さくら歯科</span></button><button class="fx" data-k="2" onclick="toggleFix(2)" title="押すと元の聞き取りに戻す"><s>中暴</s><span class="to">厨房機器</span></button><button class="fx" data-k="3" onclick="toggleFix(3)" title="押すと元の聞き取りに戻す"><s>三つ森書</s><span class="to">見積書</span></button><button class="fx" data-k="4" onclick="toggleFix(4)" title="押すと元の聞き取りに戻す"><s>町合室</s><span class="to">待合室</span></button><button class="fx" data-k="5" onclick="toggleFix(5)" title="押すと元の聞き取りに戻す"><s>夜困</s><span class="to">エアコン</span></button><button class="fx" data-k="6" onclick="toggleFix(6)" title="押すと元の聞き取りに戻す"><s>保守転検</s><span class="to">保守点検</span></button><button class="fx" data-k="7" onclick="toggleFix(7)" title="押すと元の聞き取りに戻す"><s>輸送</s><span class="to">郵送</span></button><button class="fx chk" data-k="8" onclick="toggleFix(8)" title="押すと元の聞き取りに戻す"><s>温度の村</s><span class="to">温度のムラ</span></button><button class="fx chk" data-k="9" onclick="toggleFix(9)" title="押すと元の聞き取りに戻す"><s>三元</s><span class="to">三件</span></button></div><div class="fxlg"><i></i>点線＝名簿・用語集に無い直し（要確認）2語</div>
+</div></div></div></div></section>
+<!-- 3 提出 -->
+<section><div class="stp"><b>03</b><span>提出する</span><small>押すのは本人</small></div>
+<div class="phone submit"><div class="scr"><div class="sb"><span>18:14</span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+<div class="nav"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><h3>提出の前に</h3><span class="r"><span class="pill wait" id="s-pill">確認待ち</span></span></div>
+<div class="body"><div class="wait-msg" id="s-wait"><b>下書きができると、ここに並びます</b></div>
+<div id="s-main">
+<div class="lbl">明日のToDo<span style="margin-left:auto;font-weight:500">優先順</span></div><ol class="tds"><li class="td" data-i="0"><span class="n">1</span><span class="tt"><span class="w" data-k="0" data-fixed="みどり工務店" data-heard="緑公務店">みどり工務店</span>さんの<span class="w" data-k="3" data-fixed="見積書" data-heard="三つ森書">見積書</span>を作成し、金曜日までに送る</span><span class="due hot">明日</span></li><li class="td" data-i="1"><span class="n">2</span><span class="tt">青葉ベーカリーさんに<span class="w" data-k="6" data-fixed="保守点検" data-heard="保守転検">保守点検</span>の案内を送る</span><span class="due">明日</span></li><li class="td" data-i="2"><span class="n">3</span><span class="tt"><span class="w" data-k="1" data-fixed="さくら歯科" data-heard="サクラシカ">さくら歯科</span>さんに資料を<span class="w" data-k="7" data-fixed="郵送" data-heard="輸送">郵送</span>する</span><span class="due">明日</span></li></ol>
+<div class="lbl" style="margin-top:12px">カレンダー予定案<span style="margin-left:auto;font-weight:500">「来週の火曜」→日付</span></div>
+<div class="evc"><span class="d">10/20（火） 14:00–15:00</span><b><span class="w" data-k="0" data-fixed="みどり工務店" data-heard="緑公務店">みどり工務店</span> 現場打ち合わせ</b><small>みどり工務店さんの現場</small></div>
+
+<div class="to-who"><b>提出すると</b>　日報 → 上長 ／ ToDo → 自分 ／ 予定 → カレンダー</div>
+</div></div>
+<button class="sub-btn" id="s-btn" onclick="submitNippo()"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-7z"/></svg><span id="s-btn-t">上長へ提出</span></button>
+<div class="sub-note" id="s-note">AIは下書きまで。提出は担当者が押す。<br>押すと上長の画面に届く</div>
+</div></div></section>
+<!-- 4 上長のPC（脇役） -->
+<section class="side"><div class="stp"><b>04</b><span>上長が見る</span><small>PC</small></div>
+<div class="pc"><div class="chrome"><i></i><i></i><i></i><span>上長のPC画面（届いた日報）</span></div>
+<div class="bw"><iframe id="boss" title="上長の画面" scrolling="no"></iframe><div class="off" id="boss-off">ここに上長の画面が出ます。提出すると、直した日報が届きます。</div></div></div></section>
+</div>
+<div class="legal">画面・会社名・人名・金額はすべて架空のデモです。音声は合成音声（VOICEVOX:玄野武宏）、0:57。予定はカレンダーに取り込めるファイルでも書き出します。</div>
+<div class="toast" id="toast"></div>
+<svg class="cursor" id="cur" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11"/></svg>
+<script>window.AI_DRAFT={"date": "2026-10-15", "who": "高木 誠", "corrections": [{"heard": "緑公務店", "fixed": "みどり工務店", "why": "名簿"}, {"heard": "サクラシカ", "fixed": "さくら歯科", "why": "名簿"}, {"heard": "中暴", "fixed": "厨房機器", "why": "用語集"}, {"heard": "三つ森書", "fixed": "見積書", "why": "用語集"}, {"heard": "町合室", "fixed": "待合室", "why": "用語集"}, {"heard": "夜困", "fixed": "エアコン", "why": "文脈（待合室の設備の入れ替え）"}, {"heard": "保守転検", "fixed": "保守点検", "why": "用語集"}, {"heard": "輸送", "fixed": "郵送", "why": "用語集"}, {"heard": "温度の村", "fixed": "温度のムラ", "why": "文脈"}, {"heard": "三元", "fixed": "三件", "why": "文脈"}], "report": [{"client": "青葉ベーカリー", "tag": "フォロー", "summary": "先月入れた業務用オーブンの調子を確認しに訪問。温度のムラはなくなったそうで、喜んでもらえた。", "action": "保守点検の案内を送る（明日）", "amount": ""}, {"client": "みどり工務店", "tag": "見積依頼", "summary": "新宿の店舗で厨房機器と空調をまとめて頼みたいと相談を受けた。見積書が欲しいとのことで、金曜日（10月16日）までに送る。金額は120万円くらいを想定。", "action": "金曜日までに見積書を送る。来週火曜（10月20日）14時に現場打ち合わせ", "amount": "120万円"}, {"client": "さくら歯科", "tag": "検討中", "summary": "待合室のエアコンの入れ替えを検討中だが、まだ決まっていないため様子を見る。", "action": "資料を郵送する（明日）", "amount": ""}], "todos": [{"priority": 1, "task": "みどり工務店さんの見積書を作成し、金曜日までに送る", "due": "明日"}, {"priority": 2, "task": "青葉ベーカリーさんに保守点検の案内を送る", "due": "明日"}, {"priority": 3, "task": "さくら歯科さんに資料を郵送する", "due": "明日"}], "events": [{"title": "みどり工務店 現場打ち合わせ", "date": "2026-10-20", "start": "14:00", "end": "15:00", "place": "みどり工務店さんの現場", "note": ""}]}</script><script>window.DEMO_NAME="nippo"</script><script src="../shim/core.js"></script><script src="../shim/nippo.js"></script><script>
+const N={"segs": 16, "corr": 10, "rep": 3, "todo": 3, "sec": 57.4};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// 直した語を元の聞き取りに戻す／もう一度押すと直した語へ（画面の上だけ）
+window.toggleFix=function(k,force){
+  const chip=document.querySelector('.fx[data-k="'+k+'"]'); const back=force===undefined?!chip.classList.contains('undone'):force;
+  chip.classList.toggle('undone',back);
+  $$('.w[data-k="'+k+'"]').forEach(e=>{e.textContent=back?e.dataset.heard:e.dataset.fixed;e.classList.toggle('back',back);});
+  return $$('.w[data-k="'+k+'"]').map(e=>e.textContent);
+};
+function center(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function lerp(a,b,x){return [a[0]+(b[0]-a[0])*x,a[1]+(b[1]-a[1])*x];}
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+// t 秒時点の画面（GIF 用）。t が大きければ完成の状態。
+window.render=function(t){
+  const R0=1.0,R1=5.6,P0=5.9,P1=8.6,F0=8.6,F1=10.4,U0=11.4,U1=12.6,S0=13.2,SUB=15.6;
+  // 1 録音
+  const rp=Math.max(0,Math.min(1,(t-R0)/(R1-R0)));
+  const show=t>=99;  // 完成の画面（製品画像）では、録音の画面は「録音中」を見せる
+  $('#r-state').textContent=t<R0?'待機中':(t<R1||show?'録音中':'送信済み'); $('#r-state').classList.toggle('idle',t<R0||(t>=R1&&!show));
+  $('#r-clock').textContent=mmss(N.sec*rp+(rp>=1?0.4:0));
+  $$('#wv i').forEach((e,i,a)=>{e.classList.toggle('p',i/a.length<rp);e.style.visibility=i/a.length<=rp+0.001||t>=R1?'visible':'hidden';});
+  $('#r-head').style.left='calc('+(rp*100)+'% '+(rp>0.5?'- ':'+ ')+Math.abs(18-36*rp)+'px)';
+  const vis=$$('.lv-l').filter((e,i)=>t>=R0&&i/N.segs<=rp); $$('.lv-l').forEach(e=>e.classList.toggle('hide',!vis.slice(-4).includes(e)));
+  $('#r-btn').classList.toggle('idle',t<R0||(t>=R1&&!show));
+  $('#r-btn').classList.toggle('press',(t>=R0-0.12&&t<R0+0.12)||(t>=R1-0.12&&t<R1+0.15));
+  // 2 下書き
+  const proc=t>=R1&&t<P1, done=t>=P1;
+  $('#d-wait').style.display=t<R1?'block':'none'; $('#d-proc').style.display=proc?'block':'none'; $('#d-main').classList.toggle('hide',!done);
+  const s=[[R1,P0+1.2],[P0+1.2,P0+1.5],[P0+1.5,P1]];
+  $$('#d-proc li').forEach((e,i)=>{e.classList.toggle('ok',t>=s[i][1]);e.classList.toggle('run',t>=s[i][0]&&t<s[i][1]);});
+  $$('.rp').forEach((e,i)=>e.classList.toggle('hide',t<P1+0.35*i));
+  $$('.fx').forEach(e=>e.classList.toggle('hide',t<F0+(F1-F0)*(+e.dataset.k)/N.corr));
+  // 元に戻す・もう一度直す（実際の toggleFix を呼ぶ）
+  for(let k=0;k<N.corr;k++) toggleFix(k,false);
+  if(t>=U0&&t<U1) toggleFix(0,true);
+  // 3 提出
+  $('#s-wait').style.display=t<S0?'block':'none'; $('#s-main').classList.toggle('hide',t<S0);
+  $$('.td').forEach((e,i)=>e.classList.toggle('hide',t<S0+0.3*i));
+  $('#s-btn').classList.toggle('press',t>=SUB-0.1&&t<SUB+0.3);
+  // カーソル（押す所を示す）
+  const cur=$('#cur'); cur.style.display=t<99?'block':'none';
+  const A=center($('#r-btn')), C=center($('.fx[data-k="0"]')), D=center($('#s-btn'));
+  let p;
+  if(t<R1) p=A; else if(t<U0-0.8) p=lerp(A,C,ease((t-R1)/(U0-0.8-R1))); else if(t<SUB-1.4) p=C; else if(t<SUB) p=lerp(C,D,ease((t-(SUB-1.4))/1.4)); else p=D;
+  cur.style.transform=`translate(${p[0]-13}px,${p[1]-13}px)`;
+};
+
+// ---- 保存と提出（見本の中だけに保存する） ----
+const LIVE=true;
+let NIPPO=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2200);}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function diffHtml(d){return d.filter(x=>x[0]!=='del').map(x=>x[0]==='ins'?'<mark class="ed">'+esc(x[1])+'</mark>':esc(x[1])).join('');}
+function hhmm(s){return s?s.slice(11,16):'';}
+window.applyNippo=function(m){
+  NIPPO=m; window._loaded=true;
+  m.report.forEach((r,i)=>{const li=$('.rp[data-i="'+i+'"]'); if(!li)return; const sm=li.querySelector('.sm');
+    if(r.edited&&r.edited.summary){sm.innerHTML='<span class="edtag">本人が直した</span>'+diffHtml(r.edited.summary);}});
+  const sv=$('#d-saved'); sv.classList.toggle('on',!!m.saved_at); sv.textContent=m.saved_at?('保存済み '+hhmm(m.saved_at)+' ・ 本人が直した所 '+m.n_edits+'か所（開き直しても残る）'):'';
+  const sub=m.status==='submitted', chg=m.status==='changed_after_submit';
+  $('#d-pill').textContent=sub?'提出済み':(m.saved_at?'保存済み':'確認待ち'); $('#s-pill').textContent=sub?'提出済み':'確認待ち';
+  $('#s-btn').classList.toggle('done',sub); $('#s-btn-t').textContent=sub?('提出済み（'+m.version+'版）'):(chg?'直した版を提出':'上長へ提出');
+  $('#s-note').innerHTML=sub?(hhmm(m.submitted_at)+' に上長の画面へ届きました。<br>直した所は上長の画面にも印が付きます'):(chg?'提出の後に直しました。もう一度提出すると上長の画面が新しい版に変わります':'AIは下書きまで。提出は担当者が押す。<br>押すと上長の画面に届く');
+};
+window.openEdit=function(i){
+  const li=$('.rp[data-i="'+i+'"]'); if(li.querySelector('.edit'))return;
+  const cur=NIPPO?NIPPO.report[i].summary:li.querySelector('.sm').textContent;
+  const sm=li.querySelector('.sm'); sm.style.display='none';
+  const d=document.createElement('div'); d.className='edit';
+  d.innerHTML='<textarea rows="4"></textarea><div class="eb"><button class="cn">やめる</button><button class="sv">保存</button></div>';
+  d.querySelector('textarea').value=cur; li.appendChild(d);
+  d.querySelector('.cn').onclick=()=>{d.remove();sm.style.display='';};
+  d.querySelector('.sv').onclick=()=>saveEdit(i,d.querySelector('textarea').value);
+  return d.querySelector('textarea');
+};
+window.saveEdit=async function(i,text){
+  if(!LIVE){toast('ファイルで開いているので保存できません');return false;}
+  const r=await fetch('api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i,field:'summary',text})});
+  const j=await r.json(); if(!r.ok){toast(j.error||'保存できませんでした');return false;}
+  const li=$('.rp[data-i="'+i+'"]'); const ed=li.querySelector('.edit'); if(ed)ed.remove(); li.querySelector('.sm').style.display='';
+  applyNippo(j.nippo); toast(j.unchanged?'変わった所はありません':'保存しました'); return true;
+};
+window.submitNippo=async function(){
+  if(!LIVE){toast('ファイルで開いているので提出できません');return false;}
+  const r=await fetch('api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const j=await r.json(); if(!r.ok){toast(j.error||'提出できませんでした');return false;}
+  applyNippo(j.nippo); toast('上長に届きました'); return true;
+};
+window.loadNippo=async function(){ if(!LIVE)return null; const m=await (await fetch('api/nippo')).json(); applyNippo(m); return m; };
+if(LIVE){document.body.classList.add('is-live'); $('#boss').src='boss.html'; loadNippo();}
+</script></body></html>

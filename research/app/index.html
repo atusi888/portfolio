@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クラベル（架空のツール）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="../out/report.js"></script><script>window.REPORT_ROWS=()=>window.REPORT.rows</script><script>window.DEMO_NAME="research"</script><script src="../../shim/core.js"></script><script src="../../shim/research.js"></script>
+<style>
+/* 2回目（2026-10-17）：暗い作業卓（墨色）＋琥珀。完成レポートは紙。左メニューは置かない。 */
+:root{
+  --desk:#14161a; --desk2:#1a1d22; --desk3:#22262c; --rule:#2c3138; --rule2:#383e46;
+  --tx:#ebe6dc; --tx2:#a7a399; --tx3:#6f6d67;
+  --amber:#f0a83a; --amber2:#ffcf7a; --amber-dim:rgba(240,168,58,.14);
+  --paper:#f5f0e4; --paper2:#ece5d4; --pink:#25221c; --pink2:#5f584b; --pline:#d6cdb8;
+  --flag:#a45c06;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --sans:"IBM Plex Sans JP","Hiragino Sans",sans-serif;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--desk)}
+body{font-family:var(--sans);color:var(--tx);font-size:15px;line-height:1.6}
+.num,.mono{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
+/* 上の細い帯 */
+.bar{height:46px;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--rule);background:#101215}
+.word{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.14em;color:var(--tx)}
+.word i{font-style:normal;color:var(--amber)}
+.fict{font-size:11.5px;color:var(--tx3);border:1px solid var(--rule2);padding:0 7px;border-radius:3px}
+.path{font-family:var(--mono);font-size:13px;color:var(--tx2)}.path b{color:var(--tx);font-weight:500}
+.sp{flex:1}
+.state{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;color:var(--amber);display:flex;align-items:center;gap:8px}
+.state:before{content:"";width:8px;height:8px;background:var(--amber);border-radius:1px}
+.state.done{color:var(--tx)}.state.done:before{background:var(--tx)}
+.clock{font-family:var(--mono);font-size:13px;color:var(--tx2)}.clock b{color:var(--tx);font-weight:500;font-size:15px;margin-left:6px}
+.key{font-family:var(--mono);font-size:12.5px;color:var(--tx2);border:1px solid var(--rule2);padding:3px 10px;border-radius:3px}
+.body{padding:18px 22px 24px}
+/* 依頼の行と進み具合 */
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.task small{font-family:var(--mono);font-size:12px;color:var(--tx3);letter-spacing:.1em}
+.task p{font-size:21px;font-weight:600;line-height:1.45;margin-top:2px}
+.segs{display:flex;gap:6px;align-items:flex-end}
+.seg{width:118px}
+.seg i{display:block;height:4px;background:var(--rule2)}
+.seg.done i{background:var(--tx2)}.seg.cur i{background:var(--amber)}
+.seg span{display:block;font-size:12px;color:var(--tx3);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.cur span{color:var(--amber)}.seg.done span{color:var(--tx2)}
+/* 実行中：大きなブラウザ＋右に記録 */
+.run{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:22px;margin-top:16px;align-items:start}
+.win{border:1px solid var(--rule2);background:#0d0f12;border-radius:6px;overflow:hidden}
+.chrome{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--desk3);border-bottom:1px solid var(--rule)}
+.lights{display:flex;gap:6px}.lights i{width:10px;height:10px;border-radius:50%;background:#444a52}
+.url{flex:1;font-family:var(--mono);font-size:13px;color:var(--tx2);background:#121418;border:1px solid var(--rule);border-radius:4px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url b{color:var(--tx);font-weight:500}
+.tabn{font-family:var(--mono);font-size:12.5px;color:var(--tx2)}
+.view{position:relative;aspect-ratio:1280/800;background:#fff;overflow:hidden}
+.view img{width:100%;display:block}
+.tag{position:absolute;left:16px;top:16px;font-family:var(--mono);font-size:13px;background:#14161a;color:var(--amber2);padding:6px 12px;border-left:3px solid var(--amber)}
+.scan{position:absolute;left:0;right:0;height:140px;top:var(--y,30%);background:linear-gradient(180deg,rgba(240,168,58,0),rgba(240,168,58,.12) 70%,rgba(240,168,58,.30));border-bottom:2px solid var(--amber)}
+.rules{display:flex;gap:22px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:12.5px;color:var(--tx3)}
+.rules b{color:var(--tx2);font-weight:500}
+.blank{aspect-ratio:1280/800;padding:40px 44px;background:#0f1114}
+.blank h3{font-size:20px;font-weight:600}.blank p{color:var(--tx2);margin-top:4px}
+.ghost{display:block;height:12px;background:var(--desk3);margin:10px 0;border-radius:2px}
+.plan{list-style:none;margin-top:26px;border-top:1px solid var(--rule)}
+.plan li{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:13px;color:var(--tx3)}
+/* 右：コンソール */
+.con{border-left:1px solid var(--rule);padding-left:22px}
+.h{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--tx3);display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.h b{font-family:var(--sans);letter-spacing:0;font-size:15px;color:var(--tx);font-weight:600}
+.log{list-style:none;font-family:var(--mono);font-size:13px;margin:8px 0 22px}
+.log li{display:grid;grid-template-columns:52px 44px 1fr;gap:6px;padding:4px 0;color:var(--tx2);white-space:nowrap}
+.log li em{font-style:normal;overflow:hidden;text-overflow:ellipsis;font-family:var(--sans)}
+.log li .k{color:var(--tx3)}
+.log li.now{color:var(--tx)}.log li.now .k{color:var(--amber)}
+.log li.cursor em:after{content:"";display:inline-block;width:8px;height:15px;background:var(--amber);vertical-align:-2px;margin-left:4px}
+.val{padding:14px 0;border-bottom:1px solid var(--rule)}
+.val .lab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--tx2)}
+.val .n{font-size:40px;font-weight:600;line-height:1.15;margin-top:2px;letter-spacing:.01em}
+.val .n small{font-size:16px;color:var(--tx2);margin-left:6px;font-weight:500}
+.val .n.na{font-size:22px;color:var(--tx2)}
+.val .basis{font-size:13px;color:var(--tx2)}
+.quote{margin-top:10px;padding:8px 12px;border-left:2px solid var(--amber);background:var(--desk2);font-size:13.5px;color:var(--tx);white-space:pre-line;line-height:1.55}
+.quote mark,.pq mark{background:var(--amber);color:#14161a;padding:0 2px}
+.ok{font-family:var(--mono);font-size:12px;color:var(--tx2);margin-top:6px}
+.ok b{color:var(--amber);font-weight:500}
+.st{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;padding:1px 8px;border:1px solid var(--rule2);color:var(--tx2)}
+.st.w{border-color:var(--amber);color:var(--amber)}
+.st.r{border-color:var(--amber);color:#14161a;background:var(--amber)}
+.flag{margin-top:14px;padding:10px 14px;border:1px solid var(--amber);color:var(--amber2);font-size:14px}
+.flag b{display:block;color:var(--amber);font-family:var(--mono);font-size:12px;letter-spacing:.1em;font-weight:500}
+.ghostv{display:block;height:34px;width:48%;background:var(--desk3);margin:8px 0 6px}
+table.so{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:20px}
+table.so th{font-family:var(--mono);font-size:11.5px;font-weight:400;color:var(--tx3);letter-spacing:.08em;text-align:right;padding:6px 0;border-bottom:1px solid var(--rule)}
+table.so td{padding:6px 0;text-align:right;border-bottom:1px solid var(--rule);color:var(--tx2)}
+table.so th:first-child,table.so td:first-child{text-align:left}
+table.so tr.cur td{color:var(--tx)}
+/* 新しい調査 */
+.newgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:40px;margin-top:40px;max-width:1500px}
+.prompt{border:1px solid var(--rule2);background:var(--desk2);padding:24px 26px 18px}
+.prompt small{font-family:var(--mono);font-size:12px;color:var(--tx3);letter-spacing:.12em}
+.ta{font-size:26px;line-height:1.5;font-weight:500;min-height:120px;margin-top:10px}
+.ta:before{content:"› ";font-family:var(--mono);color:var(--amber)}
+.ta.ph0{color:var(--tx3);font-weight:400}
+.caret{display:inline-block;width:3px;height:30px;background:var(--amber);vertical-align:-5px;margin-left:3px}
+.pfoot{display:flex;gap:10px;align-items:center;border-top:1px solid var(--rule);padding-top:14px;margin-top:12px}
+.go{font-family:var(--sans);font-size:15px;font-weight:600;background:var(--amber);color:#14161a;border:0;padding:9px 18px;border-radius:3px}
+.go[disabled]{background:var(--rule2);color:var(--tx3)}
+.kv{list-style:none;font-family:var(--mono);font-size:13.5px}
+.kv li{display:grid;grid-template-columns:150px 1fr;padding:9px 0;border-bottom:1px solid var(--rule)}
+.kv li span{color:var(--tx3)}.kv li b{font-weight:500;color:var(--tx)}
+.ex{list-style:none;margin-top:8px}
+.ex li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.ex li span{font-family:var(--mono);font-size:12.5px;color:var(--tx3)}
+.note{color:var(--tx2);font-size:14px;margin-top:22px;line-height:1.75}
+/* 完成レポート：作業卓の上の紙 */
+.rep{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:30px;align-items:start}
+.paper{background:var(--paper);color:var(--pink);padding:46px 56px 40px;box-shadow:0 1px 0 rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.45)}
+.paper .meta{font-family:var(--mono);font-size:12.5px;color:var(--pink2);letter-spacing:.06em;display:flex;justify-content:space-between;border-bottom:2px solid var(--pink);padding-bottom:10px}
+.paper h1{font-family:var(--serif);font-size:38px;font-weight:700;line-height:1.35;margin-top:22px;letter-spacing:.01em}
+.paper .lead{font-family:var(--serif);font-size:16px;color:var(--pink2);margin-top:8px;line-height:1.8}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:1px solid var(--pline);border-bottom:1px solid var(--pline)}
+.figs div{padding:14px 0 12px 18px;border-left:1px solid var(--pline)}.figs div:first-child{border-left:0;padding-left:0}
+.figs b{display:block;font-size:40px;font-weight:600;line-height:1.15}.figs b small{font-size:16px;color:var(--pink2);margin-left:4px;font-weight:500}
+.figs span{font-size:13px;color:var(--pink2)}
+.figs .w b{color:var(--flag)}
+.sec{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--pink2);margin-top:30px;padding-bottom:6px;border-bottom:1px solid var(--pline)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:14px}
+.charts h3{font-family:var(--serif);font-size:18px;font-weight:600}
+.charts p{font-size:12.5px;color:var(--pink2);line-height:1.6}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+table.cmp th{font-family:var(--mono);font-size:11.5px;font-weight:400;letter-spacing:.06em;color:var(--pink2);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--pink)}
+table.cmp td{padding:11px 10px 11px 0;border-bottom:1px solid var(--pline);vertical-align:top}
+table.cmp .r{text-align:right}
+table.cmp td .s{display:block;font-size:12px;color:var(--pink2)}
+table.cmp td b{font-weight:600}
+sup.fn{font-family:var(--mono);font-size:10.5px;color:var(--flag);margin-left:2px}
+.na{color:var(--pink2);font-weight:400}
+.mflag{font-size:12.5px;color:var(--flag);white-space:nowrap}
+.fns{list-style:none;margin-top:10px;columns:2;column-gap:36px}
+.fns li{break-inside:avoid;display:grid;grid-template-columns:34px 1fr;font-size:12.5px;line-height:1.6;color:var(--pink);padding:4px 0}
+.fns li span{font-family:var(--mono);color:var(--flag)}
+.fns li small{display:block;color:var(--pink2);font-family:var(--mono);font-size:11px;word-break:break-all}
+.pq mark{background:#f6d48f;color:var(--pink)}
+.colophon{margin-top:22px;font-size:12px;color:var(--pink2);line-height:1.7;border-top:1px solid var(--pline);padding-top:10px}
+.rail .blk{border-top:1px solid var(--rule2);padding:14px 0 18px}
+.rail .blk:first-child{border-top:2px solid var(--amber)}
+.files{list-style:none;margin-top:8px;font-family:var(--mono);font-size:13.5px}
+.files li{display:grid;grid-template-columns:150px 1fr;padding:7px 0;border-bottom:1px solid var(--rule);color:var(--tx)}
+.files li span{color:var(--tx2);font-family:var(--sans);font-size:13px}
+.todo{padding:12px 0;border-bottom:1px solid var(--rule)}
+.todo b{font-size:15px}.todo b em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--amber);margin-left:8px;font-weight:400}
+.todo p{font-size:13.5px;color:var(--tx2);margin-top:2px}
+/* 確認待ちを直すフォーム・完成表 */
+.fix{border:1px solid var(--rule2);background:var(--desk2);padding:14px 16px;margin-top:12px}
+.fix .fh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fix .fh b{font-size:16px}.fix .fh em{font-style:normal;font-size:12.5px;color:var(--amber)}
+.fix .now{font-size:13px;color:var(--tx2);margin:2px 0 8px}
+.fix label{display:block;font-size:12px;color:var(--tx2);margin-top:8px}
+.fix .vonly{display:grid;grid-template-columns:1fr;gap:0}
+.fix .vonly label.w{grid-column:1/-1}
+.fix textarea{resize:none;line-height:1.5}
+.fix input,.fix select,.fix textarea{display:block;width:100%;margin-top:3px;background:#0f1114;border:1px solid var(--rule2);color:var(--tx);font:inherit;font-size:14.5px;padding:6px 9px;border-radius:3px}
+.fix input:focus,.fix select:focus,.fix textarea:focus{outline:2px solid var(--amber);outline-offset:0;border-color:var(--amber)}
+.fix[data-kind=keep] .vonly{display:none}
+.fix .fb{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.fix .err{color:var(--amber2);font-size:13px;margin-top:6px;min-height:1px}
+.hand{border-top:2px solid var(--amber)!important}
+.dl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.dl a{text-decoration:none}
+a.go{display:inline-block}
+a.key{color:var(--tx)}
+.stamp{font-family:var(--sans);font-size:15px;font-weight:700;letter-spacing:.1em;color:var(--flag);border:2px solid var(--flag);padding:2px 12px;transform:rotate(-2deg)}
+.stamp.draft{color:var(--pink2);border-color:var(--pline);transform:none;font-weight:600;letter-spacing:.02em}
+.paper .meta{align-items:center}
+.ctag{display:inline-block;font-size:11px;font-weight:700;color:var(--flag);border:1.5px solid var(--flag);padding:0 5px;margin-right:6px;vertical-align:3px;background:repeating-linear-gradient(45deg,#f5f0e4 0 4px,#f1dcb6 4px 7px)}
+.s.cwarn{color:var(--flag);font-weight:600}
+.cmpwarn{margin-top:22px;border:2px solid var(--flag);padding:12px 18px;background:repeating-linear-gradient(45deg,#f5f0e4 0 10px,#f3e6cc 10px 12px)}
+.cmpwarn b{font-size:15px;color:var(--flag);display:block}
+.cmpwarn p{font-size:14.5px;line-height:1.65;margin-top:2px}.cmpwarn em{font-style:normal;font-weight:700}
+.htag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--flag);padding:0 6px;margin-right:8px;vertical-align:3px}
+table.hist{font-size:13.5px}table.hist td{padding:8px 10px 8px 0}
+.fns li small{margin-top:2px}
+</style><style>/* 並びの直し */
+.fict,.tabn,.ctag,.htag{font-size:12.5px}
+.bar{height:auto;min-height:46px;flex-wrap:wrap;padding:8px 22px}
+.fns li small,table.cmp th,sup.fn{font-size:12px}
+@media(max-width:1180px){.rep{grid-template-columns:minmax(0,1fr)}.rail{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.rail .blk:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+ .bar{padding:10px 16px;gap:6px 14px}.path,.fict{display:none}.word{font-size:14px;letter-spacing:.06em;white-space:nowrap}.state{white-space:nowrap}
+ .body{padding:0 0 28px}.rep{gap:24px}.rail{display:block;padding:0 16px}
+ .paper{padding:22px 16px 28px;box-shadow:none}.paper h1{font-size:26px;margin-top:16px}.paper .lead{font-size:15px}
+ .paper .meta{flex-wrap:wrap;gap:8px}
+ .figs{grid-template-columns:1fr 1fr}.figs div{padding:12px 0 10px 14px}.figs div:nth-child(odd){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--pline)}.figs b{font-size:32px}
+ .charts{grid-template-columns:minmax(0,1fr);gap:24px}.fns{columns:1}.cmpwarn{padding:12px 14px}
+ table.cmp{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}table.cmp tbody{display:table;width:560px}table.hist tbody{width:760px}
+ .files li{grid-template-columns:7.5em minmax(0,1fr)}
+ .log li{grid-template-columns:46px 40px minmax(0,1fr)}
+}
+
+@media(max-width:760px){.log li em{white-space:normal;overflow:visible}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const R = window.REPORT;
+const P = new URLSearchParams(location.search);
+const VIEW = P.get("view") || "report";
+const NA = "記載なし";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => (v === null || v === undefined || v === "") ? null : Number(v).toLocaleString("ja-JP", {maximumFractionDigits: 0});
+const mmss = t => { t = Math.max(0, Math.round(t)); return String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0"); };
+const L = R.log;                       // 開いた順
+const KIND = {plan:"計画", open:"開く", read:"読む", done:"完了", fix:"直す"};
+function evText(e) {
+  if (e.kind === "read") { const l = L[e.i-1]; return `${l.name}　店舗数 ${fmt(l.stores) ?? NA}／売上高 ${fmt(l.sales) ? fmt(l.sales)+"億円" : NA}`; }
+  if (e.kind === "open") { const l = L[e.i-1]; return decodeURIComponent(l.url).replace("https://",""); }
+  if (e.kind === "plan") return `${L.length}社・${L.length}ページを開くと決めた`;
+  return e.text;
+}
+const rowsByName = Object.fromEntries(R.rows.map(r => [r["対象"], r]));
+const short = R.query.replace(/を調べて.*$/, "");
+
+function markQuote(q) {
+  if (!q) return "";
+  const nums = (q.match(/[0-9０-９][0-9０-９,，.．兆億万]{2,}[0-9０-９兆億万]/g) || []).sort((a,b) => b.length - a.length);
+  let h = esc(q);
+  if (nums[0]) h = h.replace(esc(nums[0]), "<mark>" + esc(nums[0]) + "</mark>");
+  return h;
+}
+
+function shell(path, right, body) {
+  return `<header class="bar"><span class="word">KURA<i>/</i>BE クラベル</span><span class="fict">架空のツール・デモ</span>
+    <span class="path">${path}</span><div class="sp"></div>${right}</header><main class="body">${body}</main>`;
+}
+function rulesStrip(opened) {
+  return `<div class="rules"><span>調べる先 <b>ja.wikipedia.org</b></span><span>1ページずつ・間隔 <b>${R.wait}秒</b> 以上</span><span>開いた <b>${opened}</b> / 上限 <b>${R.max_pages}</b></span><span>ログイン・有料ページ <b>使わない</b></span><span>ロゴ・写真 <b>隠して撮る</b></span></div>`;
+}
+
+/* ---------- 新しい調査（空の時） ---------- */
+function viewNew() {
+  const n = P.has("typed") ? Number(P.get("typed")) : 0;
+  const typed = R.query.slice(0, n);
+  const full = n >= R.query.length;
+  const ta = typed ? `<div class="ta">${esc(typed)}<span class="caret"></span></div>`
+                   : `<div class="ta ph0">何を調べて比べますか<span class="caret"></span></div>`;
+  const body = `<div class="newgrid"><div>
+      <div class="prompt"><small>新しい調査　一言で頼む</small>${ta}
+        <div class="pfoot"><span class="key">⏎ で開始</span><div class="sp"></div><button class="go" ${full?"":"disabled"}>調査を始める</button></div></div>
+      <p class="note">AIが調べるページを決め、ブラウザで1ページずつ開いて、数字と「根拠の原文」を集めます。ページに無い数字は作らず「記載なし」、年が古い数字は「要確認」として人に回します。</p>
+      <div class="h" style="margin-top:34px"><span>頼み方の例</span></div>
+      <ul class="ex"><li>大手コンビニ5社の店舗数と売上高を比較表にして<span>同業の比較</span></li>
+        <li>主な宅配便3社の取扱個数を年ごとに並べて<span>市場の推移</span></li>
+        <li>主要な家電量販店の店舗数と本社所在地を一覧にして<span>リスト作り</span></li></ul></div>
+    <div><div class="h"><span>閲覧ルール</span></div><ul class="kv">
+      <li><span>調べる先</span><b>ja.wikipedia.org のみ</b></li><li><span>開き方</span><b>1ページずつ・${R.wait}秒以上あける</b></li>
+      <li><span>上限</span><b>${R.max_pages}ページ</b></li><li><span>使わない</span><b>ログイン・有料ページ</b></li>
+      <li><span>書き出し</span><b>Excel・CSV・グラフ・記録</b></li><li><span>無い値</span><b>作らず「記載なし」</b></li></ul></div></div>`;
+  return shell(`調査 / <b>新しい調査</b>`, `<span class="state">待機</span>`, body);
+}
+
+/* ---------- 実行中 ---------- */
+function viewRun() {
+  const s = Number(P.get("s") || 0);         // 0=計画中, 1..n=何ページ目
+  const ph = P.get("ph") || "a";             // a=開いて読んでいる, b=読み取り済み
+  const n = L.length;
+  const cur = s ? L[s-1] : null;
+  const now = s === 0 ? R.seconds_plan * 0.6 : (ph === "a" ? cur.t_open + 1 : cur.t_read);
+  const doneCount = s === 0 ? 0 : (ph === "b" ? s : s - 1);
+  const segs = L.map((l, k) => {
+    const i = k + 1, st = (i < s || (i === s && ph === "b")) ? "done" : (i === s ? "cur" : "");
+    return `<div class="seg ${st}"><i></i><span>${i}. ${esc(l.name)}</span></div>`;
+  }).join("");
+  const task = `<div class="task"><div><small>TASK　依頼</small><p>${esc(R.query)}</p></div><div class="segs">${segs}</div></div>`;
+  // 左：大きなブラウザ
+  let win;
+  if (s === 0) {
+    win = `<div class="win"><div class="chrome"><span class="lights"><i></i><i></i><i></i></span><div class="url">まだページは開いていません</div><span class="tabn">0/${n}</span></div>
+      <div class="blank"><h3>開くページを決めています</h3><p>決まったページだけを、${R.wait}秒以上あけて1ページずつ開きます。</p>
+      <span class="ghost" style="width:62%"></span><span class="ghost" style="width:48%"></span>
+      <ul class="plan">${L.map((l,k)=>`<li><span>${String(k+1).padStart(2,"0")}</span><span class="ghost" style="width:${220+k*40}px;margin:0"></span><span>待機</span></li>`).join("")}</ul></div>${rulesStrip(0)}</div>`;
+  } else {
+    const url = decodeURIComponent(cur.url);
+    const img = ph === "a" ? cur.shot : cur.shot_mark;
+    const tag = ph === "a" ? `<div class="scan" style="--y:${18 + (s*13)%40}%"></div><div class="tag">AIが本文と情報欄を読んでいます</div>`
+                           : `<div class="tag">根拠の数字に印 ${cur.marked.filter(Boolean).length}か所</div>`;
+    win = `<div class="win"><div class="chrome"><span class="lights"><i></i><i></i><i></i></span>
+      <div class="url"><b>ja.wikipedia.org</b>${esc(url.replace("https://ja.wikipedia.org",""))}</div><span class="tabn">${s}/${n}</span></div>
+      <div class="view"><img src="../shots/${img}" alt="">${tag}</div>${rulesStrip(s)}</div>`;
+  }
+  // 右：記録と読み取った値
+  const evs = R.events.filter(e => e.t <= now + 0.01 && e.kind !== "done").slice(-7);
+  const logs = evs.map((e, k) => `<li class="${k === evs.length-1 ? "now" + (ph==="a"||s===0 ? " cursor" : "") : ""}"><span>${mmss(e.t)}</span><span class="k">${KIND[e.kind]}</span><em>${esc(evText(e))}</em></li>`).join("")
+             || `<li class="now cursor"><span>00:00</span><span class="k">計画</span><em>依頼を受け取り、計画を立てています</em></li>`;
+  let vals = "";
+  if (s > 0) {
+    const r = rowsByName[cur.name];
+    const fld = (lab, v, unit, basis, ev) => {
+      if (ph === "a") return `<div class="val"><div class="lab">${lab}<span class="st">読み取り中</span></div><span class="ghostv"></span><span class="ghost" style="width:70%"></span></div>`;
+      if (v === null) return `<div class="val"><div class="lab">${lab}<span class="st r">記載なし</span></div><div class="n na">ページに値がありません</div><div class="basis">数字は作らず、空欄のまま「確認待ち」へ回す</div></div>`;
+      return `<div class="val"><div class="lab">${lab}<span class="st">完了</span></div><div class="n num">${fmt(v)}<small>${unit}</small></div><div class="basis">基準：${esc(basis)}</div>
+        <div class="quote">${markQuote(ev.quote)}</div>${ev.found ? `<div class="ok"><b>✓</b> 引用はページ本文と一字ずつ一致</div>` : ""}</div>`;
+    };
+    const flags = ph === "b" && r["要確認"].length ? `<div class="flag"><b>要確認 ${r["要確認"].length}件</b>${r["要確認"].map(esc).join("／")}。確認待ちに入れます。</div>` : "";
+    const prev = L.slice(0, ph === "b" ? s : s - 1);
+    const so = prev.length ? `<table class="so"><tr><th>これまでの表</th><th>店舗数</th><th>売上高（億円）</th></tr>${prev.map((l,k) => `<tr class="${k===prev.length-1&&ph==="b"?"cur":""}"><td>${esc(l.name)}</td><td class="num">${fmt(l.stores) ?? NA}</td><td class="num">${fmt(l.sales) ?? NA}</td></tr>`).join("")}</table>` : "";
+    vals = `<div class="h"><span>読み取った値</span><b>${esc(cur.name)}</b></div>
+      ${fld("店舗数", cur.stores, "店", cur.stores_basis, cur.evidence["店舗数"])}
+      ${fld("売上高", cur.sales, "億円", cur.sales_basis, cur.evidence["売上高"])}${flags}${so}`;
+  } else {
+    vals = `<div class="h"><span>読み取った値</span></div><p class="note" style="margin-top:12px">ページを開くと、読み取った数字と、その根拠になった原文がここに並びます。</p>`;
+  }
+  const con = `<aside class="con"><div class="h"><span>操作の記録</span><span>${doneCount}/${n} pages</span></div><ol class="log">${logs}</ol>${vals}</aside>`;
+  const right = `<span class="state">${s===0?"計画中":"実行中"}</span><span class="clock">経過<b>${mmss(now)}</b></span><span class="key">一時停止</span><span class="key">中止</span>`;
+  return shell(`調査 / <b>${esc(short)}</b>`, right, task + `<div class="run">${win}${con}</div>`);
+}
+
+/* ---------- 完成レポート（紙）と、確認待ちを直す所 ---------- */
+const LIVE = true;
+let S = {corrections: [], pending: null, final_ready: false};
+const ITEM = {"店舗数": ["店舗数", "店舗数の基準", "店"], "売上高": ["売上高_億円", "売上高の基準", "億円"]};
+function latestFix() { const d = {}; S.corrections.forEach(c => d[c["対象"] + "|" + c["項目"]] = c); return d; }
+function effRows() {
+  const last = latestFix();
+  return R.rows.map(r => {
+    const e = Object.assign({}, r, {_fix: {}});
+    for (const k of Object.keys(ITEM)) {
+      const c = last[r["対象"] + "|" + k];
+      if (!c) continue;
+      e._fix[k] = c;
+      if (c.kind === "value") { e[ITEM[k][0]] = c.after["値"]; e[ITEM[k][1]] = c.after["基準"]; }
+    }
+    return e;
+  });
+}
+function pendingList() {
+  if (S.pending) return S.pending;
+  return R.rows.flatMap(r => Object.keys(ITEM).filter(k => r["要確認"].some(f => f.startsWith(k))).map(k => ({"対象": r["対象"], "項目": k, "印": r["要確認"].filter(f => f.startsWith(k))})));
+}
+const hhmm = iso => iso.slice(11, 16);
+
+// そのまま比べられない値（fixes.py の compare_notes と同じ決まり）：
+// 年がその列の中央値から3年以上ずれている／売上高の集計の範囲（チェーン全店か会社の売上か）が多い方と違う
+function kindOf(b) { b = b || ""; if (b.includes("チェーン全店") || b.includes("全店売上")) return "チェーン全店の売上"; if (["営業収益","連結","単独"].some(k => b.includes(k))) return "会社の売上（連結など）"; return null; }
+function compareNotes(rows, gap = 3) {
+  const out = {};
+  for (const item of Object.keys(ITEM)) {
+    const [vk, bk] = ITEM[item];
+    const have = rows.filter(r => r[vk] !== null && r[vk] !== undefined && r[vk] !== "");
+    const years = {}; have.forEach(r => { const m = (r[bk] || "").match(/(19|20)\d{2}/); if (m) years[r["対象"]] = Number(m[0]); });
+    const ys = Object.values(years).sort((a, b) => a - b), mid = ys.length ? ys[Math.floor((ys.length - 1) / 2)] : null;
+    const cnt = {}; const kinds = {};
+    if (item === "売上高") have.forEach(r => { const k = kindOf(r[bk]); kinds[r["対象"]] = k; if (k) cnt[k] = (cnt[k] || 0) + 1; });
+    const major = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+    have.forEach(r => {
+      const why = [], short = [], y = years[r["対象"]], k = kinds[r["対象"]];
+      if (mid && y && Math.abs(y - mid) >= gap) { why.push(`${y}年の値（ほかは${mid}年前後）`); short.push("年が違う"); }
+      if (major && k && k !== major) { why.push(`${k}（ほかは${major}）`); short.push("集計の範囲が違う"); }
+      if (why.length) out[r["対象"] + "|" + item] = {long: why.join("・"), short: short.join("・")};
+    });
+  }
+  return out;
+}
+
+function barChart(rows, key, unit, item) {
+  const W = 560, rowH = 50, top = 4, lab = 138, H = top + rows.length * rowH + 2;
+  const max = Math.max(...rows.map(r => Number(r[key]) || 0));
+  const CN = compareNotes(rows);
+  let g = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#f5f0e4"/><line x1="0" y1="0" x2="0" y2="7" stroke="#a45c06" stroke-width="2.4"/></pattern></defs>`;
+  rows.forEach((r, k) => {
+    const y = top + k * rowH, v = r[key], fx = r._fix[item], cn = CN[r["対象"] + "|" + item];
+    g += `<text x="0" y="${y+24}" font-size="14.5" fill="#25221c">${esc(r["対象"])}</text>`;
+    if (v === null || v === "" || v === undefined) {
+      g += `<rect x="${lab}" y="${y+9}" width="112" height="22" fill="none" stroke="#a45c06" stroke-dasharray="4 3"/><text x="${lab+10}" y="${y+25}" font-size="13" fill="#a45c06">${NA}</text>`;
+    } else {
+      const old = !fx && r["要確認"].some(f => f.startsWith(item));
+      const w = Math.max(3, (W - lab - 120) * Number(v) / max);
+      const fill = fx && fx.kind === "value" ? "#d99a3c" : old ? "#d99a3c" : "#25221c";
+      g += `<rect x="${lab}" y="${y+9}" width="${w}" height="22" fill="${cn ? "url(#hatch)" : fill}" ${cn ? 'stroke="#a45c06" stroke-width="1.5"' : ""}/><text x="${lab+w+8}" y="${y+25}" font-size="14.5" font-weight="600" fill="#25221c" style="font-variant-numeric:tabular-nums">${fmt(v)}<tspan font-size="12" fill="#5f584b" font-weight="400"> ${unit}</tspan></text>`;
+      const b = r[ITEM[item][1]] || "", yr = (b.match(/(19|20)\d{2}年/) || [""])[0];
+      const tag = fx ? (fx.kind === "value" ? "・人が直した" : "・人が確認（注記つき）") : old ? "・古い（要確認）" : "";
+      g += `<text x="${lab}" y="${y+46}" font-size="11.5" fill="${fx || old || cn ? "#a45c06" : "#7a7262"}">${esc(yr)}時点${tag}${cn ? `<tspan font-weight="700">　※そのまま比較できない（${cn.short}）</tspan>` : ""}</text>`;
+    }
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}</svg>`;
+}
+
+function fixForm(p, row) {
+  const [vk, bk, unit] = ITEM[p["項目"]];
+  const hasVal = row[vk] !== null && row[vk] !== undefined && row[vk] !== "";
+  const key = esc(p["対象"] + "|" + p["項目"]);
+  return `<form class="fix" data-key="${key}" onsubmit="return saveFix(event)">
+    <div class="fh"><b>${esc(p["対象"])}・${esc(p["項目"])}</b><em>${esc(p["印"].join("／"))}</em></div>
+    <p class="now">今の値：${hasVal ? `${fmt(row[vk])} ${unit}（${esc(row[bk])}）` : NA}</p>
+    <label class="kind"><select name="kind" onchange="this.form.dataset.kind=this.value">
+      <option value="value">別の出典の値を入れる</option>${hasVal ? `<option value="keep">この値のまま使う（理由を残す）</option>` : ""}</select></label>
+    <div class="vonly"><label>値（${unit}）<input name="値" inputmode="decimal" autocomplete="off"></label>
+      <label>基準の時点<input name="基準" placeholder="例 2022年2月期（連結）" autocomplete="off"></label>
+      <label class="w">出典URL<input name="出典URL" placeholder="https://" autocomplete="off"></label>
+      <label class="w">根拠（出典にある原文）<input name="根拠" autocomplete="off"></label></div>
+    <label class="w">備考<textarea name="備考" rows="2"></textarea></label>
+    <div class="fb"><label>直した人<input name="by" value="担当A（架空）" autocomplete="off"></label><button class="go" type="submit">保存する</button></div>
+    <p class="err"></p></form>`;
+}
+
+async function saveFix(ev) {
+  ev.preventDefault();
+  const f = ev.target, [obj, item] = f.dataset.key.split("|");
+  const body = {"対象": obj, "項目": item};
+  for (const el of f.elements) if (el.name) body[el.name] = el.value;
+  const res = await fetch("/api/fix", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await res.json();
+  if (!res.ok) { f.querySelector(".err").textContent = j.errors.join("／"); return false; }
+  S = j; render(); return false;
+}
+
+function viewReport() {
+  const rows = effRows(), n = rows.length;
+  const pend = pendingList(), nP = pend.length, nFix = Object.keys(latestFix()).length;
+  const done = nP === 0;
+  const idx = Object.fromEntries(L.map((l, k) => [l.name, k + 1]));
+  const ev = name => L.find(l => l.name === name).evidence;
+  const nq = L.reduce((a, l) => a + ["店舗数","売上高"].filter(k => l.evidence[k].quote).length, 0);
+  const nf = L.reduce((a, l) => a + ["店舗数","売上高"].filter(k => l.evidence[k].found).length, 0);
+  const figs = `<div class="figs">
+    <div><b class="num">${n}<small>社</small></b><span>AIが計画した対象</span></div>
+    <div><b class="num">${R.pages}<small>ページ</small></b><span>開いたページ（上限${R.max_pages}）</span></div>
+    <div><b class="num">${R.seconds_total.toFixed(0)}<small>秒</small></b><span>一言から下書きまで（実測）</span></div>
+    <div class="${nP ? "w" : ""}"><b class="num">${nP}<small>件</small></b><span>確認待ち（人が直した ${nFix}件）</span></div></div>`;
+  const CN = compareNotes(rows);
+  const cnBy = item => rows.filter(r => CN[r["対象"] + "|" + item]);
+  const warnBox = Object.keys(CN).length ? `<div class="cmpwarn"><b>この比較を仕事で使う前に</b>
+    ${Object.keys(ITEM).map(item => { const w = cnBy(item); return w.length ? `<p><em>${item}</em>：${rows.length}社のうち${w.length}社は、そのまま比較できない（${w.map(r => `${esc(r["対象"])}＝${esc(CN[r["対象"] + "|" + item].short)}`).join("、")}）。順位や差の大きさには使わず、参考値として扱う。</p>` : `<p><em>${item}</em>：年・集計の範囲がそろっており、そのまま比べられる。</p>`; }).join("")}</div>` : "";
+  const charts = warnBox + `<div class="sec">図1　比較（店舗数の多い順・同じ並び）</div><div class="charts">
+    <div><h3>店舗数</h3><p>店。数字の下は記事に書かれた時点</p>${barChart(rows, "店舗数", "店", "店舗数")}</div>
+    <div><h3>売上高</h3><p>億円。斜線はそのまま比較できない値（年か集計の範囲が違う）</p>${barChart(rows, "売上高_億円", "億円", "売上高")}</div></div>`;
+  let fnNo = 0; const fns = [];
+  const trs = rows.map((r, k) => {
+    const e = ev(r["対象"]);
+    const cell = (item) => {
+      const [vk, bk] = ITEM[item], v = r[vk], fx = r._fix[item];
+      const flagged = r["要確認"].some(f => f.startsWith(item));
+      if (v === null || v === "" || v === undefined) return `<span class="na">${NA}</span><span class="s mflag">ページに値なし・確認待ち</span>`;
+      fnNo++;
+      if (fx && fx.kind === "value") fns.push({no: fnNo, name: r["対象"], label: item, q: fx.after["根拠"], by: fx.by, src: fx.after["出典URL"]});
+      else fns.push({no: fnNo, name: r["対象"], label: item, q: e[item].quote});
+      const cn = CN[r["対象"] + "|" + item];
+      const tag = (cn ? `<span class="ctag">比較できない</span>` : "") + (fx ? `<span class="htag">${fx.kind === "value" ? "人が直した" : "人が確認"}</span>` : "");
+      const sub = fx && fx.kind === "keep" ? `${esc(r[bk] ?? "")}・理由は表2` : `${esc(r[bk] ?? "")}${!fx && flagged ? "・古い（確認待ち）" : ""}`;
+      return `${tag}<b class="num">${fmt(v)}</b><sup class="fn">${fnNo}</sup><span class="s ${(!fx && flagged) ? "mflag" : ""}">${sub}</span>${cn ? `<span class="s cwarn">${esc(cn.long)}</span>` : ""}`;
+    };
+    return `<tr><td class="num">${k+1}</td><td><b>${esc(r["対象"])}</b><span class="s">出典 [${idx[r["対象"]]}]</span></td>
+      <td class="r">${cell("店舗数")}</td><td class="r">${cell("売上高")}</td></tr>`;
+  }).join("");
+  const table = `<div class="sec">表1　比較表（数字の右上の番号＝根拠の原文）</div>
+    <table class="cmp"><colgroup><col style="width:5%"><col style="width:33%"><col style="width:28%"><col style="width:34%"></colgroup><tr><th>#</th><th>会社</th><th class="r">店舗数（店）</th><th class="r">売上高（億円）</th></tr>${trs}</table>`;
+  const notes = `<div class="sec">根拠の原文（AIはページからそのまま写した文。${nq}件中${nf}件が本文と一字ずつ一致）</div>
+    <ol class="fns">${fns.map(f => `<li><span>${f.no}</span><div class="pq">${f.name}・${f.label}：${markQuote(f.q || "").replace(/\n/g," ")}${f.by ? `<small>人が入力（${esc(f.by)}）出典 ${esc(decodeURIComponent(f.src))}</small>` : ""}</div></li>`).join("")}</ol>`;
+  const hist = S.corrections.length ? `<div class="sec">表2　直した履歴（完成表のExcelにも同じシートがある）</div>
+    <table class="cmp hist"><tr><th>#</th><th>日時・直した人</th><th>対象・項目</th><th>直す前 → 後</th><th>出典・理由</th></tr>${S.corrections.map(c => `<tr><td class="num">${c.no}</td><td>${esc(c.at.replace("T"," ").slice(0,16))}<span class="s">${esc(c.by)}</span></td><td>${esc(c["対象"])}<span class="s">${esc(c["項目"])}</span></td>
+      <td class="num">${fmt(c.before["値"]) ?? NA} → <b>${fmt(c.after["値"]) ?? NA}</b><span class="s">${c.kind === "value" ? "別の出典の値を入れた" : "この値のまま使う"}</span></td>
+      <td>${c.kind === "value" ? esc(decodeURIComponent(c.after["出典URL"])) : ""}<span class="s">${esc([c["備考"], c["注意"]].filter(Boolean).join("／"))}</span></td></tr>`).join("")}</table>` : "";
+  const srcs = `<div class="sec">出典（取得日 ${R.date}）</div><ol class="fns">${L.map((l,k)=>`<li><span>[${k+1}]</span><div>${esc(l.title.replace(" - Wikipedia",""))}<small>${esc(decodeURIComponent(l.url))}</small></div></li>`).join("")}</ol>`;
+  const stamp = done ? `<span class="stamp">完成表</span>` : `<span class="stamp draft">下書き・確認待ち ${nP}件</span>`;
+  const paper = `<article class="paper"><div class="meta"><span>調査レポート　${R.date}</span>${stamp}</div>
+    <h1>${esc(short)}</h1><p class="lead">依頼「${esc(R.query)}」から、AIが${n}社を選び、各社のページの数字と根拠の原文を集めた。${done && nFix ? "確認待ちは人が直し、完成表にした。" : ""}</p>
+    ${figs}${charts}${table}${hist}${notes}${srcs}
+    <p class="colophon">出典：日本語版ウィキペディアの各記事（CC BY-SA 4.0）。数字は記事に書かれた年・種類（連結／チェーン全店など）のままで、年はそろえていない。ツール名「クラベル」と「担当A」は架空。</p></article>`;
+  // 右：確認待ち（直す）→ 完成表を渡す
+  const byName = Object.fromEntries(rows.map(r => [r["対象"], r]));
+  let todo;
+  if (done) {
+    todo = `<div class="blk hand"><div class="h" style="border:0;padding:0"><span>完成表を渡す</span><span class="st r">確認待ち 0件</span></div>
+      <p class="note" style="margin-top:6px">直した値・出典・直した人は、完成表と「直した履歴」のシートに入っています。</p>
+      ${LIVE ? `` : ""}</div>`;
+  } else {
+    todo = `<div class="blk"><div class="h" style="border:0;padding:0"><span>確認待ち（人が直す所）</span><span class="st w">${nP}件</span></div>
+      ${LIVE ? pend.map(p => fixForm(p, byName[p["対象"]])).join("") : pend.map(p => `<div class="todo"><b>${esc(p["対象"])}・${esc(p["項目"])}</b><p>${esc(p["印"].join("／"))}。ここで直して保存できる。</p></div>`).join("")}</div>`;
+  }
+  const evsAI = R.events.slice(-4).map(e => `<li><span>${mmss(e.t)}</span><span class="k">${KIND[e.kind]}</span><em>${esc(evText(e))}</em></li>`).join("");
+  const evsFix = S.corrections.map(c => `<li class="now"><span>${hhmm(c.at)}</span><span class="k">直す</span><em>${esc(c.by)}：${esc(c["対象"])} ${esc(c["項目"])} ${c.kind === "value" ? `${fmt(c.before["値"]) ?? NA}→${fmt(c.after["値"])}` : "このまま使う"}</em></li>`).join("");
+  const rail = `<aside class="rail">${todo}
+    <div class="blk"><div class="h" style="border:0;padding:0"><span>書き出したファイル</span></div><ul class="files">
+      <li>AIの表<span>Excel・CSV（出典URL・取得日・基準の時点つき）</span></li>
+      <li>完成表<span>Excel（完成表＋直した履歴）・CSV ${S.corrections.length ? `・直すたびに書き直し` : ""}</span></li>
+      <li>グラフ<span>画像（完成表から作り直す）</span></li><li>処理の記録<span>開いたページ・時刻・根拠・要確認</span></li>
+      <li>印つきの画面<span>根拠に印を付けたページ ${L.reduce((a,l)=>a+(l.marked.some(Boolean)?1:0),0)}枚</span></li></ul></div>
+    <div class="blk"><div class="h" style="border:0;padding:0"><span>操作の記録</span></div><ol class="log">${evsAI}${evsFix}</ol></div></aside>`;
+  const right = `<span class="state ${done ? "done" : ""}">${done ? "完成" : `確認待ち ${nP}件`}</span><span class="clock">AIの所要<b>${mmss(R.seconds_total)}</b></span>`;
+  return shell(`調査 / <b>${esc(short)}</b> / レポート`, right, `<div class="rep">${paper}${rail}</div>`);
+}
+
+function render() {
+  document.getElementById("root").innerHTML = VIEW === "new" ? viewNew() : VIEW === "run" ? viewRun() : viewReport();
+}
+(async () => {
+  if (LIVE && VIEW === "report") {
+    try { S = await (await fetch("/api/state", {cache: "no-store"})).json(); } catch (e) { /* 見るだけで続ける */ }
+  }
+  render();
+  await document.fonts.ready;
+  document.body.setAttribute("data-ready", "1");
+})();
+</script>
+</body>
+</html>
