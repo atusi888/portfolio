@@ -28,7 +28,7 @@ sn.onclick=()=>{if(av.muted||hold||av.error)start();else{av.muted=true;if(halt)a
 ["play","playing","pause","canplay","volumechange","error"].forEach(t=>av.addEventListener(t,say));say();
 /* 困っている事の一覧：選んだ行の画面を右に出す */
 const R={phone_r:"1170/1402",talk_r:"1170/1360",check_r:"1170/1380",research_r:"1170/1380",lp_r:"1170/1380",booking_p:"1170/1464"},rows=$$("#rows button"),lv=$("#lookv"),lb=$("#lookb");let li=0,tm;
-const pick=i=>{if(small.matches||i==li&&rows[i].parentNode.className)return;li=i;rows.forEach((b,j)=>b.parentNode.className=i==j?"on":"");const n=rows[i].dataset.v;lb.dataset.open=rows[i].dataset.open;lb.style.aspectRatio=R[n]||"1170/1440";lv.poster=`v/${n}.jpg?v=1225i`;lv.dataset.src=`v/${n}.mp4?v=1225i`;if(lv.src||lv.currentSrc){lv.dataset.n=0;lv.src=lv.dataset.src;play()}};
+const pick=i=>{if(small.matches||i==li&&rows[i].parentNode.className)return;li=i;rows.forEach((b,j)=>b.parentNode.className=i==j?"on":"");const n=rows[i].dataset.v;lb.dataset.open=rows[i].dataset.open;lb.style.aspectRatio=R[n]||"1170/1440";lv.poster=`v/${n}.jpg?v=1225j`;lv.dataset.src=`v/${n}.mp4?v=1225j`;if(lv.src||lv.currentSrc){lv.dataset.n=0;lv.src=lv.dataset.src;play()}};
 rows.forEach((b,i)=>{b.addEventListener("pointerenter",e=>{if(e.pointerType=="mouse"){clearTimeout(tm);tm=setTimeout(()=>pick(i),70)}});b.addEventListener("focus",()=>pick(i))});pick(0);
 /* 上の帯・動きを止める・蛍光ペン */
 new IntersectionObserver(e=>$("#bar").classList.toggle("on",!e[0].isIntersecting),{rootMargin:"-64px 0px 0px"}).observe($(".lead"));
