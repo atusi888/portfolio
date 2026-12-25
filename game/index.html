@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,7 +12,7 @@
    PICTURE: 大きな盤そのもの。〇は青インク、×は赤鉛筆で一筆ずつ描かれる
    COLOUR and TYPE: 方眼の白い紙・紺のインク・朱の鉛筆、夜は紺の紙に白いチョーク／Klee One と Zen Maru Gothic
    LAYOUT: 上に小さな題と遊び方の切り替え、まん中に盤、下に点数と「もう一回」 */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
  --bg:light-dark(#fbfaf5,#14213a);--grid:light-dark(#dfe8ef,#22324f);--ink:light-dark(#1d2a3a,#eef2f8);
  --sub:light-dark(#5b6676,#a9b4c6);--line:light-dark(#2b3440,#dfe6f0);--o:light-dark(#1f4fbf,#7fb1ff);
  --x:light-dark(#d2412e,#ff8a74);--chip:light-dark(#ffffff,#1b2b49);--chipb:light-dark(#cfd6de,#34476b);
@@ -67,6 +67,16 @@ button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
  .note{text-align:left}
 }
 </style>
+<style>/* 作品集のページの中に置く時の形 */
+.mini{color-scheme:light}.mini h1,.mini .note,.mini .bar,.mini #aiopts,.mini .acts:has(#reset),.mini .score{display:none}
+.mini .wrap{max-width:none;min-height:100vh;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.mini .board{width:min(100%,calc(100vh - 130px));margin:0 auto}.mini .acts{flex:none}
+@media(max-width:559px){.mini .wrap{padding:14px;gap:10px}.mini .status{white-space:nowrap}.mini .acts{flex-direction:row;gap:8px}.mini .acts .btn{flex:1;min-width:0;min-height:44px;padding:0 4px;font-size:14px;white-space:nowrap}}
+@media(max-width:200px){.mini .wrap{padding:10px}.mini .status,.mini .acts{display:none}.mini .board{width:min(100%,calc(100vh - 20px))}}
+@media(min-width:560px){.mini .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;gap:20px clamp(24px,6vw,72px);padding:clamp(20px,5vh,44px) clamp(28px,6vw,64px)}
+.mini .wrap>*{grid-column:1}.mini .board{grid-column:2;grid-row:1/5;width:min(calc(100vh - clamp(40px,10vh,88px)),58vw);align-self:center}
+.mini .status{grid-row:2;grid-column:1;text-align:left;white-space:nowrap;font-size:clamp(20px,2.9vw,30px)}.mini .acts{grid-row:3;flex-direction:column}.mini .acts .btn{flex:none;min-height:52px}}
+</style><script>location.hash=="#mini"&&document.documentElement.classList.add("mini")</script>
 </head>
 <body>
 <div class="wrap">

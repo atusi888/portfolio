@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="light">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,8 +12,8 @@
    PICTURE: 押して動く窓そのもの（見本の名前で動く）
    COLOUR and TYPE: 鋼色の地・暗い窓・緑はかけてよい・赤は新しい予約／Noto Sans JP
    LAYOUT: 上に題、窓を大きく中央、横に3つの説明。狭い幅では縦に積む */
-:root{color-scheme:light dark;--bg:light-dark(#e3e7eb,#121416);--ink:light-dark(#14181c,#e9ecef);--sub:light-dark(#4a535c,#a5adb5);--card:light-dark(#ffffff,#1b1e21);--line:light-dark(#cdd3d9,#2c3136);
---win:#1f2225;--win2:#2a2e32;--wline:#3a3f44;--wink:#f1f3f5;--wsub:#a9b0b7;--go:#3fbf6f;--gobg:#1f3a2a;--warn:#e7b43a;--warnbg:#3d3218;--stop:#e8251a;--stopbg:#3e1c1a}
+:root{color-scheme:light;--bg:#EDF1F8;--ink:#16244A;--sub:#47557A;--card:#FDFEFF;--line:#C6D1E6;
+--win:#FDFEFF;--win2:#EDF1F8;--wline:#B4C2DD;--wink:#16244A;--wsub:#47557A;--go:#2F8F57;--gobg:#DCF0E3;--warn:#E7B43A;--warnbg:#FBEBB4;--stop:#C42A20;--stopbg:#FBE6E3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
@@ -28,42 +28,42 @@ h1{font-size:clamp(28px,4.2vw,44px);line-height:1.15;margin:0 0 10px;text-wrap:b
 .try{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--sub)}
-.btn:focus-visible,.w button:focus-visible{outline:3px solid #5aa9ff;outline-offset:2px}
+.btn:focus-visible,.w button:focus-visible{outline:3px solid #33508F;outline-offset:2px}
 .btn.red{background:var(--stop);border-color:var(--stop);color:#fff}
 /* 窓 */
 .wrap{position:relative;min-height:200px}
-.w{background:var(--win);color:var(--wink);border:2px solid var(--wline);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:border-color .3s}
+.w{background:var(--win);color:var(--wink);border:2px solid var(--wline);border-radius:18px;padding:18px;box-shadow:0 18px 40px rgba(22,36,74,.16);transition:border-color .3s}
 .w.alert{border-color:var(--stop)}
 .w button{font:inherit;cursor:pointer;color:var(--wink);background:var(--win2);border:1px solid var(--wline);border-radius:9px;min-height:44px;padding:6px 12px;font-size:15px}
-.w button:hover{border-color:#6b737b}
+.w button:hover{border-color:#33508F}
 .w button:disabled{opacity:.4;cursor:default}
 .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .top .t{font-size:14px;color:var(--wsub)}
 .bar{height:6px;background:var(--win2);border-radius:3px;margin:8px 0 14px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--go);transition:width .4s}
 .newb{background:var(--stopbg);border:1px solid var(--stop);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-.newb b{color:#ff8f87}
+.newb b{color:#A8231B}
 .who{font-size:24px;font-weight:700;margin:2px 0}
 .kana{font-size:13px;color:var(--wsub)}
 .meet{font-size:17px;font-weight:500;margin:6px 0 10px}
 .tag{display:inline-block;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:500;margin-right:8px}
-.go{background:var(--gobg);color:#8fe3ae}.warn{background:var(--warnbg);color:#f3d27f}
+.go{background:var(--gobg);color:#1B623A}.warn{background:var(--warnbg);color:#5F4300}
 .facts{border-top:1px solid var(--wline);margin-top:14px;padding-top:12px;font-size:15px}
 .facts div{margin:3px 0}
 .lab{color:var(--wsub);font-size:13px;display:block}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
-.res .main{grid-column:1/-1;background:#24402f;border-color:#3e7a55;font-weight:700}
+.res .main{grid-column:1/-1;background:#DCF0E3;border-color:#2F8F57;color:#14512F;font-weight:700}
 .sec{border-top:1px solid var(--wline);margin-top:16px;padding-top:12px}
 .sec h3{font-size:13px;color:var(--wsub);margin:0 0 8px;font-weight:500}
 .draft{background:var(--win2);border:1px solid var(--wline);border-radius:12px;padding:12px;margin-bottom:8px}
 .draft .h{font-size:13px;color:var(--wsub);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .draft p{margin:6px 0 10px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
-.draft .ok{color:#8fe3ae;font-size:14px}
+.draft .ok{color:#1B623A;font-size:14px}
 .list div{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:3px 0}
 .list span:last-child{color:var(--wsub);white-space:nowrap}
 .done{text-align:center;padding:18px 0}
 .done .who{font-size:22px}
-.icon{width:64px;height:64px;border-radius:50%;background:var(--win);border:2px solid var(--wline);color:#fff;font-size:28px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.3);position:relative}
+.icon{width:64px;height:64px;border-radius:50%;background:var(--win);border:2px solid var(--wline);color:var(--wink);font-size:28px;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(22,36,74,.2);position:relative}
 .icon.alert{border-color:var(--stop);animation:hop .6s 2}
 .icon .n{position:absolute;top:-4px;right:-4px;background:var(--warn);color:#1a1a1a;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;font-weight:700}
 @keyframes hop{50%{transform:translateY(-8px)}}
@@ -106,11 +106,11 @@ h1{text-wrap:balance;word-break:auto-phrase}
 <script>
 {
 const PEOPLE=[
- {name:"山田 花子",kana:"やまだ はなこ",meet:"明日 12/1（月）14:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 19:05・お返事なし"},
- {name:"佐々木 誠",kana:"ささき まこと",meet:"明日 12/1（月）15:00",tag:["warn","先に読む 1件"],call:"2回目。前回 11/27 留守電",sent:"事前のご案内 11/27 18:40・お返事あり",memo:"お昼休み（12時台）は出られないとのこと"},
- {name:"高橋 由美",kana:"たかはし ゆみ",meet:"明日 12/1（月）17:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 20:10・お返事あり"},
- {name:"中村 大輔",kana:"なかむら だいすけ",meet:"明日 12/1（月）19:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 21:02・お返事なし"},
- {name:"小林 さくら",kana:"こばやし さくら",meet:"明日 12/1（月）20:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 21:30・お返事なし"}
+ {name:"山田 花子",kana:"やまだ はなこ",meet:"明日 12/1（火）14:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 19:05・お返事なし"},
+ {name:"佐々木 誠",kana:"ささき まこと",meet:"明日 12/1（火）15:00",tag:["warn","先に読む 1件"],call:"2回目。前回 11/27 留守電",sent:"事前のご案内 11/27 18:40・お返事あり",memo:"お昼休み（12時台）は出られないとのこと"},
+ {name:"高橋 由美",kana:"たかはし ゆみ",meet:"明日 12/1（火）17:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 20:10・お返事あり"},
+ {name:"中村 大輔",kana:"なかむら だいすけ",meet:"明日 12/1（火）19:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 21:02・お返事なし"},
+ {name:"小林 さくら",kana:"こばやし さくら",meet:"明日 12/1（火）20:00",tag:["go","かけてよい"],call:"はじめてのお電話",sent:"事前のご案内 11/28 21:30・お返事なし"}
 ];
 const RES={
  ok:{label:"つながった",text:n=>`${n}様\n先ほどはお電話に出ていただきありがとうございました。\n明日の面談、お会いできるのを楽しみにしております。`},
@@ -157,7 +157,7 @@ wrap.addEventListener("click",e=>{
   else if(b.dataset.send){const d=s.drafts[+b.dataset.send];if(d)d.sent=true}
   render();
 });
-document.getElementById("simNew").addEventListener("click",()=>{s.alert="伊藤 翔太 様　面談 12/2（火）10:00　いま予約されました";render()});
+document.getElementById("simNew").addEventListener("click",()=>{s.alert="伊藤 翔太 様　面談 12/2（水）10:00　いま予約されました";render()});
 document.getElementById("reset").addEventListener("click",()=>{init();render()});
 init();render();
 }

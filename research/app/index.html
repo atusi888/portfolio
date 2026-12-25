@@ -196,7 +196,7 @@ table.hist{font-size:13.5px}table.hist td{padding:8px 10px 8px 0}
  .paper .meta{flex-wrap:wrap;gap:8px}
  .figs{grid-template-columns:1fr 1fr}.figs div{padding:12px 0 10px 14px}.figs div:nth-child(odd){border-left:0;padding-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--pline)}.figs b{font-size:32px}
  .charts{grid-template-columns:minmax(0,1fr);gap:24px}.fns{columns:1}.cmpwarn{padding:12px 14px}
- table.cmp{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}table.cmp tbody{display:table;width:560px}table.hist tbody{width:760px}
+ table.cmp{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}table.hist tbody{display:table;width:760px}table.cmp:not(.hist){display:table;table-layout:fixed}table.cmp:not(.hist) td,table.cmp:not(.hist) td .s{overflow-wrap:anywhere;white-space:normal}table.cmp:not(.hist) td{padding-right:6px}table.cmp:not(.hist) td b:not(.num){font-size:14px}table.cmp:not(.hist) col:nth-child(2){width:36%!important}table.cmp:not(.hist) col:nth-child(3){width:26%!important}table.cmp:not(.hist) col:nth-child(4){width:33%!important}.paper{word-break:auto-phrase;line-break:strict}table.cmp:not(.hist) th{letter-spacing:0}
  .files li{grid-template-columns:7.5em minmax(0,1fr)}
  .log li{grid-template-columns:46px 40px minmax(0,1fr)}
 }
@@ -450,7 +450,7 @@ function viewReport() {
       else fns.push({no: fnNo, name: r["対象"], label: item, q: e[item].quote});
       const cn = CN[r["対象"] + "|" + item];
       const tag = (cn ? `<span class="ctag">比較できない</span>` : "") + (fx ? `<span class="htag">${fx.kind === "value" ? "人が直した" : "人が確認"}</span>` : "");
-      const sub = fx && fx.kind === "keep" ? `${esc(r[bk] ?? "")}・理由は表2` : `${esc(r[bk] ?? "")}${!fx && flagged ? "・古い（確認待ち）" : ""}`;
+      const sub = fx && fx.kind === "keep" ? `${esc(r[bk] ?? "")}・理由は表2` : `${esc(r[bk] ?? "").replace(/(連結|国内)(?=チェーン)/g,"$1<wbr>")}${!fx && flagged ? "・古い（確認待ち）" : ""}`;
       return `${tag}<b class="num">${fmt(v)}</b><sup class="fn">${fnNo}</sup><span class="s ${(!fx && flagged) ? "mflag" : ""}">${sub}</span>${cn ? `<span class="s cwarn">${esc(cn.long)}</span>` : ""}`;
     };
     return `<tr><td class="num">${k+1}</td><td><b>${esc(r["対象"])}</b><span class="s">出典 [${idx[r["対象"]]}]</span></td>

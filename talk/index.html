@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>保険の商談アシスタント</title>
+<!DOCTYPE html><html lang="ja" data-theme="light"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>保険の商談アシスタント</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
@@ -58,11 +58,11 @@ ul.plain{margin:0;padding-left:1.2em;display:grid;gap:4px}
 .total{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
 .total b{font-family:var(--mono);font-size:34px;color:var(--accent);font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:13.5px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7.6em;word-break:auto-phrase;gap:10px;align-items:center;font-size:13.5px}
 .bar .track{height:14px;background:var(--bg);border-radius:3px;overflow:hidden}
 .bar .fill{height:100%;background:var(--accent)}
 .bar .fill.minus{background:var(--warm)}
-.bar .num{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.bar .num{font-family:var(--mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .copybox{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px}
 ol.flow{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:f}
 ol.flow li{counter-increment:f;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px}
@@ -86,7 +86,7 @@ footer{font-size:12px;color:var(--sub)}
 .status:empty{display:none}
 .hint{margin:0;font-size:13px}.tag,.eyebrow,.note,footer{font-size:13px}
 @media(min-width:861px){.compare{flex-wrap:nowrap}}
-@media(max-width:600px){.bar{grid-template-columns:7em minmax(0,1fr) 5.6em;gap:8px;font-size:13px}.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:10px}.panel{padding:16px 14px}}
+@media(max-width:600px){.bar{grid-template-columns:7em minmax(0,1fr) 7.2em;gap:8px;font-size:13px}.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:10px}.panel{padding:16px 14px}}
 </style>
 
 <div class="wrap">
@@ -134,7 +134,7 @@ const SAMPLE_MEMO = `【例】田中様（架空）11/27 初回面談 60分
 ・不安：「自分に何かあった時、子どもを大学まで行かせられるか」
 ・奥さんは「保険料が上がるのは困る」。月の上限は1.5万くらい
 ・がん家系（父が胃がん）なのを気にしていた
-・次回：12/6（土）10時 ご自宅で奥さんも一緒に
+・次回：12/5（土）10時 ご自宅で奥さんも一緒に
 ・反応：話は前向き。ただ「ネットの方が安いのでは」と言っていた`;
 
 const SAMPLE_RESULT = {
@@ -152,7 +152,7 @@ const SAMPLE_RESULT = {
 
 「子どもたちを大学まで行かせてあげたい」というお話、とても心に残っています。今の保障とご家族の状況を整理したところ、守れている所と、少し足りない所がはっきりしてきました。
 
-次回12月6日（土）10時は、奥様にもご覧いただけるように、月1.5万円の中でできる形を2つほどご用意してお伺いします。
+次回12月5日（土）10時は、奥様にもご覧いただけるように、月1.5万円の中でできる形を2つほどご用意してお伺いします。
 
 ご不明な点があれば、いつでもこちらにご連絡ください。`,
   next:[
@@ -165,7 +165,7 @@ const SAMPLE_RESULT = {
     {q:"保険料が上がるのは困る",a:"上限の月1.5万円を先に決めて、その中で一番困る場面から順に守る形にします。今の共済と重なる所は外して、払う額を増やさない案も入れます"},
     {q:"夫婦でもう少し考えたい",a:"もちろんです。考える時に迷う点を3つに絞った紙をお渡しします。何日ごろにお返事をいただけそうか、だけ決めさせてください"}
   ],
-  todo:["12/6（土）10時 田中様宅をカレンダーに入れる","収入保障型の見積もりを2パターン作る（月1.5万円以内）","がんの一時金の有る・無しの差額を出す","ネット保険との比較表を1枚用意する","今日中にお礼のLINEを送る"]
+  todo:["12/5（土）10時 田中様宅をカレンダーに入れる","収入保障型の見積もりを2パターン作る（月1.5万円以内）","がんの一時金の有る・無しの差額を出す","ネット保険との比較表を1枚用意する","今日中にお礼のLINEを送る"]
 };
 
 const TABS=[["summary","お客様の整理"],["need","必要保障の目安"],["line","お礼のLINE"],["next","次回の流れ"],["obj","断り文句への返し"],["todo","やること"]];
